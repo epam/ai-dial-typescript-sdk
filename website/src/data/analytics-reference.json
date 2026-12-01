@@ -16599,5 +16599,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "d1938a4726e3df0c55e7f10a85fb948ac23a7d26340927762c5d44eb034a538b"
+  "sourceHash": "1657a791050064295c1e755b3c5ab2848852b2564a9254552e86e37c7847f264"
 }
