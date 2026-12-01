@@ -111,6 +111,10 @@ export const deleteOrgUnitUrl = (path: string) => {
   return `/v1/org-units/${path}`;
 };
 
+export const deletePackageUrl = (bucket: string, path: string) => {
+  return `/v1/packages/${bucket}/${path}`;
+};
+
 export const deletePlatformApplicationUrl = (path: string) => {
   return `/v1/applications/platform/${path}`;
 };
@@ -451,6 +455,14 @@ export const getOrgUnitUrl = (path: string) => {
   return `/v1/org-units/${path}`;
 };
 
+export const getPackageUrl = (bucket: string, path: string) => {
+  return `/v1/packages/${bucket}/${path}`;
+};
+
+export const getPackageMetadataUrl = (bucket: string, path: string) => {
+  return `/v1/metadata/packages/${bucket}/${path}`;
+};
+
 export const getPerRequestPermissionsUrl =
   '/v1/ops/resource/per-request-permissions/list';
 export const getPlatformApplicationUrl = (path: string) => {
@@ -588,6 +600,7 @@ export const getTranslatorMetadataUrl = (bucket: string, path: string) => {
 };
 
 export const getUserBucketUrl = '/v1/bucket';
+export const getUserDefaultBudgetUrl = '/v1/user/budgets/default';
 export const getUserInfoUrl = '/v1/user/info';
 export const getUserLimitsUrl = '/v1/user/limits';
 export const getUserRoleAssignmentsUrl = '/v1/user/role-assignments';
@@ -639,6 +652,7 @@ export const listOrgUnitRolesUrl = (path: string) => {
   return `/v1/org-units/${path}/roles`;
 };
 
+export const listPluginProvidersUrl = '/v1/admin/plugin-providers';
 export const listProjectFileMetadataUrl = (
   bucket: string,
   path: string,
@@ -683,6 +697,7 @@ export const putExternalServiceUrl = (appid: string, id: string) => {
   return `/v1/applications/${appid}/external-services/${id}`;
 };
 
+export const putUserDefaultBudgetUrl = '/v1/user/budgets/default';
 export const rateDeploymentUrl = (deployment_name: string) => {
   return `/v1/${deployment_name}/rate`;
 };
@@ -738,6 +753,10 @@ export const saveKeyUrl = (bucket: string, path: string) => {
 
 export const saveModelUrl = (bucket: string, path: string) => {
   return `/v1/models/${bucket}/${path}`;
+};
+
+export const savePackageUrl = (bucket: string, path: string) => {
+  return `/v1/packages/${bucket}/${path}`;
 };
 
 export const savePlatformApplicationUrl = (path: string) => {
