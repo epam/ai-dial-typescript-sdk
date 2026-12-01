@@ -149,6 +149,11 @@ export interface DIAL_SDK {
     path: string,
     init?: SDKOperationInit<operations['deleteOrgUnit']>,
   ) => Promise<SDKOperationResponse<operations['deleteOrgUnit']>>;
+  deletePackage: (
+    bucket: string,
+    path: string,
+    init?: SDKOperationInit<operations['deletePackage']>,
+  ) => Promise<SDKOperationResponse<operations['deletePackage']>>;
   deletePlatformApplication: (
     path: string,
     init?: SDKOperationInit<operations['deletePlatformApplication']>,
@@ -559,6 +564,16 @@ export interface DIAL_SDK {
     path: string,
     init?: SDKOperationInit<operations['getOrgUnit']>,
   ) => Promise<SDKOperationResponse<operations['getOrgUnit']>>;
+  getPackage: (
+    bucket: string,
+    path: string,
+    init?: SDKOperationInit<operations['getPackage']>,
+  ) => Promise<SDKOperationResponse<operations['getPackage']>>;
+  getPackageMetadata: (
+    bucket: string,
+    path: string,
+    init?: SDKOperationInit<operations['getPackageMetadata']>,
+  ) => Promise<SDKOperationResponse<operations['getPackageMetadata']>>;
   getPerRequestPermissions: (
     init: SDKOperationInit<operations['getPerRequestPermissions']>,
   ) => Promise<SDKOperationResponse<operations['getPerRequestPermissions']>>;
@@ -733,6 +748,9 @@ export interface DIAL_SDK {
   getUserBucket: (
     init?: SDKOperationInit<operations['getUserBucket']>,
   ) => Promise<SDKOperationResponse<operations['getUserBucket']>>;
+  getUserDefaultBudget: (
+    init?: SDKOperationInit<operations['getUserDefaultBudget']>,
+  ) => Promise<SDKOperationResponse<operations['getUserDefaultBudget']>>;
   getUserInfo: (
     init?: SDKOperationInit<operations['getUserInfo']>,
   ) => Promise<SDKOperationResponse<operations['getUserInfo']>>;
@@ -837,6 +855,9 @@ export interface DIAL_SDK {
     path: string,
     init?: SDKOperationInit<operations['listOrgUnitRoles']>,
   ) => Promise<SDKOperationResponse<operations['listOrgUnitRoles']>>;
+  listPluginProviders: (
+    init?: SDKOperationInit<operations['listPluginProviders']>,
+  ) => Promise<SDKOperationResponse<operations['listPluginProviders']>>;
   listProjectFileMetadata: (
     bucket: string,
     path: string,
@@ -890,6 +911,9 @@ export interface DIAL_SDK {
     id: string,
     init: SDKOperationInit<operations['putExternalService']>,
   ) => Promise<SDKOperationResponse<operations['putExternalService']>>;
+  putUserDefaultBudget: (
+    init: SDKOperationInit<operations['putUserDefaultBudget']>,
+  ) => Promise<SDKOperationResponse<operations['putUserDefaultBudget']>>;
   rateDeployment: (
     deployment_name: string,
     init: SDKOperationInit<operations['rateDeployment']>,
@@ -961,6 +985,11 @@ export interface DIAL_SDK {
     path: string,
     init: SDKOperationInit<operations['saveModel']>,
   ) => Promise<SDKOperationResponse<operations['saveModel']>>;
+  savePackage: (
+    bucket: string,
+    path: string,
+    init: SDKOperationInit<operations['savePackage']>,
+  ) => Promise<SDKOperationResponse<operations['savePackage']>>;
   savePlatformApplication: (
     path: string,
     init: SDKOperationInit<operations['savePlatformApplication']>,
@@ -1298,6 +1327,11 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
       client.DELETE(apiPaths.deleteOrgUnitUrl(path) as any, init) as Promise<
         SDKOperationResponse<operations['deleteOrgUnit']>
       >,
+    deletePackage: (bucket: string, path: string, init?: any) =>
+      client.DELETE(
+        apiPaths.deletePackageUrl(bucket, path) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['deletePackage']>>,
     deletePlatformApplication: (path: string, init?: any) =>
       client.DELETE(
         apiPaths.deletePlatformApplicationUrl(path) as any,
@@ -1787,6 +1821,15 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
       client.GET(apiPaths.getOrgUnitUrl(path) as any, init) as Promise<
         SDKOperationResponse<operations['getOrgUnit']>
       >,
+    getPackage: (bucket: string, path: string, init?: any) =>
+      client.GET(apiPaths.getPackageUrl(bucket, path) as any, init) as Promise<
+        SDKOperationResponse<operations['getPackage']>
+      >,
+    getPackageMetadata: (bucket: string, path: string, init?: any) =>
+      client.GET(
+        apiPaths.getPackageMetadataUrl(bucket, path) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['getPackageMetadata']>>,
     getPerRequestPermissions: (init?: any) =>
       client.POST(apiPaths.getPerRequestPermissionsUrl, init) as Promise<
         SDKOperationResponse<operations['getPerRequestPermissions']>
@@ -1976,6 +2019,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
       client.GET(apiPaths.getUserBucketUrl, init) as Promise<
         SDKOperationResponse<operations['getUserBucket']>
       >,
+    getUserDefaultBudget: (init?: any) =>
+      client.GET(apiPaths.getUserDefaultBudgetUrl, init) as Promise<
+        SDKOperationResponse<operations['getUserDefaultBudget']>
+      >,
     getUserInfo: (init?: any) =>
       client.GET(apiPaths.getUserInfoUrl, init) as Promise<
         SDKOperationResponse<operations['getUserInfo']>
@@ -2106,6 +2153,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
       client.GET(apiPaths.listOrgUnitRolesUrl(path) as any, init) as Promise<
         SDKOperationResponse<operations['listOrgUnitRoles']>
       >,
+    listPluginProviders: (init?: any) =>
+      client.GET(apiPaths.listPluginProvidersUrl, init) as Promise<
+        SDKOperationResponse<operations['listPluginProviders']>
+      >,
     listProjectFileMetadata: (
       bucket: string,
       path: string,
@@ -2175,6 +2226,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.putExternalServiceUrl(appid, id) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['putExternalService']>>,
+    putUserDefaultBudget: (init?: any) =>
+      client.PUT(apiPaths.putUserDefaultBudgetUrl, init) as Promise<
+        SDKOperationResponse<operations['putUserDefaultBudget']>
+      >,
     rateDeployment: (deployment_name: string, init?: any) =>
       client.POST(
         apiPaths.rateDeploymentUrl(deployment_name) as any,
@@ -2259,6 +2314,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
     saveModel: (bucket: string, path: string, init?: any) =>
       client.PUT(apiPaths.saveModelUrl(bucket, path) as any, init) as Promise<
         SDKOperationResponse<operations['saveModel']>
+      >,
+    savePackage: (bucket: string, path: string, init?: any) =>
+      client.PUT(apiPaths.savePackageUrl(bucket, path) as any, init) as Promise<
+        SDKOperationResponse<operations['savePackage']>
       >,
     savePlatformApplication: (path: string, init?: any) =>
       client.PUT(
