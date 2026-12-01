@@ -942,6 +942,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/plugin-providers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/admin/plugin-providers */
+    get: operations['listPluginProviders'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/admin/system-export': {
     parameters: {
       query?: never;
@@ -1786,6 +1803,23 @@ export interface paths {
     };
     /** /v1/metadata/models/{bucket}/{path} */
     get: operations['getModelMetadata'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/metadata/packages/{bucket}/{path}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/metadata/packages/{bucket}/{path} */
+    get: operations['getPackageMetadata'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3010,6 +3044,25 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/packages/{bucket}/{path}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/packages/{bucket}/{path} */
+    get: operations['getPackage'];
+    /** /v1/packages/{bucket}/{path} */
+    put: operations['savePackage'];
+    post?: never;
+    /** /v1/packages/{bucket}/{path} */
+    delete: operations['deletePackage'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/plugins/{bucket}/{path}': {
     parameters: {
       query?: never;
@@ -3341,6 +3394,24 @@ export interface paths {
     post?: never;
     /** /v1/translators/{bucket}/{path} */
     delete: operations['deleteTranslator'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/user/budgets/default': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/user/budgets/default */
+    get: operations['getUserDefaultBudget'];
+    /** /v1/user/budgets/default */
+    put: operations['putUserDefaultBudget'];
+    post?: never;
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -3818,6 +3889,7 @@ export interface components {
       | components['schemas']['AdminModelManifest']
       | components['schemas']['AdminToolSetManifest']
       | components['schemas']['AdminApplicationManifest']
+      | components['schemas']['AdminPackageManifest']
       | components['schemas']['AdminPolicyManifest']
       | components['schemas']['AdminPolicyAssignmentManifest'];
     AdminModelManifest: {
@@ -3828,6 +3900,15 @@ export interface components {
       kind: 'Model';
       name?: string;
       spec?: components['schemas']['Model'];
+    };
+    AdminPackageManifest: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'Package';
+      name?: string;
+      spec?: components['schemas']['PolicyPackage'];
     };
     AdminPluginManifest: {
       /**
@@ -4147,6 +4228,8 @@ export interface components {
       priority?: number;
       displayName?: string;
       object?: components['schemas']['PolicyObjectSet'];
+      per?: string[];
+      slice?: string;
     };
     /** @description A manual cache breakpoint. The part of the chat completion request up to this breakpoint will be cached by the deployment. Follow-up requests sharing the same prefix have a chance of hitting the cache and reusing the input tokens associated with this prefix. The field only makes sense for the deployments that support [prompt caching](https://docs.dialx.ai/tutorials/developers/prompt-caching). */
     CacheBreakpoint: {
@@ -5012,6 +5095,9 @@ export interface components {
     };
     /** @enum {string} */
     CredentialsLevel: 'GLOBAL' | 'APPLICATION' | 'USER';
+    DefaultBudget: {
+      budget?: string;
+    };
     DeleteNotificationRequest: {
       ids?: string[];
     };
@@ -5407,6 +5493,7 @@ export interface components {
     };
     /** @enum {string} */
     ListPermissionRequestShareWith: 'ME' | 'OTHERS';
+    ListPluginProviderItem: components['schemas']['PluginProviderItem'][];
     ListPublication: components['schemas']['Publication'][];
     ListPublishedResourcesRequest: {
       resourceTypes?: components['schemas']['ResourceTypes'][];
@@ -5693,7 +5780,15 @@ export interface components {
     };
     Plugin: {
       settings?: components['schemas']['ObjectNode'];
-      type?: string;
+      pluginId?: string;
+    };
+    PluginProviderItem: {
+      description?: string;
+      directory?: string;
+      id?: string;
+      settingsSchema?: components['schemas']['ObjectNode'];
+      targets?: string[];
+      version?: string;
     };
     Policy: {
       attachedTo?: components['schemas']['JsonNode'];
@@ -5728,6 +5823,11 @@ export interface components {
     /** @enum {string} */
     PolicyKind: 'budget';
     PolicyObjectSet: string | string[];
+    PolicyPackage: {
+      deployments?: string[];
+      description?: string;
+      name?: string;
+    };
     /** @enum {string} */
     PolicyQuantity: 'cost' | 'tokens' | 'requests';
     PolicySubjectRule: {
@@ -6013,6 +6113,7 @@ export interface components {
       | 'CODE_INTERPRETER_SESSION'
       | 'USER_CONSENT'
       | 'ADMIN_CONSENT'
+      | 'USER_BUDGET_DEFAULT'
       | 'TOOL_SET'
       | 'CREDENTIALS'
       | 'EXTERNAL_SERVICE'
@@ -6029,6 +6130,7 @@ export interface components {
       | 'PROJECT_KEY'
       | 'POLICY'
       | 'POLICY_ASSIGNMENT'
+      | 'PACKAGE'
       | 'ROUTE'
       | 'GLOBAL_SETTINGS'
       | 'RESPONSE_MAPPING'
@@ -6250,6 +6352,8 @@ export interface components {
     SpendingLimits: {
       defaultCostObject?: string;
       mode?: components['schemas']['SpendingLimitMode'];
+      autoBudgetSelection?: boolean;
+      budgetMandatory?: boolean;
     };
     'SubjectAny-1': Record<string, never>;
     'SubjectAny-2': components['schemas']['SubjectAny-1'];
@@ -6438,13 +6542,9 @@ export interface components {
     Translator: {
       baseUrl?: string;
       in?: components['schemas']['InterfaceType'];
-      out?: components['schemas']['InterfaceType'];
+      out: components['schemas']['InterfaceType'];
     };
-    TranslatorRef: {
-      definition?: components['schemas']['Translator'];
-      name?: string;
-      inline?: components['schemas']['Translator'];
-    };
+    TranslatorRef: string | components['schemas']['Translator'];
     TruncatePromptError: {
       /**
        * @description discriminator enum property added by openapi-typescript
@@ -6508,7 +6608,7 @@ export interface components {
       userId?: string;
       /** @description Normalized token claims. Present only for user-based session authentication. */
       userClaims?: {
-        [key: string]: string[];
+        [key: string]: unknown;
       };
       /** @description Human-readable caller name. For user-based session authentication it is resolved from the identity provider's configured userDisplayName claim path; for API key authentication it is the key's project name. Absent when not configured. */
       userDisplayName?: string;
@@ -10239,6 +10339,35 @@ export interface operations {
       };
       /** @description The server had an error while processing your request. */
       500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  listPluginProviders: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The plugin providers loaded at start, ordered by id */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ListPluginProviderItem'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
         headers: {
           [name: string]: unknown;
         };
@@ -15110,6 +15239,74 @@ export interface operations {
       };
       /** @description Invalid Authentication */
       401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  getPackageMetadata: {
+    parameters: {
+      query?: {
+        /** @description The token from the previous request to request next items. */
+        token?: string;
+        /** @description Limit on the number of items in the response. */
+        limit?: number;
+        /** @description If true, returns items recursively without nested folder metadata. */
+        recursive?: boolean;
+      };
+      header?: never;
+      path: {
+        /** @description The target bucket. */
+        bucket: string;
+        /** @description Empty to list the packages, or a package name. */
+        path: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MetadataBase'];
+        };
+      };
+      /** @description Bad request */
+      400: {
         headers: {
           [name: string]: unknown;
         };
@@ -20150,6 +20347,263 @@ export interface operations {
       };
     };
   };
+  getPackage: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description ETag precondition. */
+        'If-None-Match'?: string;
+      };
+      path: {
+        /** @description The target bucket. */
+        bucket: string;
+        /** @description Package name */
+        path: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Entity tag for the package */
+          ETag: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyPackage'] &
+            components['schemas']['EntityMetadata'];
+        };
+      };
+      /** @description Not Modified */
+      304: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Method Not Allowed */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  savePackage: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description ETag precondition. */
+        'If-Match'?: string;
+        /** @description Conditional creation precondition. */
+        'If-None-Match'?: string;
+      };
+      path: {
+        /** @description The target bucket. */
+        bucket: string;
+        /** @description Package name */
+        path: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PolicyPackage'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Entity tag for the saved package */
+          ETag: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ConfigResourceControllerConfigWriteResponse'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Method Not Allowed */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  deletePackage: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description ETag precondition. */
+        'If-Match'?: string;
+      };
+      path: {
+        /** @description The target bucket. */
+        bucket: string;
+        /** @description Package name */
+        path: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Method Not Allowed */
+      405: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description A policy names the package */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
   getPlugin: {
     parameters: {
       query?: never;
@@ -23799,6 +24253,113 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  getUserDefaultBudget: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DefaultBudget'];
+        };
+      };
+      /** @description Invalid Authentication */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  putUserDefaultBudget: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DefaultBudget'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DefaultBudget'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Invalid Authentication */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
       };
       /** @description The server had an error while processing your request. */
       500: {

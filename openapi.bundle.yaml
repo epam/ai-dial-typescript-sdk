@@ -90,6 +90,7 @@ tags:
   - name: Models
   - name: Notifications
   - name: Org units
+  - name: Packages
   - name: Plugins
   - name: Policies
   - name: Policy Assignments
@@ -3498,6 +3499,26 @@ paths:
           description: Method Not Allowed
         '500':
           description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+      x-preview: true
+  /v1/admin/plugin-providers:
+    get:
+      tags:
+        - Admin
+      summary: /v1/admin/plugin-providers
+      operationId: listPluginProviders
+      responses:
+        '200':
+          description: The plugin providers loaded at start, ordered by id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListPluginProviderItem'
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -8022,6 +8043,74 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorData'
+  /v1/metadata/packages/{bucket}/{path}:
+    get:
+      tags:
+        - Packages
+      summary: /v1/metadata/packages/{bucket}/{path}
+      operationId: getPackageMetadata
+      parameters:
+        - name: bucket
+          in: path
+          description: The target bucket.
+          required: true
+          schema:
+            type: string
+        - name: path
+          in: path
+          description: Empty to list the packages, or a package name.
+          required: true
+          schema:
+            type: string
+        - name: token
+          in: query
+          description: The token from the previous request to request next items.
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Limit on the number of items in the response.
+          required: false
+          schema:
+            type: integer
+        - name: recursive
+          in: query
+          description: If true, returns items recursively without nested folder metadata.
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetadataBase'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
   /v1/metadata/plugins/{bucket}/{path}:
     get:
       tags:
@@ -12466,6 +12555,213 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorData'
       x-preview: true
+  /v1/packages/{bucket}/{path}:
+    get:
+      tags:
+        - Packages
+      summary: /v1/packages/{bucket}/{path}
+      operationId: getPackage
+      parameters:
+        - name: bucket
+          in: path
+          description: The target bucket.
+          required: true
+          schema:
+            type: string
+        - name: path
+          in: path
+          description: Package name
+          required: true
+          schema:
+            type: string
+        - name: If-None-Match
+          in: header
+          description: ETag precondition.
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          headers:
+            ETag:
+              description: Entity tag for the package
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PolicyPackage'
+                  - $ref: '#/components/schemas/EntityMetadata'
+        '304':
+          description: Not Modified
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '405':
+          description: Method Not Allowed
+        '412':
+          description: Precondition Failed - ETag mismatch
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+      x-preview: true
+    put:
+      tags:
+        - Packages
+      summary: /v1/packages/{bucket}/{path}
+      operationId: savePackage
+      parameters:
+        - name: bucket
+          in: path
+          description: The target bucket.
+          required: true
+          schema:
+            type: string
+        - name: path
+          in: path
+          description: Package name
+          required: true
+          schema:
+            type: string
+        - name: If-Match
+          in: header
+          description: ETag precondition.
+          required: false
+          schema:
+            type: string
+        - name: If-None-Match
+          in: header
+          description: Conditional creation precondition.
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyPackage'
+        required: true
+      responses:
+        '200':
+          description: Success
+          headers:
+            ETag:
+              description: Entity tag for the saved package
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigResourceControllerConfigWriteResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '405':
+          description: Method Not Allowed
+        '412':
+          description: Precondition Failed - ETag mismatch
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+      x-preview: true
+    delete:
+      tags:
+        - Packages
+      summary: /v1/packages/{bucket}/{path}
+      operationId: deletePackage
+      parameters:
+        - name: bucket
+          in: path
+          description: The target bucket.
+          required: true
+          schema:
+            type: string
+        - name: path
+          in: path
+          description: Package name
+          required: true
+          schema:
+            type: string
+        - name: If-Match
+          in: header
+          description: ETag precondition.
+          required: false
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Success
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '405':
+          description: Method Not Allowed
+        '409':
+          description: A policy names the package
+        '412':
+          description: Precondition Failed - ETag mismatch
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+      x-preview: true
   /v1/plugins/{bucket}/{path}:
     get:
       tags:
@@ -15612,6 +15908,79 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorData'
       x-preview: true
+  /v1/user/budgets/default:
+    get:
+      tags:
+        - Limits
+      summary: /v1/user/budgets/default
+      operationId: getUserDefaultBudget
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultBudget'
+        '401':
+          description: Invalid Authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+    put:
+      tags:
+        - Limits
+      summary: /v1/user/budgets/default
+      operationId: putUserDefaultBudget
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DefaultBudget'
+        required: true
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultBudget'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '401':
+          description: Invalid Authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
+        '500':
+          description: The server had an error while processing your request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorData'
   /v1/user/info:
     get:
       summary: /v1/user/info
@@ -17497,6 +17866,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Application
         name:
           type: string
         spec:
@@ -17542,6 +17913,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - CatalogSchema
         name:
           type: string
         spec:
@@ -17571,6 +17944,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Interceptor
         name:
           type: string
         spec:
@@ -17580,6 +17955,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Key
         name:
           type: string
         spec:
@@ -17605,6 +17982,7 @@ components:
           PolicyAssignment: '#/components/schemas/AdminPolicyAssignmentManifest'
           Plugin: '#/components/schemas/AdminPluginManifest'
           Router: '#/components/schemas/AdminRouterManifest'
+          Package: '#/components/schemas/AdminPackageManifest'
       oneOf:
         - $ref: '#/components/schemas/AdminSettingsManifest'
         - $ref: '#/components/schemas/AdminSchemaManifest'
@@ -17619,6 +17997,7 @@ components:
         - $ref: '#/components/schemas/AdminModelManifest'
         - $ref: '#/components/schemas/AdminToolSetManifest'
         - $ref: '#/components/schemas/AdminApplicationManifest'
+        - $ref: '#/components/schemas/AdminPackageManifest'
         - $ref: '#/components/schemas/AdminPolicyManifest'
         - $ref: '#/components/schemas/AdminPolicyAssignmentManifest'
     AdminModelManifest:
@@ -17626,15 +18005,30 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Model
         name:
           type: string
         spec:
           $ref: '#/components/schemas/Model'
+    AdminPackageManifest:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+            - Package
+        name:
+          type: string
+        spec:
+          $ref: '#/components/schemas/PolicyPackage'
     AdminPluginManifest:
       type: object
       properties:
         kind:
           type: string
+          enum:
+            - Plugin
         name:
           type: string
         spec:
@@ -17644,6 +18038,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - PolicyAssignment
         name:
           type: string
         spec:
@@ -17653,6 +18049,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Policy
         name:
           type: string
         spec:
@@ -17662,6 +18060,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Role
         name:
           type: string
         spec:
@@ -17671,6 +18071,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Route
         name:
           type: string
         spec:
@@ -17680,6 +18082,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Router
         name:
           type: string
         spec:
@@ -17689,6 +18093,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Schema
         name:
           type: string
         spec:
@@ -17698,6 +18104,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Settings
         name:
           type: string
         spec:
@@ -17707,6 +18115,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - ToolSet
         name:
           type: string
         spec:
@@ -17716,6 +18126,8 @@ components:
       properties:
         kind:
           type: string
+          enum:
+            - Translator
         name:
           type: string
         spec:
@@ -18062,6 +18474,8 @@ components:
           type: string
         object:
           type: string
+          enum:
+            - application
         owner:
           type: string
         reference:
@@ -18190,6 +18604,12 @@ components:
           type: string
         object:
           $ref: '#/components/schemas/PolicyObjectSet'
+        per:
+          type: array
+          items:
+            type: string
+        slice:
+          type: string
     CacheBreakpoint:
       type: object
       properties:
@@ -19597,6 +20017,11 @@ components:
         - GLOBAL
         - APPLICATION
         - USER
+    DefaultBudget:
+      type: object
+      properties:
+        budget:
+          type: string
     DeleteNotificationRequest:
       type: object
       properties:
@@ -20385,6 +20810,10 @@ components:
       enum:
         - ME
         - OTHERS
+    ListPluginProviderItem:
+      type: array
+      items:
+        $ref: '#/components/schemas/PluginProviderItem'
     ListPublication:
       type: array
       items:
@@ -20701,6 +21130,8 @@ components:
           type: string
         object:
           type: string
+          enum:
+            - model
         owner:
           type: string
         pricing:
@@ -20925,7 +21356,24 @@ components:
       properties:
         settings:
           $ref: '#/components/schemas/ObjectNode'
-        type:
+        pluginId:
+          type: string
+    PluginProviderItem:
+      type: object
+      properties:
+        description:
+          type: string
+        directory:
+          type: string
+        id:
+          type: string
+        settingsSchema:
+          $ref: '#/components/schemas/ObjectNode'
+        targets:
+          type: array
+          items:
+            type: string
+        version:
           type: string
     Policy:
       type: object
@@ -21001,6 +21449,17 @@ components:
         - type: array
           items:
             type: string
+    PolicyPackage:
+      type: object
+      properties:
+        deployments:
+          type: array
+          items:
+            type: string
+        description:
+          type: string
+        name:
+          type: string
     PolicyQuantity:
       type: string
       enum:
@@ -21368,6 +21827,9 @@ components:
           type: string
         nodeType:
           $ref: '#/components/schemas/NodeType'
+          type: string
+          enum:
+            - FOLDER
         parentPath:
           type: string
         permissions:
@@ -21401,6 +21863,9 @@ components:
           type: string
         nodeType:
           $ref: '#/components/schemas/NodeType'
+          type: string
+          enum:
+            - ITEM
         parentPath:
           type: string
         permissions:
@@ -21524,6 +21989,7 @@ components:
         - CODE_INTERPRETER_SESSION
         - USER_CONSENT
         - ADMIN_CONSENT
+        - USER_BUDGET_DEFAULT
         - TOOL_SET
         - CREDENTIALS
         - EXTERNAL_SERVICE
@@ -21540,6 +22006,7 @@ components:
         - PROJECT_KEY
         - POLICY
         - POLICY_ASSIGNMENT
+        - PACKAGE
         - ROUTE
         - GLOBAL_SETTINGS
         - RESPONSE_MAPPING
@@ -21830,6 +22297,8 @@ components:
           type: string
         object:
           type: string
+          enum:
+            - router
         owner:
           type: string
         reference:
@@ -21981,6 +22450,10 @@ components:
           type: string
         mode:
           $ref: '#/components/schemas/SpendingLimitMode'
+        autoBudgetSelection:
+          type: boolean
+        budgetMandatory:
+          type: boolean
     SubjectAny-1:
       type: object
     SubjectAny-2:
@@ -22275,6 +22748,8 @@ components:
           type: string
         object:
           type: string
+          enum:
+            - toolset
         owner:
           type: string
         reference:
@@ -22335,15 +22810,12 @@ components:
           $ref: '#/components/schemas/InterfaceType'
         out:
           $ref: '#/components/schemas/InterfaceType'
+      required:
+        - out
     TranslatorRef:
-      type: object
-      properties:
-        definition:
-          $ref: '#/components/schemas/Translator'
-        name:
-          type: string
-        inline:
-          $ref: '#/components/schemas/Translator'
+      oneOf:
+        - type: string
+        - $ref: '#/components/schemas/Translator'
     TruncatePromptError:
       required:
         - error
@@ -22467,11 +22939,7 @@ components:
           description: The user id as DIAL resolves it from the identity provider configuration (not necessarily the token's sub claim). Present only for user-based session authentication. Use this value as owner_user_id when retrieving credentials on behalf of the user.
         userClaims:
           type: object
-          additionalProperties:
-            type: array
-            description: Array representation of a specific claim value (normalized for backward compatibility)
-            items:
-              type: string
+          additionalProperties: true
           description: Normalized token claims. Present only for user-based session authentication.
         userDisplayName:
           type: string
