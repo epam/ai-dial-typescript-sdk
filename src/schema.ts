@@ -5441,6 +5441,12 @@ export interface components {
       role?: string;
       roles?: string[];
       secured?: boolean;
+      budget?: components['schemas']['KeyBudget'];
+      id?: string;
+    };
+    KeyBudget: {
+      costObject?: string;
+      policy?: string;
     };
     Limit: {
       day?: number;

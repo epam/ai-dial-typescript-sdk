@@ -41663,6 +41663,25 @@
         },
         "secured": {
           "type": "boolean"
+        },
+        "budget": {
+          "$ref": "#/components/schemas/KeyBudget"
+        },
+        "id": {
+          "type": "string",
+          "writeOnly": true
+        }
+      },
+      "x-typescript-required": []
+    },
+    "KeyBudget": {
+      "type": "object",
+      "properties": {
+        "costObject": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
         }
       },
       "x-typescript-required": []
@@ -45395,5 +45414,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "4cdc8aa7403c2927fe11e62014eaf71f5d0a5bd7b39a7d8191e4343183bab8f2"
+  "sourceHash": "fa1b1a3d96cea56e5d8a3c7207982961bbdfe3087323c76735220e282876c416"
 }
