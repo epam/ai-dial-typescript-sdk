@@ -55,6 +55,7 @@
     "openapi-fetch": "^0.17.0"
   },
   "overrides": {
+    "cross-spawn": "^7.1.0",
     "esbuild": "^0.28.2",
     "js-yaml": "^4.3.2"
   }
