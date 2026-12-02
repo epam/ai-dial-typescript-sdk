@@ -3399,6 +3399,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/user/budgets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/user/budgets */
+    get: operations['getUserBudgets'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/user/budgets/default': {
     parameters: {
       query?: never;
@@ -4230,6 +4247,7 @@ export interface components {
       object?: components['schemas']['PolicyObjectSet'];
       per?: string[];
       slice?: string;
+      packages?: string[];
     };
     /** @description A manual cache breakpoint. The part of the chat completion request up to this breakpoint will be cached by the deployment. Follow-up requests sharing the same prefix have a chance of hitting the cache and reusing the input tokens associated with this prefix. The field only makes sense for the deployments that support [prompt caching](https://docs.dialx.ai/tutorials/developers/prompt-caching). */
     CacheBreakpoint: {
@@ -4876,9 +4894,9 @@ export interface components {
       bucket?: string;
       createdAt?: number;
       etag?: string;
-      name?: string;
+      name?: string | null;
       nodeType?: components['schemas']['NodeType'];
-      parentPath?: string;
+      parentPath?: string | null;
       permissions?: components['schemas']['ResourceAccessType'][];
       resourceType?: components['schemas']['ResourceType'];
       sharedBy?: components['schemas']['ShareMetadata'][];
@@ -5307,9 +5325,9 @@ export interface components {
       contentType?: string;
       createdAt?: number;
       etag?: string;
-      name?: string;
+      name?: string | null;
       nodeType?: components['schemas']['NodeType'];
-      parentPath?: string;
+      parentPath?: string | null;
       permissions?: components['schemas']['ResourceAccessType'][];
       resourceType?: components['schemas']['ResourceType'];
       sharedBy?: components['schemas']['ShareMetadata'][];
@@ -5826,6 +5844,7 @@ export interface components {
       subject?: components['schemas']['PolicySubjectRule'][];
       ticket?: string;
       attachedTo?: string;
+      displayName?: string;
     };
     /** @enum {string} */
     PolicyKind: 'budget' | 'cap';
@@ -6012,15 +6031,15 @@ export interface components {
     ResourceEventAction: 'CREATE' | 'UPDATE' | 'DELETE';
     ResourceFolderMetadata: {
       bucket?: string;
-      items?: components['schemas']['MetadataBase'][];
-      name?: string;
+      items?: components['schemas']['MetadataBase'][] | null;
+      name?: string | null;
       nextToken?: string;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
        */
       nodeType: 'FOLDER';
-      parentPath?: string;
+      parentPath?: string | null;
       permissions?: components['schemas']['ResourceAccessType'][];
       resourceType?: components['schemas']['ResourceType'];
       sharedBy?: components['schemas']['ShareMetadata'][];
@@ -6032,13 +6051,13 @@ export interface components {
       bucket?: string;
       createdAt?: number;
       etag?: string;
-      name?: string;
+      name?: string | null;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
        */
       nodeType: 'ITEM';
-      parentPath?: string;
+      parentPath?: string | null;
       permissions?: components['schemas']['ResourceAccessType'][];
       resourceType?: components['schemas']['ResourceType'];
       sharedBy?: components['schemas']['ShareMetadata'][];
@@ -6605,6 +6624,40 @@ export interface components {
       extraData?: string;
       key?: string;
       secretExtraData?: string;
+    };
+    UserBudgets: {
+      autoBudgetSelection?: boolean;
+      budgetMandatory?: boolean;
+      budgets?: components['schemas']['UserBudgetsBudget'][];
+      defaultBudget?: string;
+    };
+    UserBudgetsBudget: {
+      budget?: string;
+      caps?: components['schemas']['UserBudgetsCap'][];
+      costObject?: string;
+      default?: boolean;
+      displayName?: string;
+      packages?: string[];
+      per?: string[];
+      slices?: components['schemas']['UserBudgetsSlice'][];
+      windows?: components['schemas']['UserBudgetsWindows'];
+    };
+    UserBudgetsCap: {
+      attached?: boolean;
+      cap?: string;
+      displayName?: string;
+      packages?: string[];
+      per?: string[];
+      slices?: components['schemas']['UserBudgetsSlice'][];
+      windows?: components['schemas']['UserBudgetsWindows'];
+    };
+    UserBudgetsSlice: {
+      slice?: string;
+      windows?: components['schemas']['UserBudgetsWindows'];
+    };
+    UserBudgetsWindows: {
+      day?: components['schemas']['CostItemLimitStats'];
+      month?: components['schemas']['CostItemLimitStats'];
     };
     UserInfoResponse: {
       /** @description List of user or API key authorization roles */
@@ -24260,6 +24313,44 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  getUserBudgets: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UserBudgets'];
+        };
+      };
+      /** @description Invalid Authentication */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
       };
       /** @description The server had an error while processing your request. */
       500: {

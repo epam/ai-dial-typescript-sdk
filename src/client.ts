@@ -748,6 +748,9 @@ export interface DIAL_SDK {
   getUserBucket: (
     init?: SDKOperationInit<operations['getUserBucket']>,
   ) => Promise<SDKOperationResponse<operations['getUserBucket']>>;
+  getUserBudgets: (
+    init?: SDKOperationInit<operations['getUserBudgets']>,
+  ) => Promise<SDKOperationResponse<operations['getUserBudgets']>>;
   getUserDefaultBudget: (
     init?: SDKOperationInit<operations['getUserDefaultBudget']>,
   ) => Promise<SDKOperationResponse<operations['getUserDefaultBudget']>>;
@@ -2018,6 +2021,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
     getUserBucket: (init?: any) =>
       client.GET(apiPaths.getUserBucketUrl, init) as Promise<
         SDKOperationResponse<operations['getUserBucket']>
+      >,
+    getUserBudgets: (init?: any) =>
+      client.GET(apiPaths.getUserBudgetsUrl, init) as Promise<
+        SDKOperationResponse<operations['getUserBudgets']>
       >,
     getUserDefaultBudget: (init?: any) =>
       client.GET(apiPaths.getUserDefaultBudgetUrl, init) as Promise<
