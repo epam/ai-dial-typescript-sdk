@@ -42865,6 +42865,9 @@
         },
         "ticket": {
           "type": "string"
+        },
+        "attachedTo": {
+          "type": "string"
         }
       },
       "x-typescript-required": []
@@ -42872,7 +42875,8 @@
     "PolicyKind": {
       "type": "string",
       "enum": [
-        "budget"
+        "budget",
+        "cap"
       ]
     },
     "PolicyObjectSet": {
@@ -45414,5 +45418,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "fa1b1a3d96cea56e5d8a3c7207982961bbdfe3087323c76735220e282876c416"
+  "sourceHash": "caa96e01b97bce1efd5653c678bd88db4c3fa5985cc503134619aff14a94d2ca"
 }
