@@ -5825,9 +5825,10 @@ export interface components {
       source?: string;
       subject?: components['schemas']['PolicySubjectRule'][];
       ticket?: string;
+      attachedTo?: string;
     };
     /** @enum {string} */
-    PolicyKind: 'budget';
+    PolicyKind: 'budget' | 'cap';
     PolicyObjectSet: string | string[];
     PolicyPackage: {
       deployments?: string[];
