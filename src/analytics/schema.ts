@@ -95,7 +95,7 @@ export interface paths {
     put?: never;
     /**
      * Import a catalog bundle (writes)
-     * @description Runs the same validation pass as the preview and, only if it finds no problem, creates each object in dependency order as its own step: tables, then pipelines, always disabled, and, with `include_access=true`, the bundle's access entries last, in one transaction; without it no access is written. On a failure part-way it deletes again what it created. 409 catalog_import_conflict under FAIL_IF_EXISTS when an object exists; 422 catalog_import_invalid when the pass finds a problem — the preview reports each one.
+     * @description Runs the same validation pass as the preview and, only if it finds no problem, creates each object in dependency order as its own step: tables, then pipelines, always disabled, and, with `include_access=true`, the bundle's access entries last, in one transaction; without it no access is written. On a failure part-way it deletes again what it created. 409 catalog_import_conflict under FAIL_IF_EXISTS when an object exists; 422 catalog_import_invalid when the pass finds a problem — the preview reports each one; 409 table_busy when another change holds a table an OVERWRITE update needs past the lock timeout (retry).
      */
     post: operations['importCatalog'];
     delete?: never;
@@ -115,7 +115,7 @@ export interface paths {
     put?: never;
     /**
      * Preview a catalog import (writes nothing)
-     * @description Runs the import's validation pass — the real create services inside a rolled-back transaction, then the arm-time pipeline checks — and returns what an import would do with each object, and with `include_access=true` with each access entry under `access`. Answers 200 whenever the bundle parses, problems included.
+     * @description Runs the import's validation pass — the real create services inside a rolled-back transaction, then the arm-time pipeline checks — and returns what an import would do with each object, and with `include_access=true` with each access entry under `access`. Answers 200 whenever the bundle parses, problems included, except 409 table_busy when another change holds a table an OVERWRITE update needs past the lock timeout (retry).
      */
     post: operations['previewCatalogImport'];
     delete?: never;
@@ -2076,18 +2076,25 @@ export interface components {
        * @example transform.model
        */
       field?: string;
+      /** @description Whether the target's value stays in place of the bundle's: true for a target-owned field of an existing object, false for a new object, a date literal, and a deployment binding whose preset changed under OVERWRITE */
+      kept?: boolean;
       /**
        * @description Object name
        * @example usage_sentiment_llm
        */
       name?: string;
       /**
+       * @description The target's value of the field on an existing object; absent on a new object or when the target leaves it unset
+       * @example gemini-2.5-pro
+       */
+      target_value?: string;
+      /**
        * @description Object kind: `table` or `pipeline`
        * @example pipeline
        */
       type?: string;
       /**
-       * @description The value
+       * @description The bundle's value; absent when only the target sets the field
        * @example gemini-2.5-flash-lite
        */
       value?: string;
@@ -2239,18 +2246,39 @@ export interface components {
       /** @description A time bucket over a declared date/timestamp input column */
       trunc?: components['schemas']['TruncRequest'];
     };
+    ImportEffect: {
+      /**
+       * @description `generation_bump` (the pipeline's generation moves, so dependent rollups wait for its next write), `rebuild_from_zero` (an aggregate rescans its input), `rearm_required` (the import disabled the pipeline) or `existing_rows_not_rederived` (rows already written keep their values until a backfill)
+       * @example generation_bump
+       * @enum {string}
+       */
+      kind?:
+        | 'generation_bump'
+        | 'rebuild_from_zero'
+        | 'rearm_required'
+        | 'existing_rows_not_rederived';
+      /**
+       * @description The pipeline affected
+       * @example usage-identity-live
+       */
+      pipeline?: string;
+    };
     ImportEntry: {
       /** @description Pipelines only: what the arm-time checks refused */
       arm_problems?: string[];
       /** @description Pipelines only: whether PATCH enabled=true would pass its arm-time checks after this import */
       armable?: boolean;
+      /** @description What an OVERWRITE import changes on the existing object; under SKIP_IF_EXISTS, what it would change. Empty for a new object */
+      changes?: components['schemas']['PlannedChange'][];
       /** @description Whether prev and next differ, ignoring enabled, state and timestamps */
       differs?: boolean;
+      /** @description Consequences of the changes that the import reports and does not act on */
+      effects?: components['schemas']['ImportEffect'][];
       /**
        * @description What import does with the object
        * @enum {string}
        */
-      import_action?: 'CREATE' | 'SKIP' | 'FAIL';
+      import_action?: 'CREATE' | 'UPDATE' | 'SKIP' | 'FAIL';
       /** @description Whether only descriptions, display names or tags differ */
       metadata_only?: boolean;
       /**
@@ -2260,13 +2288,15 @@ export interface components {
       name?: string;
       /** @description The bundle's object */
       next?: unknown;
+      /** @description What an OVERWRITE import keeps on the existing object although the bundle differs, and why */
+      not_applied?: components['schemas']['NotApplied'][];
       /** @description The target's existing object in bundle shape, as the caller may see it; absent when it is new or the caller may not see it */
       prev?: unknown;
       /** @description Why the object cannot be imported */
       problems?: string[];
       /** @description Pipelines only: the target deleted a pipeline of this name that had been enabled */
       reused_name?: boolean;
-      /** @description Import result only: `created`, `skipped`, `rolled_back`, `rollback_failed` or `failed`. Access entries report theirs in `access` */
+      /** @description Import result only: `created`, `updated`, `skipped`, `rolled_back`, `rollback_failed` or `failed`. Access entries report theirs in `access` */
       status?: string;
     };
     ImportPreview: {
@@ -2621,6 +2651,25 @@ export interface components {
        * @example parent_deployment IS NULL
        */
       prefer_sql?: string;
+    };
+    NotApplied: {
+      /**
+       * @description `extra_column` (never dropped), `column_order` (never reordered), `sensitive_loosening` (sensitivity is never cleared) or `target_owned` (an environment-specific field)
+       * @example extra_column
+       * @enum {string}
+       */
+      kind?:
+        | 'extra_column'
+        | 'column_order'
+        | 'sensitive_loosening'
+        | 'target_owned';
+      /**
+       * @description The column or field concerned
+       * @example local_note
+       */
+      name?: string;
+      /** @description Why it is kept */
+      reason?: string;
     };
     OffsetPage: {
       type: 'OffsetPage';
@@ -3008,6 +3057,31 @@ export interface components {
         | 'undeclared_writer'
         | 'group_trigger'
         | 'not_class1';
+    };
+    PlannedChange: {
+      /**
+       * @description The members that change
+       * @example [
+       *       "description"
+       *     ]
+       */
+      fields?: string[];
+      /**
+       * @description The column, for a column change
+       * @example client_version
+       */
+      name?: string;
+      /**
+       * @description `update_table` (PUT /v1/tables/{name}), `add_column` or `update_column` (PATCH /v1/tables/{name}/schema), `disable` or `redeclare` (PATCH /v1/pipelines/{name})
+       * @example add_column
+       * @enum {string}
+       */
+      op?:
+        | 'update_table'
+        | 'add_column'
+        | 'update_column'
+        | 'disable'
+        | 'redeclare';
     };
     PreviewColumnDto: {
       /**
@@ -4798,7 +4872,7 @@ export interface operations {
   importCatalog: {
     parameters: {
       query: {
-        /** @description What to do with a bundle object that already exists: FAIL_IF_EXISTS refuses the import (409), SKIP_IF_EXISTS keeps the existing object unchanged and imports the rest. OVERWRITE is refused (422): import never changes an existing object's definition, columns or pipeline. An existing access entry never conflicts: with include_access, the bundle's entries are written under either policy. */
+        /** @description What to do with a bundle object that already exists: FAIL_IF_EXISTS refuses the import (409); SKIP_IF_EXISTS keeps the existing object unchanged and imports the rest, reporting what OVERWRITE would change; OVERWRITE updates it where that is safe (adds columns, updates table and column metadata, re-declares a pipeline), keeps environment-specific fields, never drops, renames or retypes anything, and refuses an object it cannot bring to the bundle. An existing access entry never conflicts: with include_access, the bundle's entries are written under every policy. */
         resolution_policy: 'FAIL_IF_EXISTS' | 'SKIP_IF_EXISTS' | 'OVERWRITE';
         /** @description Accept creating a pipeline whose name this environment used before. The Enrichment Runner keeps a deleted pipeline's scan cursor, dead letters and spend counters by name, so a recreated one resumes from them */
         acknowledge_reused_names?: boolean;
@@ -4907,7 +4981,7 @@ export interface operations {
   previewCatalogImport: {
     parameters: {
       query: {
-        /** @description What to do with a bundle object that already exists: FAIL_IF_EXISTS refuses the import (409), SKIP_IF_EXISTS keeps the existing object unchanged and imports the rest. OVERWRITE is refused (422): import never changes an existing object's definition, columns or pipeline. An existing access entry never conflicts: with include_access, the bundle's entries are written under either policy. */
+        /** @description What to do with a bundle object that already exists: FAIL_IF_EXISTS refuses the import (409); SKIP_IF_EXISTS keeps the existing object unchanged and imports the rest, reporting what OVERWRITE would change; OVERWRITE updates it where that is safe (adds columns, updates table and column metadata, re-declares a pipeline), keeps environment-specific fields, never drops, renames or retypes anything, and refuses an object it cannot bring to the bundle. An existing access entry never conflicts: with include_access, the bundle's entries are written under every policy. */
         resolution_policy: 'FAIL_IF_EXISTS' | 'SKIP_IF_EXISTS' | 'OVERWRITE';
         /** @description Accept creating a pipeline whose name this environment used before. The Enrichment Runner keeps a deleted pipeline's scan cursor, dead letters and spend counters by name, so a recreated one resumes from them */
         acknowledge_reused_names?: boolean;
