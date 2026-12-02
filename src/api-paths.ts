@@ -600,6 +600,7 @@ export const getTranslatorMetadataUrl = (bucket: string, path: string) => {
 };
 
 export const getUserBucketUrl = '/v1/bucket';
+export const getUserBudgetsUrl = '/v1/user/budgets';
 export const getUserDefaultBudgetUrl = '/v1/user/budgets/default';
 export const getUserInfoUrl = '/v1/user/info';
 export const getUserLimitsUrl = '/v1/user/limits';
