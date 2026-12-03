@@ -5377,9 +5377,6 @@
             "example": "request_time",
             "type": "string"
           },
-          "empty": {
-            "type": "boolean"
-          },
           "interval": {
             "description": "Positive number of units after which a row expires; zero or negative is rejected (422)",
             "example": 90,
