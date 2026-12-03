@@ -38705,6 +38705,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "moderation": {
+          "type": "boolean"
+        },
+        "transcription": {
+          "type": "boolean"
         }
       },
       "x-typescript-required": []
@@ -42516,7 +42522,9 @@
       "enum": [
         "CHAT",
         "COMPLETION",
-        "EMBEDDING"
+        "EMBEDDING",
+        "MODERATION",
+        "TRANSCRIPTION"
       ]
     },
     "MoveResourcesRequest": {
@@ -43134,10 +43142,24 @@
       "type": "object",
       "properties": {
         "ifFalse": {
-          "$ref": "#/components/schemas/PricingRate"
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/components/schemas/PricingRate"
+            }
+          ]
         },
         "ifTrue": {
-          "$ref": "#/components/schemas/PricingRate"
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/components/schemas/PricingRate"
+            }
+          ]
         },
         "rate": {
           "type": "string"
@@ -43512,6 +43534,9 @@
         },
         "target": {
           "$ref": "#/components/schemas/ResourceDependencyTarget"
+        },
+        "delegate": {
+          "type": "boolean"
         }
       },
       "x-typescript-required": []
@@ -43579,7 +43604,6 @@
           "type": "string"
         },
         "nodeType": {
-          "$ref": "#/components/schemas/NodeType",
           "type": "string",
           "enum": [
             "FOLDER"
@@ -43638,7 +43662,6 @@
           "nullable": true
         },
         "nodeType": {
-          "$ref": "#/components/schemas/NodeType",
           "type": "string",
           "enum": [
             "ITEM"
@@ -44211,6 +44234,12 @@
         },
         "editorUrl": {
           "type": "string"
+        },
+        "resourceDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ResourceDependency"
+          }
         }
       },
       "x-typescript-required": []
@@ -45634,5 +45663,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "e722b739eba031a25b40cd46b7277492a36a5f0c29b058796faa9b3055e884e0"
+  "sourceHash": "594ce050f8ca70e5aa91f9b5d01978dd08a709c6eab07f3cf4364e4102765b74"
 }

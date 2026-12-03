@@ -4261,6 +4261,8 @@ export interface components {
       fine_tune?: boolean;
       inference?: boolean;
       scale_types?: string[];
+      moderation?: boolean;
+      transcription?: boolean;
     };
     /** @description JSON Schema document describing a catalog entity type. Alongside standard JSON Schema keywords it carries `dial`-prefixed extension properties; `$id` is required and must be non-blank. */
     CatalogSchema: {
@@ -5710,7 +5712,8 @@ export interface components {
       interface_configs?: components['schemas']['MapStringInterfaceConfigData'];
     };
     /** @enum {string} */
-    ModelType: 'CHAT' | 'COMPLETION' | 'EMBEDDING';
+    ModelType:
+      'CHAT' | 'COMPLETION' | 'EMBEDDING' | 'MODERATION' | 'TRANSCRIPTION';
     MoveResourcesRequest: {
       destinationUrl?: string;
       overwrite?: boolean;
@@ -5878,8 +5881,8 @@ export interface components {
       cache_write?: string | components['schemas']['PricingRate'];
     };
     PricingRate: {
-      ifFalse?: components['schemas']['PricingRate'];
-      ifTrue?: components['schemas']['PricingRate'];
+      ifFalse?: string | components['schemas']['PricingRate'];
+      ifTrue?: string | components['schemas']['PricingRate'];
       rate?: string;
       test?: components['schemas']['Condition'];
     };
@@ -6014,6 +6017,7 @@ export interface components {
       /** @description When true, an unresolvable or unconsented dependency fails the call with 403. When false (default), the dependency degrades silently. */
       required?: boolean;
       target?: components['schemas']['ResourceDependencyTarget'];
+      delegate?: boolean;
     };
     ResourceDependencyTarget: {
       /** @description A DIAL resource URL in one of two forms: `<type>/<bucket>/<path>`, a concrete bucket (e.g. "files/public/policies/"), or `<type>/{current-user}/<path>`, the calling user's own bucket (e.g. "skills/{current-user}/"). Checked when the application is written through the API; an application from a config file is not checked on load, and an entry that does not follow the grammar never resolves. */
@@ -6278,6 +6282,7 @@ export interface components {
       decision?: components['schemas']['RouterDecision'];
       mode?: components['schemas']['RouterMode'];
       editorUrl?: string;
+      resourceDependencies?: components['schemas']['ResourceDependency'][];
     };
     RouterData: {
       application?: string;
