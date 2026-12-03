@@ -16347,9 +16347,6 @@
           "example": "request_time",
           "type": "string"
         },
-        "empty": {
-          "type": "boolean"
-        },
         "interval": {
           "description": "Positive number of units after which a row expires; zero or negative is rejected (422)",
           "example": 90,
@@ -16711,5 +16708,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "576eecbc78bd2848b694cf7bd6ea676fa75c263e5d709632a57c38a231127e69"
+  "sourceHash": "c1f93c57eed099b4b91fab4ae5cabf09ccce140ca915cbaa27f0cd6e35501740"
 }

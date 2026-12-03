@@ -4318,7 +4318,6 @@ export interface components {
        * @example request_time
        */
       column?: string;
-      empty?: boolean;
       /**
        * Format: int32
        * @description Positive number of units after which a row expires; zero or negative is rejected (422)
