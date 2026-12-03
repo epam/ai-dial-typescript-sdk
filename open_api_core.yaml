@@ -18476,6 +18476,10 @@ components:
           type: array
           items:
             type: string
+        moderation:
+          type: boolean
+        transcription:
+          type: boolean
     CatalogSchema:
       required:
         - $id
@@ -21022,6 +21026,8 @@ components:
         - CHAT
         - COMPLETION
         - EMBEDDING
+        - MODERATION
+        - TRANSCRIPTION
     MoveResourcesRequest:
       type: object
       properties:
@@ -21391,9 +21397,13 @@ components:
       type: object
       properties:
         ifFalse:
-          $ref: '#/components/schemas/PricingRate'
+          oneOf:
+            - type: string
+            - $ref: '#/components/schemas/PricingRate'
         ifTrue:
-          $ref: '#/components/schemas/PricingRate'
+          oneOf:
+            - type: string
+            - $ref: '#/components/schemas/PricingRate'
         rate:
           type: string
         test:
@@ -21644,6 +21654,8 @@ components:
           type: boolean
         target:
           $ref: '#/components/schemas/ResourceDependencyTarget'
+        delegate:
+          type: boolean
     ResourceDependencyTarget:
       type: object
       properties:
@@ -21688,7 +21700,6 @@ components:
         nextToken:
           type: string
         nodeType:
-          $ref: '#/components/schemas/NodeType'
           type: string
           enum:
             - FOLDER
@@ -21726,7 +21737,6 @@ components:
           type: string
           nullable: true
         nodeType:
-          $ref: '#/components/schemas/NodeType'
           type: string
           enum:
             - ITEM
@@ -22112,6 +22122,10 @@ components:
           $ref: '#/components/schemas/RouterMode'
         editorUrl:
           type: string
+        resourceDependencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceDependency'
     RouterData:
       type: object
       properties:
