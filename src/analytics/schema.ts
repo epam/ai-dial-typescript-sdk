@@ -652,7 +652,7 @@ export interface paths {
     put?: never;
     /**
      * Execute a structured query, returning CSV
-     * @description Runs the structured query exactly as `/v1/queries/execute` does — same request body, validation, default limit 100 and maximum limit 1000 (a higher limit is rejected, never clamped), budget and errors — and returns the result as an RFC 4180 CSV attachment: UTF-8 without a BOM, CRLF line ends, a header row that is present even when no row matches. A null cell is an empty field, the empty string is `""`, arrays and objects are compact JSON text, and nothing is escaped for spreadsheets. `totalCount` (offset paging with `include_total`) is returned in the `X-Total-Count` header. Errors are `ErrorView` JSON.
+     * @description Runs the structured query exactly as `/v1/queries/execute` does — same request body, validation, default limit 100 and maximum limit 1000 (a higher limit is rejected, never clamped), budget and errors — and returns the result as an RFC 4180 CSV attachment: UTF-8 without a BOM, CRLF line ends, a header row that is present even when no row matches. A null cell is an empty field, the empty string is `""`, arrays and objects are compact JSON text, and nothing is escaped for spreadsheets. `totalCount` (offset paging with `include_total`) is returned in the `X-Total-Count` header. Errors are `ErrorView` JSON. With `QUERY_CSV_STREAMING=true` (streaming mode) there is no default or maximum limit: a request with no limit returns every row, a stated limit runs as written, rows are written as they are produced with no `Content-Length`, and a failure after the first byte ends the connection without completing the response, so a transfer that did not complete is an incomplete export. `include_total` is then ignored and no `X-Total-Count` is sent.
      */
     post: operations['executeQueryCsv'];
     delete?: never;
@@ -694,7 +694,7 @@ export interface paths {
     put?: never;
     /**
      * Execute an ad-hoc SQL SELECT, returning CSV
-     * @description Runs the statement exactly as `/v1/queries/execute-sql` does — same SQL subset, governance, limits, `INFORMATION_SCHEMA` handling and errors — and returns the result as an RFC 4180 CSV attachment in the format `/v1/queries/execute-csv` describes. The header row carries the same column names execute-sql uses as row keys.
+     * @description Runs the statement exactly as `/v1/queries/execute-sql` does — same SQL subset, governance, limits, `INFORMATION_SCHEMA` handling and errors — and returns the result as an RFC 4180 CSV attachment in the format `/v1/queries/execute-csv` describes. The header row carries the same column names execute-sql uses as row keys. With `QUERY_CSV_STREAMING=true` (streaming mode) there is no default or maximum limit: a request with no limit returns every row, a stated limit runs as written, rows are written as they are produced with no `Content-Length`, and a failure after the first byte ends the connection without completing the response, so a transfer that did not complete is an incomplete export. An `INFORMATION_SCHEMA` statement is answered as in capped mode.
      */
     post: operations['executeSqlCsv'];
     delete?: never;
@@ -1089,15 +1089,15 @@ export interface components {
     };
     AccessEntryBodyDto: {
       /** @description The role's column allowlist, sorted: exposed column names of this table and `<enrichment>.<column>` for its enrichments' columns; null places no restriction. */
-      columns?: string[];
+      columns?: string[] | null;
       /** @description The privileges the role holds on this table, in the order get, read, sensitive, write, modify. Implication is derived when a check runs and never written here. */
       privileges?: string[];
       /** @description The role's row policy as a `filter`, or null for none. */
-      rows?: components['schemas']['RowsDto'];
+      rows?: components['schemas']['RowsDto'] | null;
     };
     AccessEntryDto: {
       /** @description The role's column allowlist, sorted: exposed column names of this table and `<enrichment>.<column>` for its enrichments' columns; null places no restriction. */
-      columns?: string[];
+      columns?: string[] | null;
       /**
        * Format: int64
        * @description The table's access generation; send it back on PUT
@@ -1110,11 +1110,11 @@ export interface components {
       /** @description The raw provider role, decoded and trimmed */
       role?: string;
       /** @description The role's row policy as a `filter`, or null for none. */
-      rows?: components['schemas']['RowsDto'];
+      rows?: components['schemas']['RowsDto'] | null;
     };
     AccessEntryReplacedDto: {
       /** @description The role's column allowlist, sorted: exposed column names of this table and `<enrichment>.<column>` for its enrichments' columns; null places no restriction. */
-      columns?: string[];
+      columns?: string[] | null;
       /**
        * Format: int64
        * @description The table's new access generation
@@ -1127,7 +1127,7 @@ export interface components {
       /** @description The raw provider role, decoded and trimmed */
       role?: string;
       /** @description The role's row policy as a `filter`, or null for none. */
-      rows?: components['schemas']['RowsDto'];
+      rows?: components['schemas']['RowsDto'] | null;
     };
     AccessImportEntry: {
       /**
@@ -1140,7 +1140,7 @@ export interface components {
       /** @description The bundle's entry as a PUT of it would store it; as bound from the bundle when FAIL */
       next?: components['schemas']['BundleAccessEntry'];
       /** @description The target's entry for the role, or null when it has none */
-      prev?: components['schemas']['BundleAccessEntry'];
+      prev?: components['schemas']['BundleAccessEntry'] | null;
       /** @description Why the entry cannot be imported */
       problems?: string[];
       /**
@@ -1227,9 +1227,7 @@ export interface components {
       /** @description The allowed pairs; an empty list allows no route */
       routes: components['schemas']['AppRouteDto'][];
     };
-    ArrayExpr: {
-      type: 'ArrayExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    ArrayExpr: Omit<components['schemas']['Expr'], 'type'> & {
       items?: (
         | components['schemas']['ArrayExpr']
         | components['schemas']['CaseExpr']
@@ -1241,7 +1239,21 @@ export interface components {
         | components['schemas']['ValueExpr']
         | components['schemas']['WindowExpr']
       )[];
-    });
+      /** @enum {string} */
+      type: 'array';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'array';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'array';
+    };
     /** @description One recorded change to an audited catalog resource. */
     AuditActivityDto: {
       /**
@@ -1422,11 +1434,11 @@ export interface components {
     };
     BundleAccessEntry: {
       /** @description The role's column allowlist, or null for every column */
-      columns?: string[];
+      columns?: string[] | null;
       /** @description The privileges: a subset of get, read, sensitive, write and modify */
       privileges?: string[];
       /** @description The role's row policy as `filter` (or, read, `where`), or null for none */
-      rows?: components['schemas']['RowsDto'];
+      rows?: components['schemas']['RowsDto'] | null;
     };
     BundlePipeline: {
       /** @description Whether the pipeline was enabled on the exporting environment. Informational: import always creates it disabled */
@@ -1466,12 +1478,9 @@ export interface components {
         | components['schemas']['WindowExpr'];
       when?:
         | components['schemas']['ComparisonNode']
-        | components['schemas']['LogicalNode']
-        | components['schemas']['SubqueryNode'];
+        | components['schemas']['LogicalNode'];
     };
-    CaseExpr: {
-      type: 'CaseExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    CaseExpr: Omit<components['schemas']['Expr'], 'type'> & {
       else?:
         | components['schemas']['ArrayExpr']
         | components['schemas']['CaseExpr']
@@ -1482,8 +1491,22 @@ export interface components {
         | components['schemas']['ParamExpr']
         | components['schemas']['ValueExpr']
         | components['schemas']['WindowExpr'];
+      /** @enum {string} */
+      type: 'case';
       when?: components['schemas']['CaseBranch'][];
-    });
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'case';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'case';
+    };
     CatalogBundle: {
       /** @description Present only when exported with include_access: table -> role -> entry, for every covered table, system tables included. A key may name a table the bundle does not carry, which import then requires on the target. Imported only with include_access=true */
       access?: {
@@ -1565,19 +1588,19 @@ export interface components {
        * @description Description (max 1024 chars); omit/null to leave, blank to clear
        * @example Total money spent by the user
        */
-      description?: string;
+      description?: string | null;
       /**
        * @description Display name (max 128 chars); omit/null to leave, blank to clear
        * @example Total money spend
        */
-      display_name?: string;
+      display_name?: string | null;
       /** @description Not accepted here (422): an enum column's domain is fixed for the life of the column, because changing it rewrites the ClickHouse column and can fail against rows already stored; widen a domain by dropping and re-adding the column */
       enum_values?: string[];
       /**
        * @description Heavy flag — omit the column from wildcard projections; omit/null to leave unchanged
        * @example true
        */
-      heavy?: boolean;
+      heavy?: boolean | null;
       /**
        * @description Exposed name of the column to update
        * @example email
@@ -1587,12 +1610,12 @@ export interface components {
        * @description Sensitive flag; omit/null to leave unchanged
        * @example true
        */
-      sensitive?: boolean;
+      sensitive?: boolean | null;
       /**
        * @description Tag (max 64 chars); omit/null to leave, blank to clear
        * @example user_email
        */
-      tag?: string;
+      tag?: string | null;
     };
     ColumnRequest: {
       /** @description Column description */
@@ -1700,15 +1723,6 @@ export interface components {
         | 'le'
         | 'ge'
         | 'in';
-    };
-    CompositeQuery: {
-      block?: components['schemas']['StructuredQuery'];
-      columns?: components['schemas']['RelationColumn'][];
-      source?:
-        | components['schemas']['DerivedRelation']
-        | components['schemas']['EntityRelation']
-        | components['schemas']['JoinRelation']
-        | components['schemas']['SetOpRelation'];
     };
     CreatePipelineRequest: {
       /** @description Execution knobs the runner applies (`enrich` only); every member optional, and an omitted one means the runner's own configured default */
@@ -1850,7 +1864,7 @@ export interface components {
        * @example chat_completion
        * @enum {string}
        */
-      preset?: 'CHAT_COMPLETION' | 'DIAL_APP_ROUTE';
+      preset?: 'chat_completion' | 'dial_app_route';
       /** @description The JSON request body to render, with {{placeholder}} substitutions. Not a bare prompt: it is parsed as a JSON object and params plus response_format are overlaid onto it. Forbidden for `sql`. */
       request_template?: string;
       /** @description A response schema to hold the model to verbatim, instead of the one composed from `outputs` and the target's columns. While it is present it wins, so clearing it on a later PATCH is what switches a declaration over to composition. */
@@ -1867,15 +1881,27 @@ export interface components {
        * @example llm
        * @enum {string}
        */
-      type?: 'LLM' | 'SQL';
+      type?: 'llm' | 'sql';
     };
-    CursorPage: {
-      type: 'CursorPage';
-    } & (Omit<components['schemas']['PageSpec'], 'type'> & {
+    CursorPage: Omit<components['schemas']['PageSpec'], 'type'> & {
       cursor?: string;
       /** Format: int32 */
       limit?: number;
-    });
+      /** @enum {string} */
+      type: 'cursor';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'cursor';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'cursor';
+    };
     DashboardCreatePermissions: {
       create_private?: boolean;
       create_public?: boolean;
@@ -1908,7 +1934,7 @@ export interface components {
       /** @description What the calling caller may do to this dashboard */
       permissions?: components['schemas']['DashboardPermissions'];
       /** @description The client's free-form dashboard settings, returned as sent */
-      settings?: string;
+      settings?: Record<string, never>;
       /** @description The dashboard's time intent, in the saved-query time model */
       time?: components['schemas']['SavedQueryTime'];
       /** Format: date-time */
@@ -1949,17 +1975,17 @@ export interface components {
       /** @description Optional free-text description */
       description?: string;
       /**
-       * @description Required on a replace: the generation the client last read; rejected on a create
+       * @description Required on a replace: the generation the client last read; rejected on a create, where null counts as absent
        * @example 3
        */
-      generation?: string;
+      generation?: number | null;
       /**
        * @description Display name; required and non-blank
        * @example Weekly adoption
        */
       name?: string;
-      /** @description Any JSON object the client keeps with the dashboard; stored and returned as sent */
-      settings?: string;
+      /** @description Any JSON object the client keeps with the dashboard; stored and returned as sent; null counts as absent */
+      settings?: Record<string, never> | null;
       /** @description The dashboard's time intent, in the saved-query time model */
       time?: components['schemas']['SavedQueryTime'];
       /**
@@ -1981,7 +2007,7 @@ export interface components {
       /** Format: int32 */
       row_limit?: number;
       saved_query_id?: string;
-      settings?: components['schemas']['JsonNode'];
+      settings?: Record<string, never>;
       title?: string;
       value_column?: string;
       /** @enum {string} */
@@ -2061,14 +2087,6 @@ export interface components {
        * @enum {string}
        */
       write?: 'append' | 'upsert_by_key';
-    };
-    DerivedRelation: components['schemas']['Relation'] & {
-      query?: components['schemas']['CompositeQuery'];
-    };
-    EntityRelation: components['schemas']['Relation'] & {
-      columns?: components['schemas']['RelationColumn'][];
-      entity?: string;
-      finalRead?: boolean;
     };
     EnvSpecificValue: {
       /**
@@ -2165,11 +2183,23 @@ export interface components {
     Expr: {
       type: string;
     };
-    FieldExpr: {
-      type: 'FieldExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    FieldExpr: Omit<components['schemas']['Expr'], 'type'> & {
       name?: string;
-    });
+      /** @enum {string} */
+      type: 'field';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'field';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'field';
+    };
     /** @description One filter term; a request's terms are combined with AND. */
     FilterDto: {
       /**
@@ -2190,12 +2220,24 @@ export interface components {
       value?: string;
     };
     FilterNode: unknown;
-    FnExpr: {
-      type: 'FnExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    FnExpr: Omit<components['schemas']['Expr'], 'type'> & {
       distinct?: boolean;
       name?: string;
-    });
+      /** @enum {string} */
+      type: 'fn';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'fn';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'fn';
+    };
     FrameBound: {
       /** @enum {string} */
       kind?:
@@ -2455,70 +2497,7 @@ export interface components {
       /** @description SQL body. Exactly one of 'query' or 'sql' must be set. */
       sql?: string;
     };
-    JoinColumn: {
-      column?: components['schemas']['RelationColumn'];
-      fromLeft?: boolean;
-      sourceName?: string;
-    };
-    JoinRelation: components['schemas']['Relation'] & {
-      joinColumns?: components['schemas']['JoinColumn'][];
-      /** @enum {string} */
-      kind?: 'INNER' | 'LEFT' | 'RIGHT' | 'FULL' | 'CROSS';
-      left?:
-        | components['schemas']['DerivedRelation']
-        | components['schemas']['EntityRelation']
-        | components['schemas']['JoinRelation']
-        | components['schemas']['SetOpRelation'];
-      on?:
-        | components['schemas']['ComparisonNode']
-        | components['schemas']['LogicalNode']
-        | components['schemas']['SubqueryNode'];
-      right?:
-        | components['schemas']['DerivedRelation']
-        | components['schemas']['EntityRelation']
-        | components['schemas']['JoinRelation']
-        | components['schemas']['SetOpRelation'];
-    };
-    JsonNode: {
-      array?: boolean;
-      bigDecimal?: boolean;
-      bigInteger?: boolean;
-      binary?: boolean;
-      boolean?: boolean;
-      container?: boolean;
-      double?: boolean;
-      embeddedValue?: boolean;
-      empty?: boolean;
-      float?: boolean;
-      floatingPointNumber?: boolean;
-      int?: boolean;
-      integralNumber?: boolean;
-      long?: boolean;
-      missingNode?: boolean;
-      /** @enum {string} */
-      nodeType?:
-        | 'ARRAY'
-        | 'BINARY'
-        | 'BOOLEAN'
-        | 'MISSING'
-        | 'NULL'
-        | 'NUMBER'
-        | 'OBJECT'
-        | 'POJO'
-        | 'STRING';
-      null?: boolean;
-      number?: boolean;
-      object?: boolean;
-      pojo?: boolean;
-      short?: boolean;
-      string?: boolean;
-      /** @deprecated */
-      textual?: boolean;
-      valueNode?: boolean;
-    };
-    LambdaExpr: {
-      type: 'LambdaExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    LambdaExpr: Omit<components['schemas']['Expr'], 'type'> & {
       body?:
         | components['schemas']['ArrayExpr']
         | components['schemas']['CaseExpr']
@@ -2530,21 +2509,47 @@ export interface components {
         | components['schemas']['ValueExpr']
         | components['schemas']['WindowExpr'];
       params?: string[];
-    });
-    LambdaParamExpr: {
-      type: 'LambdaParamExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+      /** @enum {string} */
+      type: 'lambda';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'lambda';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'lambda';
+    };
+    LambdaParamExpr: Omit<components['schemas']['Expr'], 'type'> & {
       name?: string;
-    });
+      /** @enum {string} */
+      type: 'lambda_param';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'lambda_param';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'lambda_param';
+    };
     LayoutRequestDto: {
       /** @description Height in rows, 1 or more */
-      h?: string;
+      h?: number;
       /** @description Width in columns, 1 to 12; x + w must not exceed 12 */
-      w?: string;
+      w?: number;
       /** @description Column, 0 to 11 */
-      x?: string;
+      x?: number;
       /** @description Row, 0 or more */
-      y?: string;
+      y?: number;
     };
     LeftBehindItem: {
       entry?: components['schemas']['BundleAccessEntry'];
@@ -2555,7 +2560,6 @@ export interface components {
       args?: (
         | components['schemas']['ComparisonNode']
         | components['schemas']['LogicalNode']
-        | components['schemas']['SubqueryNode']
       )[];
       /** @enum {string} */
       op?: 'and' | 'or' | 'not';
@@ -2671,15 +2675,27 @@ export interface components {
       /** @description Why it is kept */
       reason?: string;
     };
-    OffsetPage: {
-      type: 'OffsetPage';
-    } & (Omit<components['schemas']['PageSpec'], 'type'> & {
+    OffsetPage: Omit<components['schemas']['PageSpec'], 'type'> & {
       include_total?: boolean;
       /** Format: int32 */
       limit?: number;
       /** Format: int64 */
       offset?: number;
-    });
+      /** @enum {string} */
+      type: 'offset';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'offset';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'offset';
+    };
     /** @description OTLP export response; an empty partial_success means the whole batch was accepted. */
     OtlpExportResponse: {
       partial_success?: {
@@ -2738,11 +2754,23 @@ export interface components {
     PageSpec: {
       type: string;
     };
-    ParamExpr: {
-      type: 'ParamExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    ParamExpr: Omit<components['schemas']['Expr'], 'type'> & {
       name?: string;
-    });
+      /** @enum {string} */
+      type: 'param';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'param';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'param';
+    };
     PartitionByDto: {
       column?: string;
       /** @enum {string} */
@@ -2849,7 +2877,7 @@ export interface components {
        * @example chat_completion
        * @enum {string}
        */
-      preset?: 'CHAT_COMPLETION' | 'DIAL_APP_ROUTE';
+      preset?: 'chat_completion' | 'dial_app_route';
       /** @description The JSON request body to render; forbidden for `sql` */
       request_template?: string;
       /** @description A stored response schema, which wins over composition while present; omitting it on a declaration patch clears it */
@@ -2866,7 +2894,7 @@ export interface components {
        * @example llm
        * @enum {string}
        */
-      type?: 'LLM' | 'SQL';
+      type?: 'llm' | 'sql';
     };
     PermissionsDto: {
       /** @description Whether column policies hide at least one of this table's columns from the caller; false for a caller no column policy narrows. On a system table's revision snapshot, which carries no columns, true whenever a column policy confines the caller. The policies are readable only through GET /v1/tables/{name}/access */
@@ -3020,7 +3048,7 @@ export interface components {
        * @example chat_completion
        * @enum {string}
        */
-      preset?: 'CHAT_COMPLETION' | 'DIAL_APP_ROUTE';
+      preset?: 'chat_completion' | 'dial_app_route';
       /** @description The JSON request body rendered per row or per group (`llm` only) */
       request_template?: string;
       /** @description The schema this declaration **stores**, served verbatim and absent when it stores none. Not the resolved one — that is the top-level `response_schema`. */
@@ -3037,7 +3065,7 @@ export interface components {
        * @example llm
        * @enum {string}
        */
-      type?: 'LLM' | 'SQL';
+      type?: 'llm' | 'sql';
     };
     PipelineUnclampedReadDto: {
       /**
@@ -3216,14 +3244,14 @@ export interface components {
     };
     PutAccessEntryRequest: {
       /** @description The role's column allowlist, non-empty: exposed column names of this table and `<enrichment>.<column>` for its enrichments' columns. Absent or null for every column. */
-      columns?: string[];
+      columns?: string[] | null;
       /**
        * Format: int64
        * @description The access generation last read from GET .../access or .../access?role={role}; required, an integer. Refused 409 access_conflict when above the table's or older than this role's last change, unless the entry sent equals the stored one.
        */
-      generation?: string;
+      generation?: number;
       /** @description The privileges to hold: a subset of get, read, sensitive, write and modify. Absent or null means none. `*` takes only get, read and sensitive; a system table takes no write or modify; an enrichment takes only write and modify. */
-      privileges?: string[];
+      privileges?: string[] | null;
       /** @description The role's row policy as `filter` or `where`; absent or null for none */
       rows?: components['schemas']['RowsDto'];
     };
@@ -3482,62 +3510,6 @@ export interface components {
        */
       rows_written?: number;
     };
-    Relation: unknown;
-    RelationColumn: {
-      /** @enum {string} */
-      elementKind?:
-        | 'STRING'
-        | 'INT32'
-        | 'INT64'
-        | 'FLOAT64'
-        | 'DECIMAL'
-        | 'BOOL'
-        | 'DATE'
-        | 'TIMESTAMP'
-        | 'ARRAY'
-        | 'OBJECT';
-      /** @enum {string} */
-      elementType?:
-        | 'string'
-        | 'integer'
-        | 'long'
-        | 'decimal'
-        | 'boolean'
-        | 'date'
-        | 'timestamp'
-        | 'uuid'
-        | 'enum'
-        | 'object'
-        | 'array'
-        | 'map';
-      /** @enum {string} */
-      kind?:
-        | 'STRING'
-        | 'INT32'
-        | 'INT64'
-        | 'FLOAT64'
-        | 'DECIMAL'
-        | 'BOOL'
-        | 'DATE'
-        | 'TIMESTAMP'
-        | 'ARRAY'
-        | 'OBJECT';
-      name?: string;
-      /** @enum {string} */
-      type?:
-        | 'string'
-        | 'integer'
-        | 'long'
-        | 'decimal'
-        | 'boolean'
-        | 'date'
-        | 'timestamp'
-        | 'uuid'
-        | 'enum'
-        | 'object'
-        | 'array'
-        | 'map';
-    };
     RenameColumn: {
       /**
        * @description Current exposed column name
@@ -3567,16 +3539,15 @@ export interface components {
       /** @description The rows the role may read, in the structured query's filter grammar (CQL2-JSON). No aggregate or window functions, subqueries or enrichment fields, and no `param` other than the caller values `caller.user_hash` and `caller.project`. */
       filter?:
         | components['schemas']['ComparisonNode']
-        | components['schemas']['LogicalNode']
-        | components['schemas']['SubqueryNode'];
+        | components['schemas']['LogicalNode'];
       /** @description Request only, instead of `filter`: the same policy as the SQL condition that would follow WHERE, for example `user_hash = caller.user_hash()` (the spelling without parentheses is accepted too). Translated to a `filter`, which is what is stored. */
       where?: string;
     };
     SavedQueryChart: {
       legend?: components['schemas']['SavedQueryChartLegend'];
-      type?: string;
-      x_field?: string;
-      y_field?: string[];
+      type?: string | null;
+      x_field?: string | null;
+      y_field?: string[] | null;
     };
     SavedQueryChartLegend: {
       position?: string;
@@ -3625,13 +3596,13 @@ export interface components {
        * @example chart
        * @enum {string}
        */
-      result_view?: 'TABLE' | 'CHART';
+      result_view?: 'table' | 'chart';
       /**
        * @description Sharing scope
        * @example personal
        * @enum {string}
        */
-      scope?: 'PERSONAL' | 'COMMON';
+      scope?: 'personal' | 'common';
       /**
        * @description Every entity the body reads from, derived from the body. One element for a structured (query-kind) body or a single-entity SQL one; more than one for a SQL body that joins, or subqueries against, another entity.
        * @example [
@@ -3675,13 +3646,13 @@ export interface components {
        * @example chart
        * @enum {string}
        */
-      result_view?: 'TABLE' | 'CHART';
+      result_view?: 'table' | 'chart';
       /**
        * @description Sharing scope; 'common' requires SAVED_QUERY_PUBLISH to write
        * @example personal
        * @enum {string}
        */
-      scope?: 'PERSONAL' | 'COMMON';
+      scope?: 'personal' | 'common';
       /**
        * @description SQL body. Exactly one of 'query' or 'sql' must be set.
        * @example SELECT count(*) FROM dial_usage_log
@@ -3699,7 +3670,7 @@ export interface components {
       /** Format: date-time */
       from?: string;
       /** @enum {string} */
-      mode?: 'RELATIVE' | 'ABSOLUTE';
+      mode?: 'relative' | 'absolute';
       period?: string;
       /** Format: date-time */
       to?: string;
@@ -3802,13 +3773,6 @@ export interface components {
       base_table: string;
       roles: components['schemas']['SessionsSourceRolesDto'];
     };
-    SetOpRelation: components['schemas']['Relation'] & {
-      all?: boolean;
-      branches?: components['schemas']['CompositeQuery'][];
-      columns?: components['schemas']['RelationColumn'][];
-      /** @enum {string} */
-      kind?: 'UNION' | 'INTERSECT' | 'EXCEPT';
-    };
     SignalDto: {
       /**
        * @description The signal this entry lands
@@ -3879,10 +3843,10 @@ export interface components {
       column?: string;
       /**
        * @description Sort direction.
-       * @example DESC
+       * @example desc
        * @enum {string}
        */
-      direction?: 'ASC' | 'DESC';
+      direction?: 'asc' | 'desc';
     };
     SortItem: {
       /** @enum {string} */
@@ -4071,13 +4035,14 @@ export interface components {
     StructuredQuery: {
       distinct?: boolean;
       entity?: string;
-      filter?: unknown;
+      filter?:
+        | components['schemas']['ComparisonNode']
+        | components['schemas']['LogicalNode'];
       final?: boolean;
       group_by?: string[];
       having?:
         | components['schemas']['ComparisonNode']
-        | components['schemas']['LogicalNode']
-        | components['schemas']['SubqueryNode'];
+        | components['schemas']['LogicalNode'];
       /** @enum {string} */
       mode: 'row' | 'aggregate';
       page?:
@@ -4114,22 +4079,6 @@ export interface components {
        * @example SELECT "deployment", count(*) AS "n" FROM "dial_usage_log" GROUP BY "deployment" ORDER BY "n" DESC LIMIT 10
        */
       sql?: string;
-    };
-    SubqueryNode: components['schemas']['FilterNode'] & {
-      /** @enum {string} */
-      kind?: 'IN' | 'NOT_IN' | 'EXISTS' | 'NOT_EXISTS';
-      operands?: (
-        | components['schemas']['ArrayExpr']
-        | components['schemas']['CaseExpr']
-        | components['schemas']['FieldExpr']
-        | components['schemas']['FnExpr']
-        | components['schemas']['LambdaExpr']
-        | components['schemas']['LambdaParamExpr']
-        | components['schemas']['ParamExpr']
-        | components['schemas']['ValueExpr']
-        | components['schemas']['WindowExpr']
-      )[];
-      subquery?: components['schemas']['CompositeQuery'];
     };
     TableDto: {
       /**
@@ -4336,18 +4285,18 @@ export interface components {
        * @description New description; null leaves it unchanged
        * @example Region per user (v2)
        */
-      description?: string;
+      description?: string | null;
       /** @description Per-table tag ordering (merge-patch): omit/null to leave unchanged, empty array to clear, non-empty array to replace */
-      tag_order?: string[];
+      tag_order?: string[] | null;
       /**
        * @description Not accepted here (422): the write discipline selects the ClickHouse engine, which is frozen at materialization; it is declared at POST /v1/tables
        * @enum {string}
        */
       write?: 'append' | 'upsert_by_key';
     };
-    ValueExpr: {
-      type: 'ValueExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    ValueExpr: Omit<components['schemas']['Expr'], 'type'> & {
+      /** @enum {string} */
+      type: 'value';
       value?: string;
       /** @enum {string} */
       value_type?:
@@ -4360,7 +4309,19 @@ export interface components {
         | 'timestamp'
         | 'uuid'
         | 'null';
-    });
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'value';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'value';
+    };
     VarSpecBody: {
       /**
        * @description A column of the read source's entity, under either spelling, or an enrichment column under its qualified flat name
@@ -4401,11 +4362,11 @@ export interface components {
        * @description Rows the widget fetches, from 1 to 1000
        * @example 100
        */
-      row_limit?: string;
+      row_limit?: number;
       /** @description A saved query this widget runs; exactly one of saved_query_id and inline_query */
       saved_query_id?: string;
-      /** @description Any JSON object the client keeps with the widget; stored and returned as sent */
-      settings?: string;
+      /** @description Any JSON object the client keeps with the widget; stored and returned as sent; null counts as absent */
+      settings?: Record<string, never> | null;
       /** @description Author-written title, shown to every viewer */
       title?: string;
       /** @description The aggregate a single-value widget shows */
@@ -4422,9 +4383,7 @@ export interface components {
         | 'share'
         | 'heatmap';
     };
-    WindowExpr: {
-      type: 'WindowExpr';
-    } & (Omit<components['schemas']['Expr'], 'type'> & {
+    WindowExpr: Omit<components['schemas']['Expr'], 'type'> & {
       fn?: components['schemas']['FnExpr'];
       frame?: components['schemas']['WindowFrame'];
       order_by?: components['schemas']['WindowOrder'][];
@@ -4439,7 +4398,21 @@ export interface components {
         | components['schemas']['ValueExpr']
         | components['schemas']['WindowExpr']
       )[];
-    });
+      /** @enum {string} */
+      type: 'window';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'window';
+    } & {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: 'window';
+    };
     WindowFrame: {
       end?: components['schemas']['FrameBound'];
       start?: components['schemas']['FrameBound'];
@@ -4561,6 +4534,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -4649,6 +4631,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -4752,6 +4743,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -4848,6 +4848,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -4882,7 +4891,7 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
         'multipart/form-data': {
           /**
@@ -4957,6 +4966,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -4991,7 +5009,7 @@ export interface operations {
       path?: never;
       cookie?: never;
     };
-    requestBody?: {
+    requestBody: {
       content: {
         'multipart/form-data': {
           /**
@@ -5059,6 +5077,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5151,6 +5178,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5254,6 +5290,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -5341,6 +5386,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5446,6 +5500,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -5531,6 +5594,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5626,6 +5698,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5729,6 +5810,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -5817,6 +5907,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -5931,6 +6030,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -6027,6 +6135,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -6062,7 +6179,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': components['schemas']['JsonNode'];
+        'application/json': Record<string, never>;
       };
     };
     responses: {
@@ -6122,6 +6239,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -6164,7 +6290,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': components['schemas']['JsonNode'];
+        'application/json': Record<string, never>;
       };
     };
     responses: {
@@ -6224,6 +6350,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -6266,7 +6401,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': components['schemas']['JsonNode'];
+        'application/json': Record<string, never>;
       };
     };
     responses: {
@@ -6326,6 +6461,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -6425,6 +6569,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -6514,6 +6667,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -6619,6 +6781,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -6708,6 +6879,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -6830,6 +7010,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -6919,6 +7108,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7027,6 +7225,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -7113,6 +7320,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7212,6 +7428,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7324,6 +7549,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -7422,6 +7656,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7528,6 +7771,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -7616,6 +7868,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7713,6 +7974,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -7825,6 +8095,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -7923,6 +8202,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -8035,6 +8323,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8120,6 +8417,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -8225,6 +8531,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8321,6 +8636,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8357,7 +8681,7 @@ export interface operations {
       /** @description Query result as CSV */
       200: {
         headers: {
-          /** @description Total matching rows; only for row-mode offset paging with include_total=true */
+          /** @description Total matching rows; only for row-mode offset paging with include_total=true, in capped mode */
           'X-Total-Count'?: number;
           [name: string]: unknown;
         };
@@ -8412,6 +8736,15 @@ export interface operations {
       };
       /** @description Query exceeded the configured execution budget (`query_budget_exceeded`). */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Streaming mode only: every streamed CSV export slot is taken (`csv_stream_limit_reached`); retry later. */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -8515,6 +8848,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8604,6 +8946,15 @@ export interface operations {
       };
       /** @description Query exceeded the configured execution budget (`query_budget_exceeded`). */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Streaming mode only: every streamed CSV export slot is taken (`csv_stream_limit_reached`); retry later. */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -8703,6 +9054,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8788,6 +9148,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -8891,6 +9260,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -8980,6 +9358,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -9083,6 +9470,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -9171,6 +9567,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -9274,6 +9679,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -9361,6 +9775,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -9466,6 +9889,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -9551,6 +9983,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -9654,6 +10095,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -9739,6 +10189,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -9842,6 +10301,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -9927,6 +10395,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10030,6 +10507,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -10115,6 +10601,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10218,6 +10713,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -10309,6 +10813,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10415,6 +10928,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -10501,6 +11023,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10601,6 +11132,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10710,6 +11250,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -10801,6 +11350,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -10908,6 +11466,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -11000,6 +11567,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
@@ -11106,6 +11682,15 @@ export interface operations {
           '*/*': components['schemas']['ErrorView'];
         };
       };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
       /** @description Internal Server Error */
       500: {
         headers: {
@@ -11198,6 +11783,15 @@ export interface operations {
       };
       /** @description Unprocessable Content */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
         headers: {
           [name: string]: unknown;
         };
