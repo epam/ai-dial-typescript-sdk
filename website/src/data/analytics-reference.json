@@ -5,7 +5,7 @@
   "sourceFile": "src/analytics/client.ts",
   "contractFile": "open_api_analytics.json",
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.1.0",
+  "version": "0.3.5",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
   "methodCount": 61,
@@ -142,6 +142,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -317,6 +330,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -470,6 +496,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -645,6 +684,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -798,6 +850,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -988,6 +1053,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -1138,6 +1216,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -1311,6 +1402,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -1461,6 +1565,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -1633,6 +1750,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -1783,6 +1913,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -1973,6 +2116,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -2137,6 +2293,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -2186,7 +2355,7 @@
       "sourceLine": 61,
       "title": "Execute Query Csv",
       "summary": "Execute a structured query, returning CSV",
-      "description": "Runs the structured query exactly as `/v1/queries/execute` does — same request body, validation, default limit 100 and maximum limit 1000 (a higher limit is rejected, never clamped), budget and errors — and returns the result as an RFC 4180 CSV attachment: UTF-8 without a BOM, CRLF line ends, a header row that is present even when no row matches. A null cell is an empty field, the empty string is `\"\"`, arrays and objects are compact JSON text, and nothing is escaped for spreadsheets. `totalCount` (offset paging with `include_total`) is returned in the `X-Total-Count` header. Errors are `ErrorView` JSON.",
+      "description": "Runs the structured query exactly as `/v1/queries/execute` does — same request body, validation, default limit 100 and maximum limit 1000 (a higher limit is rejected, never clamped), budget and errors — and returns the result as an RFC 4180 CSV attachment: UTF-8 without a BOM, CRLF line ends, a header row that is present even when no row matches. A null cell is an empty field, the empty string is `\"\"`, arrays and objects are compact JSON text, and nothing is escaped for spreadsheets. `totalCount` (offset paging with `include_total`) is returned in the `X-Total-Count` header. Errors are `ErrorView` JSON. With `QUERY_CSV_STREAMING=true` (streaming mode) there is no default or maximum limit: a request with no limit returns every row, a stated limit runs as written, rows are written as they are produced with no `Content-Length`, and a failure after the first byte ends the connection without completing the response, so a transfer that did not complete is an incomplete export. `include_total` is then ignored and no `X-Total-Count` is sent.",
       "category": "Queries",
       "tags": [
         "Queries"
@@ -2223,7 +2392,7 @@
           "headers": [
             {
               "name": "X-Total-Count",
-              "description": "Total matching rows; only for row-mode offset paging with include_total=true",
+              "description": "Total matching rows; only for row-mode offset paging with include_total=true, in capped mode",
               "schema": {
                 "type": "integer"
               }
@@ -2298,6 +2467,19 @@
         {
           "status": "422",
           "description": "Query exceeded the configured execution budget (`query_budget_exceeded`).",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Streaming mode only: every streamed CSV export slot is taken (`csv_stream_limit_reached`); retry later.",
           "content": [
             {
               "mediaType": "*/*",
@@ -2473,6 +2655,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -2522,7 +2717,7 @@
       "sourceLine": 67,
       "title": "Execute Sql Csv",
       "summary": "Execute an ad-hoc SQL SELECT, returning CSV",
-      "description": "Runs the statement exactly as `/v1/queries/execute-sql` does — same SQL subset, governance, limits, `INFORMATION_SCHEMA` handling and errors — and returns the result as an RFC 4180 CSV attachment in the format `/v1/queries/execute-csv` describes. The header row carries the same column names execute-sql uses as row keys.",
+      "description": "Runs the statement exactly as `/v1/queries/execute-sql` does — same SQL subset, governance, limits, `INFORMATION_SCHEMA` handling and errors — and returns the result as an RFC 4180 CSV attachment in the format `/v1/queries/execute-csv` describes. The header row carries the same column names execute-sql uses as row keys. With `QUERY_CSV_STREAMING=true` (streaming mode) there is no default or maximum limit: a request with no limit returns every row, a stated limit runs as written, rows are written as they are produced with no `Content-Length`, and a failure after the first byte ends the connection without completing the response, so a transfer that did not complete is an incomplete export. An `INFORMATION_SCHEMA` statement is answered as in capped mode.",
       "category": "Queries",
       "tags": [
         "Queries"
@@ -2626,6 +2821,19 @@
         {
           "status": "422",
           "description": "Query exceeded the configured execution budget (`query_budget_exceeded`).",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Streaming mode only: every streamed CSV export slot is taken (`csv_stream_limit_reached`); retry later.",
           "content": [
             {
               "mediaType": "*/*",
@@ -2790,6 +2998,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -2969,6 +3190,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -3111,6 +3345,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -3290,6 +3537,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -3447,6 +3707,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -3627,6 +3900,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -3785,6 +4071,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -3979,6 +4278,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -4161,6 +4473,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -4318,6 +4643,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -4511,6 +4849,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -4653,6 +5004,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -4822,6 +5186,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -5017,6 +5394,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -5200,6 +5590,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -5295,7 +5698,7 @@
         }
       ],
       "requestBody": {
-        "required": false,
+        "required": true,
         "description": "",
         "content": [
           {
@@ -5398,6 +5801,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -5562,6 +5978,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -5741,6 +6170,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -5883,6 +6325,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -6111,6 +6566,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -6264,6 +6732,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -6406,6 +6887,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -6630,6 +7124,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -6772,6 +7279,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -6946,6 +7466,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -7099,6 +7632,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -7241,6 +7787,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -7431,6 +7990,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -7610,6 +8182,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -7774,6 +8359,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -7869,7 +8467,7 @@
         }
       ],
       "requestBody": {
-        "required": false,
+        "required": true,
         "description": "",
         "content": [
           {
@@ -7972,6 +8570,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -8162,6 +8773,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -8330,6 +8954,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -8483,6 +9120,19 @@
         {
           "status": "422",
           "description": "Setting does not validate (validation_error)",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -8673,6 +9323,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -8852,6 +9515,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -9005,6 +9681,19 @@
         {
           "status": "422",
           "description": "Setting does not validate against the catalog (validation_error)",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -9204,6 +9893,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -9357,6 +10059,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -9532,6 +10247,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -9696,6 +10424,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -9849,6 +10590,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -10039,6 +10793,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -10192,6 +10959,19 @@
         {
           "status": "422",
           "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
           "content": [
             {
               "mediaType": "*/*",
@@ -10382,6 +11162,19 @@
           "headers": []
         },
         {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
           "status": "500",
           "description": "Internal Server Error",
           "content": [
@@ -10451,7 +11244,10 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "privileges": {
           "description": "The privileges the role holds on this table, in the order get, read, sensitive, write, modify. Implication is derived when a check runs and never written here.",
@@ -10461,8 +11257,15 @@
           "type": "array"
         },
         "rows": {
-          "$ref": "#/components/schemas/RowsDto",
-          "description": "The role's row policy as a `filter`, or null for none."
+          "description": "The role's row policy as a `filter`, or null for none.",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/RowsDto"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -10475,7 +11278,10 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "generation": {
           "description": "The table's access generation; send it back on PUT",
@@ -10501,8 +11307,15 @@
           "type": "string"
         },
         "rows": {
-          "$ref": "#/components/schemas/RowsDto",
-          "description": "The role's row policy as a `filter`, or null for none."
+          "description": "The role's row policy as a `filter`, or null for none.",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/RowsDto"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -10515,7 +11328,10 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "generation": {
           "description": "The table's new access generation",
@@ -10541,8 +11357,15 @@
           "type": "string"
         },
         "rows": {
-          "$ref": "#/components/schemas/RowsDto",
-          "description": "The role's row policy as a `filter`, or null for none."
+          "description": "The role's row policy as a `filter`, or null for none.",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/RowsDto"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -10572,8 +11395,15 @@
           "description": "The bundle's entry as a PUT of it would store it; as bound from the bundle when FAIL"
         },
         "prev": {
-          "$ref": "#/components/schemas/BundleAccessEntry",
-          "description": "The target's entry for the role, or null when it has none"
+          "description": "The target's entry for the role, or null when it has none",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/BundleAccessEntry"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "problems": {
           "description": "Why the entry cannot be imported",
@@ -10737,6 +11567,20 @@
           "properties": {
             "items": {
               "items": {
+                "discriminator": {
+                  "mapping": {
+                    "array": "#/components/schemas/ArrayExpr",
+                    "case": "#/components/schemas/CaseExpr",
+                    "field": "#/components/schemas/FieldExpr",
+                    "fn": "#/components/schemas/FnExpr",
+                    "lambda": "#/components/schemas/LambdaExpr",
+                    "lambda_param": "#/components/schemas/LambdaParamExpr",
+                    "param": "#/components/schemas/ParamExpr",
+                    "value": "#/components/schemas/ValueExpr",
+                    "window": "#/components/schemas/WindowExpr"
+                  },
+                  "propertyName": "type"
+                },
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/ArrayExpr"
@@ -10768,8 +11612,17 @@
                 ]
               },
               "type": "array"
+            },
+            "type": {
+              "enum": [
+                "array"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -11007,7 +11860,10 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "privileges": {
           "description": "The privileges: a subset of get, read, sensitive, write and modify",
@@ -11017,8 +11873,15 @@
           "type": "array"
         },
         "rows": {
-          "$ref": "#/components/schemas/RowsDto",
-          "description": "The role's row policy as `filter` (or, read, `where`), or null for none"
+          "description": "The role's row policy as `filter` (or, read, `where`), or null for none",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/RowsDto"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -11084,6 +11947,20 @@
     "CaseBranch": {
       "properties": {
         "then": {
+          "discriminator": {
+            "mapping": {
+              "array": "#/components/schemas/ArrayExpr",
+              "case": "#/components/schemas/CaseExpr",
+              "field": "#/components/schemas/FieldExpr",
+              "fn": "#/components/schemas/FnExpr",
+              "lambda": "#/components/schemas/LambdaExpr",
+              "lambda_param": "#/components/schemas/LambdaParamExpr",
+              "param": "#/components/schemas/ParamExpr",
+              "value": "#/components/schemas/ValueExpr",
+              "window": "#/components/schemas/WindowExpr"
+            },
+            "propertyName": "type"
+          },
           "oneOf": [
             {
               "$ref": "#/components/schemas/ArrayExpr"
@@ -11121,9 +11998,6 @@
             },
             {
               "$ref": "#/components/schemas/LogicalNode"
-            },
-            {
-              "$ref": "#/components/schemas/SubqueryNode"
             }
           ]
         }
@@ -11139,6 +12013,20 @@
         {
           "properties": {
             "else": {
+              "discriminator": {
+                "mapping": {
+                  "array": "#/components/schemas/ArrayExpr",
+                  "case": "#/components/schemas/CaseExpr",
+                  "field": "#/components/schemas/FieldExpr",
+                  "fn": "#/components/schemas/FnExpr",
+                  "lambda": "#/components/schemas/LambdaExpr",
+                  "lambda_param": "#/components/schemas/LambdaParamExpr",
+                  "param": "#/components/schemas/ParamExpr",
+                  "value": "#/components/schemas/ValueExpr",
+                  "window": "#/components/schemas/WindowExpr"
+                },
+                "propertyName": "type"
+              },
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ArrayExpr"
@@ -11169,6 +12057,12 @@
                 }
               ]
             },
+            "type": {
+              "enum": [
+                "case"
+              ],
+              "type": "string"
+            },
             "when": {
               "items": {
                 "$ref": "#/components/schemas/CaseBranch"
@@ -11176,6 +12070,9 @@
               "type": "array"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -11327,12 +12224,18 @@
         "description": {
           "description": "Description (max 1024 chars); omit/null to leave, blank to clear",
           "example": "Total money spent by the user",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "display_name": {
           "description": "Display name (max 128 chars); omit/null to leave, blank to clear",
           "example": "Total money spend",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "enum_values": {
           "description": "Not accepted here (422): an enum column's domain is fixed for the life of the column, because changing it rewrites the ClickHouse column and can fail against rows already stored; widen a domain by dropping and re-adding the column",
@@ -11344,7 +12247,10 @@
         "heavy": {
           "description": "Heavy flag — omit the column from wildcard projections; omit/null to leave unchanged",
           "example": true,
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "name": {
           "description": "Exposed name of the column to update",
@@ -11355,12 +12261,18 @@
         "sensitive": {
           "description": "Sensitive flag; omit/null to leave unchanged",
           "example": true,
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "tag": {
           "description": "Tag (max 64 chars); omit/null to leave, blank to clear",
           "example": "user_email",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -11485,6 +12397,20 @@
           "properties": {
             "args": {
               "items": {
+                "discriminator": {
+                  "mapping": {
+                    "array": "#/components/schemas/ArrayExpr",
+                    "case": "#/components/schemas/CaseExpr",
+                    "field": "#/components/schemas/FieldExpr",
+                    "fn": "#/components/schemas/FnExpr",
+                    "lambda": "#/components/schemas/LambdaExpr",
+                    "lambda_param": "#/components/schemas/LambdaParamExpr",
+                    "param": "#/components/schemas/ParamExpr",
+                    "value": "#/components/schemas/ValueExpr",
+                    "window": "#/components/schemas/WindowExpr"
+                  },
+                  "propertyName": "type"
+                },
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/ArrayExpr"
@@ -11537,37 +12463,6 @@
           "type": "object"
         }
       ]
-    },
-    "CompositeQuery": {
-      "properties": {
-        "block": {
-          "$ref": "#/components/schemas/StructuredQuery"
-        },
-        "columns": {
-          "items": {
-            "$ref": "#/components/schemas/RelationColumn"
-          },
-          "type": "array"
-        },
-        "source": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/DerivedRelation"
-            },
-            {
-              "$ref": "#/components/schemas/EntityRelation"
-            },
-            {
-              "$ref": "#/components/schemas/JoinRelation"
-            },
-            {
-              "$ref": "#/components/schemas/SetOpRelation"
-            }
-          ]
-        }
-      },
-      "type": "object",
-      "x-typescript-required": []
     },
     "CreatePipelineRequest": {
       "properties": {
@@ -11807,8 +12702,8 @@
         "preset": {
           "description": "How the deployment is called: `chat_completion` (the default) or `dial_app_route`. Forbidden for `sql`.",
           "enum": [
-            "CHAT_COMPLETION",
-            "DIAL_APP_ROUTE"
+            "chat_completion",
+            "dial_app_route"
           ],
           "example": "chat_completion",
           "type": "string"
@@ -11830,8 +12725,8 @@
         "type": {
           "description": "Grammar selector: `llm` (a model call) or `sql` (a deterministic derivation computed in the database)",
           "enum": [
-            "LLM",
-            "SQL"
+            "llm",
+            "sql"
           ],
           "example": "llm",
           "type": "string"
@@ -11853,8 +12748,17 @@
             "limit": {
               "format": "int32",
               "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "cursor"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -11918,7 +12822,7 @@
         },
         "settings": {
           "description": "The client's free-form dashboard settings, returned as sent",
-          "type": "string"
+          "type": "object"
         },
         "time": {
           "$ref": "#/components/schemas/SavedQueryTime",
@@ -12021,9 +12925,12 @@
           "type": "string"
         },
         "generation": {
-          "description": "Required on a replace: the generation the client last read; rejected on a create",
+          "description": "Required on a replace: the generation the client last read; rejected on a create, where null counts as absent",
           "example": 3,
-          "type": "string"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "name": {
           "description": "Display name; required and non-blank",
@@ -12031,8 +12938,11 @@
           "type": "string"
         },
         "settings": {
-          "description": "Any JSON object the client keeps with the dashboard; stored and returned as sent",
-          "type": "string"
+          "description": "Any JSON object the client keeps with the dashboard; stored and returned as sent; null counts as absent",
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "time": {
           "$ref": "#/components/schemas/SavedQueryTime",
@@ -12087,7 +12997,7 @@
           "type": "string"
         },
         "settings": {
-          "$ref": "#/components/schemas/JsonNode"
+          "type": "object"
         },
         "title": {
           "type": "string"
@@ -12245,45 +13155,6 @@
       },
       "type": "object",
       "x-typescript-required": []
-    },
-    "DerivedRelation": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/Relation"
-        },
-        {
-          "properties": {
-            "query": {
-              "$ref": "#/components/schemas/CompositeQuery"
-            }
-          },
-          "type": "object"
-        }
-      ]
-    },
-    "EntityRelation": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/Relation"
-        },
-        {
-          "properties": {
-            "columns": {
-              "items": {
-                "$ref": "#/components/schemas/RelationColumn"
-              },
-              "type": "array"
-            },
-            "entity": {
-              "type": "string"
-            },
-            "finalRead": {
-              "type": "boolean"
-            }
-          },
-          "type": "object"
-        }
-      ]
     },
     "EnvSpecificValue": {
       "properties": {
@@ -12468,6 +13339,17 @@
     },
     "Expr": {
       "discriminator": {
+        "mapping": {
+          "array": "#/components/schemas/ArrayExpr",
+          "case": "#/components/schemas/CaseExpr",
+          "field": "#/components/schemas/FieldExpr",
+          "fn": "#/components/schemas/FnExpr",
+          "lambda": "#/components/schemas/LambdaExpr",
+          "lambda_param": "#/components/schemas/LambdaParamExpr",
+          "param": "#/components/schemas/ParamExpr",
+          "value": "#/components/schemas/ValueExpr",
+          "window": "#/components/schemas/WindowExpr"
+        },
         "propertyName": "type"
       },
       "properties": {
@@ -12491,8 +13373,17 @@
           "properties": {
             "name": {
               "type": "string"
+            },
+            "type": {
+              "enum": [
+                "field"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -12543,8 +13434,17 @@
             },
             "name": {
               "type": "string"
+            },
+            "type": {
+              "enum": [
+                "fn"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -13083,184 +13983,6 @@
       "type": "object",
       "x-typescript-required": []
     },
-    "JoinColumn": {
-      "properties": {
-        "column": {
-          "$ref": "#/components/schemas/RelationColumn"
-        },
-        "fromLeft": {
-          "type": "boolean"
-        },
-        "sourceName": {
-          "type": "string"
-        }
-      },
-      "type": "object",
-      "x-typescript-required": []
-    },
-    "JoinRelation": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/Relation"
-        },
-        {
-          "properties": {
-            "joinColumns": {
-              "items": {
-                "$ref": "#/components/schemas/JoinColumn"
-              },
-              "type": "array"
-            },
-            "kind": {
-              "enum": [
-                "INNER",
-                "LEFT",
-                "RIGHT",
-                "FULL",
-                "CROSS"
-              ],
-              "type": "string"
-            },
-            "left": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/DerivedRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/EntityRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/JoinRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/SetOpRelation"
-                }
-              ]
-            },
-            "on": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/ComparisonNode"
-                },
-                {
-                  "$ref": "#/components/schemas/LogicalNode"
-                },
-                {
-                  "$ref": "#/components/schemas/SubqueryNode"
-                }
-              ]
-            },
-            "right": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/DerivedRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/EntityRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/JoinRelation"
-                },
-                {
-                  "$ref": "#/components/schemas/SetOpRelation"
-                }
-              ]
-            }
-          },
-          "type": "object"
-        }
-      ]
-    },
-    "JsonNode": {
-      "properties": {
-        "array": {
-          "type": "boolean"
-        },
-        "bigDecimal": {
-          "type": "boolean"
-        },
-        "bigInteger": {
-          "type": "boolean"
-        },
-        "binary": {
-          "type": "boolean"
-        },
-        "boolean": {
-          "type": "boolean"
-        },
-        "container": {
-          "type": "boolean"
-        },
-        "double": {
-          "type": "boolean"
-        },
-        "embeddedValue": {
-          "type": "boolean"
-        },
-        "empty": {
-          "type": "boolean"
-        },
-        "float": {
-          "type": "boolean"
-        },
-        "floatingPointNumber": {
-          "type": "boolean"
-        },
-        "int": {
-          "type": "boolean"
-        },
-        "integralNumber": {
-          "type": "boolean"
-        },
-        "long": {
-          "type": "boolean"
-        },
-        "missingNode": {
-          "type": "boolean"
-        },
-        "nodeType": {
-          "enum": [
-            "ARRAY",
-            "BINARY",
-            "BOOLEAN",
-            "MISSING",
-            "NULL",
-            "NUMBER",
-            "OBJECT",
-            "POJO",
-            "STRING"
-          ],
-          "type": "string"
-        },
-        "null": {
-          "type": "boolean"
-        },
-        "number": {
-          "type": "boolean"
-        },
-        "object": {
-          "type": "boolean"
-        },
-        "pojo": {
-          "type": "boolean"
-        },
-        "short": {
-          "type": "boolean"
-        },
-        "string": {
-          "type": "boolean"
-        },
-        "textual": {
-          "deprecated": true,
-          "type": "boolean"
-        },
-        "valueNode": {
-          "type": "boolean"
-        }
-      },
-      "type": "object",
-      "x-typescript-required": []
-    },
     "LambdaExpr": {
       "allOf": [
         {
@@ -13269,6 +13991,20 @@
         {
           "properties": {
             "body": {
+              "discriminator": {
+                "mapping": {
+                  "array": "#/components/schemas/ArrayExpr",
+                  "case": "#/components/schemas/CaseExpr",
+                  "field": "#/components/schemas/FieldExpr",
+                  "fn": "#/components/schemas/FnExpr",
+                  "lambda": "#/components/schemas/LambdaExpr",
+                  "lambda_param": "#/components/schemas/LambdaParamExpr",
+                  "param": "#/components/schemas/ParamExpr",
+                  "value": "#/components/schemas/ValueExpr",
+                  "window": "#/components/schemas/WindowExpr"
+                },
+                "propertyName": "type"
+              },
               "oneOf": [
                 {
                   "$ref": "#/components/schemas/ArrayExpr"
@@ -13304,8 +14040,17 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "type": {
+              "enum": [
+                "lambda"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -13319,8 +14064,17 @@
           "properties": {
             "name": {
               "type": "string"
+            },
+            "type": {
+              "enum": [
+                "lambda_param"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -13329,19 +14083,19 @@
       "properties": {
         "h": {
           "description": "Height in rows, 1 or more",
-          "type": "string"
+          "type": "integer"
         },
         "w": {
           "description": "Width in columns, 1 to 12; x + w must not exceed 12",
-          "type": "string"
+          "type": "integer"
         },
         "x": {
           "description": "Column, 0 to 11",
-          "type": "string"
+          "type": "integer"
         },
         "y": {
           "description": "Row, 0 or more",
-          "type": "string"
+          "type": "integer"
         }
       },
       "type": "object",
@@ -13377,9 +14131,6 @@
                   },
                   {
                     "$ref": "#/components/schemas/LogicalNode"
-                  },
-                  {
-                    "$ref": "#/components/schemas/SubqueryNode"
                   }
                 ]
               },
@@ -13576,8 +14327,17 @@
             "offset": {
               "format": "int64",
               "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "offset"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -13599,6 +14359,20 @@
           "type": "string"
         },
         "expr": {
+          "discriminator": {
+            "mapping": {
+              "array": "#/components/schemas/ArrayExpr",
+              "case": "#/components/schemas/CaseExpr",
+              "field": "#/components/schemas/FieldExpr",
+              "fn": "#/components/schemas/FnExpr",
+              "lambda": "#/components/schemas/LambdaExpr",
+              "lambda_param": "#/components/schemas/LambdaParamExpr",
+              "param": "#/components/schemas/ParamExpr",
+              "value": "#/components/schemas/ValueExpr",
+              "window": "#/components/schemas/WindowExpr"
+            },
+            "propertyName": "type"
+          },
           "oneOf": [
             {
               "$ref": "#/components/schemas/ArrayExpr"
@@ -13699,6 +14473,10 @@
     },
     "PageSpec": {
       "discriminator": {
+        "mapping": {
+          "cursor": "#/components/schemas/CursorPage",
+          "offset": "#/components/schemas/OffsetPage"
+        },
         "propertyName": "type"
       },
       "properties": {
@@ -13722,8 +14500,17 @@
           "properties": {
             "name": {
               "type": "string"
+            },
+            "type": {
+              "enum": [
+                "param"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -13951,8 +14738,8 @@
         "preset": {
           "description": "Request-shaping preset; forbidden for `sql`",
           "enum": [
-            "CHAT_COMPLETION",
-            "DIAL_APP_ROUTE"
+            "chat_completion",
+            "dial_app_route"
           ],
           "example": "chat_completion",
           "type": "string"
@@ -13974,8 +14761,8 @@
         "type": {
           "description": "Grammar selector: `llm` or `sql`",
           "enum": [
-            "LLM",
-            "SQL"
+            "llm",
+            "sql"
           ],
           "example": "llm",
           "type": "string"
@@ -14248,8 +15035,8 @@
         "preset": {
           "description": "Request-shaping preset (`llm` only)",
           "enum": [
-            "CHAT_COMPLETION",
-            "DIAL_APP_ROUTE"
+            "chat_completion",
+            "dial_app_route"
           ],
           "example": "chat_completion",
           "type": "string"
@@ -14271,8 +15058,8 @@
         "type": {
           "description": "Grammar selector: `llm` or `sql`",
           "enum": [
-            "LLM",
-            "SQL"
+            "llm",
+            "sql"
           ],
           "example": "llm",
           "type": "string"
@@ -14524,19 +15311,25 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "generation": {
           "description": "The access generation last read from GET .../access or .../access?role={role}; required, an integer. Refused 409 access_conflict when above the table's or older than this role's last change, unless the entry sent equals the stored one.",
           "format": "int64",
-          "type": "string"
+          "type": "integer"
         },
         "privileges": {
           "description": "The privileges to hold: a subset of get, read, sensitive, write and modify. Absent or null means none. `*` takes only get, read and sensitive; a system table takes no write or modify; an enrichment takes only write and modify.",
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "rows": {
           "$ref": "#/components/schemas/RowsDto",
@@ -14865,80 +15658,6 @@
       "type": "object",
       "x-typescript-required": []
     },
-    "Relation": {},
-    "RelationColumn": {
-      "properties": {
-        "elementKind": {
-          "enum": [
-            "STRING",
-            "INT32",
-            "INT64",
-            "FLOAT64",
-            "DECIMAL",
-            "BOOL",
-            "DATE",
-            "TIMESTAMP",
-            "ARRAY",
-            "OBJECT"
-          ],
-          "type": "string"
-        },
-        "elementType": {
-          "enum": [
-            "string",
-            "integer",
-            "long",
-            "decimal",
-            "boolean",
-            "date",
-            "timestamp",
-            "uuid",
-            "enum",
-            "object",
-            "array",
-            "map"
-          ],
-          "type": "string"
-        },
-        "kind": {
-          "enum": [
-            "STRING",
-            "INT32",
-            "INT64",
-            "FLOAT64",
-            "DECIMAL",
-            "BOOL",
-            "DATE",
-            "TIMESTAMP",
-            "ARRAY",
-            "OBJECT"
-          ],
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "string",
-            "integer",
-            "long",
-            "decimal",
-            "boolean",
-            "date",
-            "timestamp",
-            "uuid",
-            "enum",
-            "object",
-            "array",
-            "map"
-          ],
-          "type": "string"
-        }
-      },
-      "type": "object",
-      "x-typescript-required": []
-    },
     "RenameColumn": {
       "properties": {
         "from": {
@@ -14995,9 +15714,6 @@
             },
             {
               "$ref": "#/components/schemas/LogicalNode"
-            },
-            {
-              "$ref": "#/components/schemas/SubqueryNode"
             }
           ]
         },
@@ -15015,16 +15731,25 @@
           "$ref": "#/components/schemas/SavedQueryChartLegend"
         },
         "type": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "x_field": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "y_field": {
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         }
       },
       "type": "object",
@@ -15090,8 +15815,8 @@
         "result_view": {
           "description": "How the client last rendered the result",
           "enum": [
-            "TABLE",
-            "CHART"
+            "table",
+            "chart"
           ],
           "example": "chart",
           "type": "string"
@@ -15099,8 +15824,8 @@
         "scope": {
           "description": "Sharing scope",
           "enum": [
-            "PERSONAL",
-            "COMMON"
+            "personal",
+            "common"
           ],
           "example": "personal",
           "type": "string"
@@ -15172,8 +15897,8 @@
         "result_view": {
           "description": "How the client last rendered the result",
           "enum": [
-            "TABLE",
-            "CHART"
+            "table",
+            "chart"
           ],
           "example": "chart",
           "type": "string"
@@ -15181,8 +15906,8 @@
         "scope": {
           "description": "Sharing scope; 'common' requires SAVED_QUERY_PUBLISH to write",
           "enum": [
-            "PERSONAL",
-            "COMMON"
+            "personal",
+            "common"
           ],
           "example": "personal",
           "type": "string"
@@ -15213,8 +15938,8 @@
         },
         "mode": {
           "enum": [
-            "RELATIVE",
-            "ABSOLUTE"
+            "relative",
+            "absolute"
           ],
           "type": "string"
         },
@@ -15390,41 +16115,6 @@
         "roles"
       ]
     },
-    "SetOpRelation": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/Relation"
-        },
-        {
-          "properties": {
-            "all": {
-              "type": "boolean"
-            },
-            "branches": {
-              "items": {
-                "$ref": "#/components/schemas/CompositeQuery"
-              },
-              "type": "array"
-            },
-            "columns": {
-              "items": {
-                "$ref": "#/components/schemas/RelationColumn"
-              },
-              "type": "array"
-            },
-            "kind": {
-              "enum": [
-                "UNION",
-                "INTERSECT",
-                "EXCEPT"
-              ],
-              "type": "string"
-            }
-          },
-          "type": "object"
-        }
-      ]
-    },
     "SignalDto": {
       "properties": {
         "signal": {
@@ -15547,10 +16237,10 @@
         "direction": {
           "description": "Sort direction.",
           "enum": [
-            "ASC",
-            "DESC"
+            "asc",
+            "desc"
           ],
-          "example": "DESC",
+          "example": "desc",
           "type": "string"
         }
       },
@@ -15858,7 +16548,16 @@
         "entity": {
           "type": "string"
         },
-        "filter": {},
+        "filter": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/ComparisonNode"
+            },
+            {
+              "$ref": "#/components/schemas/LogicalNode"
+            }
+          ]
+        },
         "final": {
           "type": "boolean"
         },
@@ -15875,9 +16574,6 @@
             },
             {
               "$ref": "#/components/schemas/LogicalNode"
-            },
-            {
-              "$ref": "#/components/schemas/SubqueryNode"
             }
           ]
         },
@@ -15889,6 +16585,13 @@
           "type": "string"
         },
         "page": {
+          "discriminator": {
+            "mapping": {
+              "cursor": "#/components/schemas/CursorPage",
+              "offset": "#/components/schemas/OffsetPage"
+            },
+            "propertyName": "type"
+          },
           "oneOf": [
             {
               "$ref": "#/components/schemas/CursorPage"
@@ -15960,64 +16663,6 @@
       },
       "type": "object",
       "x-typescript-required": []
-    },
-    "SubqueryNode": {
-      "allOf": [
-        {
-          "$ref": "#/components/schemas/FilterNode"
-        },
-        {
-          "properties": {
-            "kind": {
-              "enum": [
-                "IN",
-                "NOT_IN",
-                "EXISTS",
-                "NOT_EXISTS"
-              ],
-              "type": "string"
-            },
-            "operands": {
-              "items": {
-                "oneOf": [
-                  {
-                    "$ref": "#/components/schemas/ArrayExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/CaseExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/FieldExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/FnExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/LambdaExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/LambdaParamExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/ParamExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/ValueExpr"
-                  },
-                  {
-                    "$ref": "#/components/schemas/WindowExpr"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            "subquery": {
-              "$ref": "#/components/schemas/CompositeQuery"
-            }
-          },
-          "type": "object"
-        }
-      ]
     },
     "TableDto": {
       "properties": {
@@ -16374,14 +17019,20 @@
         "description": {
           "description": "New description; null leaves it unchanged",
           "example": "Region per user (v2)",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "tag_order": {
           "description": "Per-table tag ordering (merge-patch): omit/null to leave unchanged, empty array to clear, non-empty array to replace",
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "write": {
           "description": "Not accepted here (422): the write discipline selects the ClickHouse engine, which is frozen at materialization; it is declared at POST /v1/tables",
@@ -16402,6 +17053,12 @@
         },
         {
           "properties": {
+            "type": {
+              "enum": [
+                "value"
+              ],
+              "type": "string"
+            },
             "value": {
               "type": "string"
             },
@@ -16420,6 +17077,9 @@
               "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -16491,15 +17151,18 @@
         "row_limit": {
           "description": "Rows the widget fetches, from 1 to 1000",
           "example": 100,
-          "type": "string"
+          "type": "integer"
         },
         "saved_query_id": {
           "description": "A saved query this widget runs; exactly one of saved_query_id and inline_query",
           "type": "string"
         },
         "settings": {
-          "description": "Any JSON object the client keeps with the widget; stored and returned as sent",
-          "type": "string"
+          "description": "Any JSON object the client keeps with the widget; stored and returned as sent; null counts as absent",
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "title": {
           "description": "Author-written title, shown to every viewer",
@@ -16546,6 +17209,20 @@
             },
             "partition_by": {
               "items": {
+                "discriminator": {
+                  "mapping": {
+                    "array": "#/components/schemas/ArrayExpr",
+                    "case": "#/components/schemas/CaseExpr",
+                    "field": "#/components/schemas/FieldExpr",
+                    "fn": "#/components/schemas/FnExpr",
+                    "lambda": "#/components/schemas/LambdaExpr",
+                    "lambda_param": "#/components/schemas/LambdaParamExpr",
+                    "param": "#/components/schemas/ParamExpr",
+                    "value": "#/components/schemas/ValueExpr",
+                    "window": "#/components/schemas/WindowExpr"
+                  },
+                  "propertyName": "type"
+                },
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/ArrayExpr"
@@ -16577,8 +17254,17 @@
                 ]
               },
               "type": "array"
+            },
+            "type": {
+              "enum": [
+                "window"
+              ],
+              "type": "string"
             }
           },
+          "required": [
+            "type"
+          ],
           "type": "object"
         }
       ]
@@ -16612,6 +17298,20 @@
           "type": "string"
         },
         "expr": {
+          "discriminator": {
+            "mapping": {
+              "array": "#/components/schemas/ArrayExpr",
+              "case": "#/components/schemas/CaseExpr",
+              "field": "#/components/schemas/FieldExpr",
+              "fn": "#/components/schemas/FnExpr",
+              "lambda": "#/components/schemas/LambdaExpr",
+              "lambda_param": "#/components/schemas/LambdaParamExpr",
+              "param": "#/components/schemas/ParamExpr",
+              "value": "#/components/schemas/ValueExpr",
+              "window": "#/components/schemas/WindowExpr"
+            },
+            "propertyName": "type"
+          },
           "oneOf": [
             {
               "$ref": "#/components/schemas/ArrayExpr"
@@ -16708,5 +17408,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "c1f93c57eed099b4b91fab4ae5cabf09ccce140ca915cbaa27f0cd6e35501740"
+  "sourceHash": "22171cd4e82d678d79debed12479b74d9791d5e408e48b58f37628ae750a88dc"
 }
