@@ -140,8 +140,12 @@ test('real repository: every SDK method has exactly one documented operation', (
     analytics.methods.find((m) => m.name === 'listDashboards').preview,
     false,
   );
-  // Each client keeps its own schemas, so same-named schemas do not collide.
-  assert.ok(analytics.schemas.JsonNode && data.schemas.JsonNode);
+  // Each client keeps its own schemas: neither leaks into the other's reference.
+  assert.ok(analytics.schemas.StructuredQuery && !data.schemas.StructuredQuery);
+  assert.ok(
+    data.schemas.ChatCompletionRequest &&
+      !analytics.schemas.ChatCompletionRequest,
+  );
   assert.ok(data.methodCount > 100);
   assert.ok(
     data.methods.every(
