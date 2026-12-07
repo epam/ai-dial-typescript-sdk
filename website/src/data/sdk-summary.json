@@ -1,6 +1,6 @@
 {
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.1.0",
+  "version": "0.3.5",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
   "methodCount": 271,
