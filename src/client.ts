@@ -188,6 +188,12 @@ export interface DIAL_SDK {
     filepath: string,
     init?: SDKOperationInit<operations['deleteProjectFile']>,
   ) => Promise<SDKOperationResponse<operations['deleteProjectFile']>>;
+  deleteProjectFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['deleteProjectFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['deleteProjectFileV1']>>;
   deleteProjectFolder: (
     bucket: string,
     path: string,
@@ -236,6 +242,12 @@ export interface DIAL_SDK {
     filepath: string,
     init?: SDKOperationInit<operations['deleteSkillFile']>,
   ) => Promise<SDKOperationResponse<operations['deleteSkillFile']>>;
+  deleteSkillFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['deleteSkillFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['deleteSkillFileV1']>>;
   deleteSkillFolder: (
     bucket: string,
     path: string,
@@ -282,6 +294,12 @@ export interface DIAL_SDK {
     filepath: string,
     init?: SDKOperationInit<operations['downloadProjectFile']>,
   ) => Promise<SDKOperationResponse<operations['downloadProjectFile']>>;
+  downloadProjectFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['downloadProjectFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['downloadProjectFileV1']>>;
   downloadProjectFolder: (
     bucket: string,
     path: string,
@@ -300,6 +318,12 @@ export interface DIAL_SDK {
     filepath: string,
     init?: SDKOperationInit<operations['downloadSkillFile']>,
   ) => Promise<SDKOperationResponse<operations['downloadSkillFile']>>;
+  downloadSkillFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['downloadSkillFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['downloadSkillFileV1']>>;
   downloadSkillFolder: (
     bucket: string,
     path: string,
@@ -630,6 +654,12 @@ export interface DIAL_SDK {
     path: string,
     init?: SDKOperationInit<operations['getPolicyMetadata']>,
   ) => Promise<SDKOperationResponse<operations['getPolicyMetadata']>>;
+  getProjectFileMetadataV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['getProjectFileMetadataV1']>,
+  ) => Promise<SDKOperationResponse<operations['getProjectFileMetadataV1']>>;
   getPrompt: (
     bucket: string,
     prompt_path: string,
@@ -711,6 +741,12 @@ export interface DIAL_SDK {
   getSharedResources: (
     init: SDKOperationInit<operations['getSharedResources']>,
   ) => Promise<SDKOperationResponse<operations['getSharedResources']>>;
+  getSkillFileMetadataV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init?: SDKOperationInit<operations['getSkillFileMetadataV1']>,
+  ) => Promise<SDKOperationResponse<operations['getSkillFileMetadataV1']>>;
   getToolSetAllowedTools: (
     toolset_name: string,
     init?: SDKOperationInit<operations['getToolSetAllowedTools']>,
@@ -886,6 +922,9 @@ export interface DIAL_SDK {
     path: string,
     init?: SDKOperationInit<operations['listSkillMetadata']>,
   ) => Promise<SDKOperationResponse<operations['listSkillMetadata']>>;
+  listUserResourceConsents: (
+    init?: SDKOperationInit<operations['listUserResourceConsents']>,
+  ) => Promise<SDKOperationResponse<operations['listUserResourceConsents']>>;
   migrateFileConfig: (
     init: SDKOperationInit<operations['migrateFileConfig']>,
   ) => Promise<SDKOperationResponse<operations['migrateFileConfig']>>;
@@ -953,6 +992,10 @@ export interface DIAL_SDK {
   revokeSharedResources: (
     init: SDKOperationInit<operations['revokeSharedResources']>,
   ) => Promise<SDKOperationResponse<operations['revokeSharedResources']>>;
+  revokeUserResourceConsent: (
+    deployment_id: string,
+    init?: SDKOperationInit<operations['revokeUserResourceConsent']>,
+  ) => Promise<SDKOperationResponse<operations['revokeUserResourceConsent']>>;
   saveCatalogSchemaResource: (
     bucket: string,
     path: string,
@@ -1122,6 +1165,12 @@ export interface DIAL_SDK {
     filepath: string,
     init: SDKOperationInit<operations['uploadProjectFile']>,
   ) => Promise<SDKOperationResponse<operations['uploadProjectFile']>>;
+  uploadProjectFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init: SDKOperationInit<operations['uploadProjectFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['uploadProjectFileV1']>>;
   uploadProjectFolder: (
     bucket: string,
     path: string,
@@ -1133,6 +1182,12 @@ export interface DIAL_SDK {
     filepath: string,
     init: SDKOperationInit<operations['uploadSkillFile']>,
   ) => Promise<SDKOperationResponse<operations['uploadSkillFile']>>;
+  uploadSkillFileV1: (
+    bucket: string,
+    path: string,
+    filepath: string,
+    init: SDKOperationInit<operations['uploadSkillFileV1']>,
+  ) => Promise<SDKOperationResponse<operations['uploadSkillFileV1']>>;
   uploadSkillFolder: (
     bucket: string,
     path: string,
@@ -1377,6 +1432,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.deleteProjectFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['deleteProjectFile']>>,
+    deleteProjectFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.DELETE(
+        apiPaths.deleteProjectFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['deleteProjectFileV1']>>,
     deleteProjectFolder: (bucket: string, path: string, init?: any) =>
       client.DELETE(
         apiPaths.deleteProjectFolderUrl(bucket, path) as any,
@@ -1433,6 +1498,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.deleteSkillFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['deleteSkillFile']>>,
+    deleteSkillFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.DELETE(
+        apiPaths.deleteSkillFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['deleteSkillFileV1']>>,
     deleteSkillFolder: (bucket: string, path: string, init?: any) =>
       client.DELETE(
         apiPaths.deleteSkillFolderUrl(bucket, path) as any,
@@ -1487,6 +1562,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.downloadProjectFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['downloadProjectFile']>>,
+    downloadProjectFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.GET(
+        apiPaths.downloadProjectFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['downloadProjectFileV1']>>,
     downloadProjectFolder: (bucket: string, path: string, init?: any) =>
       client.GET(
         apiPaths.downloadProjectFolderUrl(bucket, path) as any,
@@ -1509,6 +1594,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.downloadSkillFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['downloadSkillFile']>>,
+    downloadSkillFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.GET(
+        apiPaths.downloadSkillFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['downloadSkillFileV1']>>,
     downloadSkillFolder: (bucket: string, path: string, init?: any) =>
       client.GET(
         apiPaths.downloadSkillFolderUrl(bucket, path) as any,
@@ -1895,6 +1990,18 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.getPolicyMetadataUrl(bucket, path) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['getPolicyMetadata']>>,
+    getProjectFileMetadataV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.GET(
+        apiPaths.getProjectFileMetadataV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<
+        SDKOperationResponse<operations['getProjectFileMetadataV1']>
+      >,
     getPrompt: (bucket: string, prompt_path: string, init?: any) =>
       client.GET(
         apiPaths.getPromptUrl(bucket, prompt_path) as any,
@@ -1980,6 +2087,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
       client.POST(apiPaths.getSharedResourcesUrl, init) as Promise<
         SDKOperationResponse<operations['getSharedResources']>
       >,
+    getSkillFileMetadataV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.GET(
+        apiPaths.getSkillFileMetadataV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['getSkillFileMetadataV1']>>,
     getToolSetAllowedTools: (toolset_name: string, init?: any) =>
       client.GET(
         apiPaths.getToolSetAllowedToolsUrl(toolset_name) as any,
@@ -2198,6 +2315,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.listSkillMetadataUrl(bucket, path) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['listSkillMetadata']>>,
+    listUserResourceConsents: (init?: any) =>
+      client.GET(apiPaths.listUserResourceConsentsUrl, init) as Promise<
+        SDKOperationResponse<operations['listUserResourceConsents']>
+      >,
     migrateFileConfig: (init?: any) =>
       client.POST(apiPaths.migrateFileConfigUrl, init) as Promise<
         SDKOperationResponse<operations['migrateFileConfig']>
@@ -2282,6 +2403,13 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
     revokeSharedResources: (init?: any) =>
       client.POST(apiPaths.revokeSharedResourcesUrl, init) as Promise<
         SDKOperationResponse<operations['revokeSharedResources']>
+      >,
+    revokeUserResourceConsent: (deployment_id: string, init?: any) =>
+      client.DELETE(
+        apiPaths.revokeUserResourceConsentUrl(deployment_id) as any,
+        init,
+      ) as Promise<
+        SDKOperationResponse<operations['revokeUserResourceConsent']>
       >,
     saveCatalogSchemaResource: (bucket: string, path: string, init?: any) =>
       client.PUT(
@@ -2473,6 +2601,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.uploadProjectFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['uploadProjectFile']>>,
+    uploadProjectFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.PUT(
+        apiPaths.uploadProjectFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['uploadProjectFileV1']>>,
     uploadProjectFolder: (bucket: string, path: string, init?: any) =>
       client.PUT(
         apiPaths.uploadProjectFolderUrl(bucket, path) as any,
@@ -2488,6 +2626,16 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.uploadSkillFileUrl(bucket, path, filepath) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['uploadSkillFile']>>,
+    uploadSkillFileV1: (
+      bucket: string,
+      path: string,
+      filepath: string,
+      init?: any,
+    ) =>
+      client.PUT(
+        apiPaths.uploadSkillFileV1Url(bucket, path, filepath) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['uploadSkillFileV1']>>,
     uploadSkillFolder: (bucket: string, path: string, init?: any) =>
       client.PUT(
         apiPaths.uploadSkillFolderUrl(bucket, path) as any,
