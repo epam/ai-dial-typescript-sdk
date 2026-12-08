@@ -147,6 +147,14 @@ export const deleteProjectFileUrl = (
   return `/v2/projects/${bucket}/${path}/files/${filepath}`;
 };
 
+export const deleteProjectFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/projects/${bucket}/${path}/files/${filepath}`;
+};
+
 export const deleteProjectFolderUrl = (bucket: string, path: string) => {
   return `/v2/projects/${bucket}/${path}`;
 };
@@ -191,6 +199,14 @@ export const deleteSkillFileUrl = (
   return `/v2/skills/${bucket}/${path}/files/${filepath}`;
 };
 
+export const deleteSkillFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/skills/${bucket}/${path}/files/${filepath}`;
+};
+
 export const deleteSkillFolderUrl = (bucket: string, path: string) => {
   return `/v2/skills/${bucket}/${path}`;
 };
@@ -227,6 +243,14 @@ export const downloadProjectFileUrl = (
   return `/v2/projects/${bucket}/${path}/files/${filepath}`;
 };
 
+export const downloadProjectFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/projects/${bucket}/${path}/files/${filepath}`;
+};
+
 export const downloadProjectFolderUrl = (bucket: string, path: string) => {
   return `/v2/projects/${bucket}/${path}`;
 };
@@ -244,6 +268,14 @@ export const downloadSkillFileUrl = (
   filepath: string,
 ) => {
   return `/v2/skills/${bucket}/${path}/files/${filepath}`;
+};
+
+export const downloadSkillFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/skills/${bucket}/${path}/files/${filepath}`;
 };
 
 export const downloadSkillFolderUrl = (bucket: string, path: string) => {
@@ -512,6 +544,14 @@ export const getPolicyMetadataUrl = (bucket: string, path: string) => {
   return `/v1/metadata/policies/${bucket}/${path}`;
 };
 
+export const getProjectFileMetadataV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/metadata/projects/${bucket}/${path}/files/${filepath}`;
+};
+
 export const getPromptUrl = (bucket: string, prompt_path: string) => {
   return `/v1/prompts/${bucket}/${prompt_path}`;
 };
@@ -570,6 +610,14 @@ export const getSchemaMetadataUrl = (bucket: string, path: string) => {
 
 export const getSessionUrl = '/v1/ops/code_interpreter/get_session';
 export const getSharedResourcesUrl = '/v1/ops/resource/share/list';
+export const getSkillFileMetadataV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/metadata/skills/${bucket}/${path}/files/${filepath}`;
+};
+
 export const getToolSetAllowedToolsUrl = (toolset_name: string) => {
   return `/v1/toolset/${toolset_name}/allowed-tools`;
 };
@@ -679,6 +727,7 @@ export const listSkillMetadataUrl = (bucket: string, path: string) => {
   return `/v2/metadata/skills/${bucket}/${path}`;
 };
 
+export const listUserResourceConsentsUrl = '/v1/consent';
 export const migrateFileConfigUrl = '/v1/admin/config/file/migrate';
 export const moveResourceUrl = '/v1/ops/resource/move';
 export const offlineCredentialsSignInUrl =
@@ -722,6 +771,10 @@ export const requestUserConsentUrl = (deployment_id: string) => {
 export const revokePerRequestPermissionsUrl =
   '/v1/ops/resource/per-request-permissions/revoke';
 export const revokeSharedResourcesUrl = '/v1/ops/resource/share/revoke';
+export const revokeUserResourceConsentUrl = (deployment_id: string) => {
+  return `/v1/consent/${deployment_id}`;
+};
+
 export const saveCatalogSchemaResourceUrl = (bucket: string, path: string) => {
   return `/v1/catalog_schemas/${bucket}/${path}`;
 };
@@ -856,6 +909,14 @@ export const uploadProjectFileUrl = (
   return `/v2/projects/${bucket}/${path}/files/${filepath}`;
 };
 
+export const uploadProjectFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/projects/${bucket}/${path}/files/${filepath}`;
+};
+
 export const uploadProjectFolderUrl = (bucket: string, path: string) => {
   return `/v2/projects/${bucket}/${path}`;
 };
@@ -866,6 +927,14 @@ export const uploadSkillFileUrl = (
   filepath: string,
 ) => {
   return `/v2/skills/${bucket}/${path}/files/${filepath}`;
+};
+
+export const uploadSkillFileV1Url = (
+  bucket: string,
+  path: string,
+  filepath: string,
+) => {
+  return `/v1/skills/${bucket}/${path}/files/${filepath}`;
 };
 
 export const uploadSkillFolderUrl = (bucket: string, path: string) => {

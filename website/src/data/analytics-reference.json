@@ -5,7 +5,7 @@
   "sourceFile": "src/analytics/client.ts",
   "contractFile": "open_api_analytics.json",
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
   "methodCount": 61,
@@ -17408,5 +17408,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "22171cd4e82d678d79debed12479b74d9791d5e408e48b58f37628ae750a88dc"
+  "sourceHash": "6a46cdc7cfff15ece3c3e17251edf6f4ee3cb95e4658ad78bccd4862145f4b24"
 }

@@ -1277,6 +1277,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/consent': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * /v1/consent
+     * @description Lists the caller's consents to applications' resource entries. Only a user's own token is served; a project API key and a per-request key get 403.
+     */
+    get: operations['listUserResourceConsents'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/consent/{deployment_id}': {
     parameters: {
       query?: never;
@@ -1292,10 +1312,14 @@ export interface paths {
     put?: never;
     /**
      * /v1/consent/{deployment_id}
-     * @description Call this endpoint to accept user's consent for the deployment id.
+     * @description Call this endpoint to accept user's consent for the deployment id. With `resourceConsent`, records the user's consent to the application's resource entries: `*` (the star) for any application, any other entry as the application declares it, within the declared rights. Only a user's own token may send `resourceConsent`; both parts are checked before either is written.
      */
     post: operations['acceptUserConsent'];
-    delete?: never;
+    /**
+     * /v1/consent/{deployment_id}
+     * @description Revokes the caller's consent to an application's resource entries, or only the entry named by `url`. `deployment_id` is the record name as `GET /v1/consent` lists it, URL-encoded as a path segment; it is not resolved as an alias. Answers 200 also when nothing was stored, so an id with no record removes nothing; the deployment consent is kept.
+     */
+    delete: operations['revokeUserResourceConsent'];
     options?: never;
     head?: never;
     patch?: never;
@@ -1879,6 +1903,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/metadata/projects/{bucket}/{path}/files/{filePath}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/metadata/projects/{bucket}/{path}/files/{filePath} */
+    get: operations['getProjectFileMetadataV1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/metadata/prompts/{bucket}/{path}': {
     parameters: {
       query?: never;
@@ -1978,6 +2019,23 @@ export interface paths {
     };
     /** /v1/metadata/settings/{bucket}/{path} */
     get: operations['getGlobalSettingsMetadata'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/metadata/skills/{bucket}/{path}/files/{filePath}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/metadata/skills/{bucket}/{path}/files/{filePath} */
+    get: operations['getSkillFileMetadataV1'];
     put?: never;
     post?: never;
     delete?: never;
@@ -3120,6 +3178,25 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/projects/{bucket}/{path}/files/{filePath}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/projects/{bucket}/{path}/files/{filePath} */
+    get: operations['downloadProjectFileV1'];
+    /** /v1/projects/{bucket}/{path}/files/{filePath} */
+    put: operations['uploadProjectFileV1'];
+    post?: never;
+    /** /v1/projects/{bucket}/{path}/files/{filePath} */
+    delete: operations['deleteProjectFileV1'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/prompts/{bucket}/{prompt_path}': {
     parameters: {
       query?: never;
@@ -3272,6 +3349,25 @@ export interface paths {
     post?: never;
     /** /v1/settings/{bucket}/{path} */
     delete: operations['deleteGlobalSettings'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/skills/{bucket}/{path}/files/{filePath}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** /v1/skills/{bucket}/{path}/files/{filePath} */
+    get: operations['downloadSkillFileV1'];
+    /** /v1/skills/{bucket}/{path}/files/{filePath} */
+    put: operations['uploadSkillFileV1'];
+    post?: never;
+    /** /v1/skills/{bucket}/{path}/files/{filePath} */
+    delete: operations['deleteSkillFileV1'];
     options?: never;
     head?: never;
     patch?: never;
@@ -3827,6 +3923,7 @@ export interface components {
   schemas: {
     AcceptConsentRequest: {
       consent?: components['schemas']['Consent'];
+      resourceConsent?: components['schemas']['ResourceConsentDecision'];
     };
     AdminApplicationManifest: {
       /**
@@ -4055,6 +4152,7 @@ export interface components {
       target?: components['schemas']['AliasTarget'];
       updatedAt?: number;
       userRoles?: string[];
+      analyticsSecured?: boolean;
     };
     /** @enum {string} */
     AliasPresentation: 'model' | 'application' | 'toolset' | 'router';
@@ -4065,6 +4163,9 @@ export interface components {
     };
     AllowedToolsResponse: {
       tools: components['schemas']['McpTool'][];
+    };
+    AnalyticsConfig: {
+      securedSubject?: components['schemas']['Rule'][];
     };
     AnthropicErrorData: {
       error?: components['schemas']['AnthropicErrorDataDetail'];
@@ -4152,6 +4253,7 @@ export interface components {
       baseUrl?: string;
       /** @description Declared resource dependencies for this application. Present only when the application declares dependencies; omitted otherwise. */
       resource_dependencies?: components['schemas']['ResourceDependency'][];
+      analyticsSecured?: boolean;
     };
     ApplicationData: {
       application?: string;
@@ -4931,6 +5033,7 @@ export interface components {
       plugins?: components['schemas']['MapStringPlugin'];
       aliases?: components['schemas']['MapStringAlias'];
       routers?: components['schemas']['MapStringRouter'];
+      analytics?: components['schemas']['AnalyticsConfig'];
     };
     ConfigFileMigrateRequest: {
       dryRun?: boolean;
@@ -5336,6 +5439,11 @@ export interface components {
       sharedWith?: components['schemas']['ShareMetadata'][];
       updatedAt?: number;
       url?: string;
+      resource?: components['schemas']['FileMetadataResourceReference'];
+    };
+    FileMetadataResourceReference: {
+      etag?: string;
+      url?: string;
     };
     FunctionMapping: {
       chat_completion?: string;
@@ -5370,6 +5478,7 @@ export interface components {
       retriableErrorCodes?: number[];
       rateLimitSchedule?: components['schemas']['RateLimitSchedule'];
       spendingLimits?: components['schemas']['SpendingLimits'];
+      analytics?: components['schemas']['AnalyticsConfig'];
     };
     GrantAdminConsentRequest: {
       /** @description The resources the administrator reviewed, as declared (the entries the application's `resource_dependencies` yield). Must equal the current declaration. */
@@ -5410,6 +5519,7 @@ export interface components {
       overrideName?: string;
       defaultHeaders?: components['schemas']['MapStringString'];
       baseUrl?: string;
+      analyticsSecured?: boolean;
     };
     InterfaceConfigData: {
       defaults?: components['schemas']['MapStringObject'];
@@ -5667,6 +5777,7 @@ export interface components {
       catalogSchemaId?: string;
       defaultHeaders?: components['schemas']['MapStringString'];
       baseUrl?: string;
+      analyticsSecured?: boolean;
     };
     ModelData: {
       application?: string;
@@ -6006,6 +6117,41 @@ export interface components {
     };
     /** @enum {string} */
     ResourceAuthStatus: 'SIGNED_IN' | 'SIGNED_OUT' | 'FAILED';
+    /** @description The resource entries a user consents to; a later decision sets the rights of the URLs it names. */
+    ResourceConsentDecision: {
+      /** @description Each entry's `url` as the application declares it, or `*` for the star, with the rights consented. */
+      entries?: components['schemas']['ConsentResourceEntry'][];
+    };
+    /** @description The caller's resource consents. */
+    ResourceConsentList: {
+      /** @description One per application consented to. */
+      resourceConsents?: components['schemas']['ResourceConsentListItem'][];
+    };
+    ResourceConsentListItem: {
+      /** @description The application's name, as `DELETE /v1/consent/{deployment_id}` takes it. */
+      application?: string;
+      /** @description The consented entries. */
+      entries?: components['schemas']['ConsentResourceEntry'][];
+      /** @description The record covers no call: its application is gone or re-created. */
+      stale?: boolean;
+    };
+    /** @description What covers the application's resource entries for the caller. */
+    ResourceConsentStatus: {
+      /** @description The administrator's approval of the application's current list holds. */
+      adminConsented?: boolean;
+      /** @description One per declared request entry, and one for a consented star the list does not declare. */
+      entries?: components['schemas']['ResourceConsentStatusEntry'][];
+    };
+    ResourceConsentStatusEntry: {
+      /** @description The rights declared; for a star the list does not declare, the rights consented. */
+      access?: components['schemas']['ResourceAccessType'][];
+      /** @description The rights the caller consented to. */
+      consented?: components['schemas']['ResourceAccessType'][];
+      /** @description The rights the application gets for the caller. */
+      covered?: components['schemas']['ResourceAccessType'][];
+      /** @description As declared, or `*`. */
+      url?: string;
+    };
     /** @description A declared resource dependency — a request, not a grant. The record carries no access of its own; at request start Core verifies the initiator's reach and the required admin consent, and only then bakes the grant into the per-request key the app holds. */
     ResourceDependency: {
       /** @description The access types this dependency requests: READ and/or WRITE. */
@@ -6143,6 +6289,7 @@ export interface components {
       | 'CODE_INTERPRETER_SESSION'
       | 'USER_CONSENT'
       | 'ADMIN_CONSENT'
+      | 'USER_RESOURCE_CONSENT'
       | 'USER_BUDGET_DEFAULT'
       | 'TOOL_SET'
       | 'CREDENTIALS'
@@ -6202,6 +6349,7 @@ export interface components {
     ReviewConsentResponse: {
       accepted?: boolean;
       consent?: components['schemas']['Consent'];
+      resourceConsentStatus?: components['schemas']['ResourceConsentStatus'];
     };
     RevokeResourcesRequest: {
       resources?: components['schemas']['SharedResource'][];
@@ -6283,6 +6431,7 @@ export interface components {
       mode?: components['schemas']['RouterMode'];
       editorUrl?: string;
       resourceDependencies?: components['schemas']['ResourceDependency'][];
+      analyticsSecured?: boolean;
     };
     RouterData: {
       application?: string;
@@ -6519,6 +6668,7 @@ export interface components {
       overrideName?: string;
       defaultHeaders?: components['schemas']['MapStringString'];
       baseUrl?: string;
+      analyticsSecured?: boolean;
     };
     ToolSetData: {
       allowed_tools?: string[];
@@ -6828,7 +6978,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description With enforced budgets, no budget for the model, to the client's own request, directly or through an alias: `billing_error` with a message naming the model and the cost object, `x-should-retry: false` and no `retry-after` */
+      /** @description With enforced budgets, no budget for the model, to the client's own request, directly or through an alias: `billing_error` with a message naming the model and the cost object, `x-should-retry: false` and no `retry-after`; with an interceptor in front of the model, global interceptors included, the client gets what the interceptor answers */
       402: {
         headers: {
           [name: string]: unknown;
@@ -12522,6 +12672,44 @@ export interface operations {
       };
     };
   };
+  listUserResourceConsents: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ResourceConsentList'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
   requestUserConsent: {
     parameters: {
       query?: never;
@@ -12642,6 +12830,48 @@ export interface operations {
       };
       /** @description Not found */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  revokeUserResourceConsent: {
+    parameters: {
+      query?: {
+        /** @description Only this entry, `*` for the star */
+        url?: string;
+      };
+      header?: never;
+      path: {
+        /** @description The application's name as `GET /v1/consent` lists it, URL-encoded as a path segment; an id with no record answers 200 and removes nothing */
+        deployment_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Forbidden */
+      403: {
         headers: {
           [name: string]: unknown;
         };
@@ -15612,6 +15842,76 @@ export interface operations {
       };
     };
   };
+  getProjectFileMetadataV1: {
+    parameters: {
+      query?: {
+        /** @description Continuation token from the previous folder listing */
+        token?: string;
+        /** @description Page size, default 100, range 0..1000 */
+        limit?: number;
+        recursive?: boolean;
+        /** @description Include owning-resource permissions on every node */
+        permissions?: boolean;
+      };
+      header?: never;
+      path: {
+        bucket: string;
+        /** @description Owning resource path before the first files segment */
+        path: string;
+        /** @description Relative file path or folder ending in / */
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description File metadata with file ETag and owning resource reference, or a folder listing */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FileMetadata'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
   getPromptMetadata: {
     parameters: {
       query?: {
@@ -16055,6 +16355,76 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  getSkillFileMetadataV1: {
+    parameters: {
+      query?: {
+        /** @description Continuation token from the previous folder listing */
+        token?: string;
+        /** @description Page size, default 100, range 0..1000 */
+        limit?: number;
+        recursive?: boolean;
+        /** @description Include owning-resource permissions on every node */
+        permissions?: boolean;
+      };
+      header?: never;
+      path: {
+        bucket: string;
+        /** @description Owning resource path before the first files segment */
+        path: string;
+        /** @description Relative file path or folder ending in / */
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description File metadata with file ETag and owning resource reference, or a folder listing */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FileMetadata'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
       };
       /** @description The server had an error while processing your request. */
       500: {
@@ -19033,6 +19403,13 @@ export interface operations {
         };
         content?: never;
       };
+      /** @description A complex file operation exceeds a configured file or total byte limit */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
       /** @description The server had an error while processing your request. */
       500: {
         headers: {
@@ -19102,6 +19479,13 @@ export interface operations {
       };
       /** @description A move inside the shared space would change which org unit owns the resource (into, out of or between units), or put a skill or project on an org unit's folder */
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description A complex file operation exceeds a configured file or total byte limit */
+      413: {
         headers: {
           [name: string]: unknown;
         };
@@ -21401,6 +21785,260 @@ export interface operations {
       };
     };
   };
+  downloadProjectFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition */
+        'If-Match'?: string;
+        /** @description File ETag cache condition */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        /** @description Owning resource path before the first files segment */
+        path: string;
+        /** @description Relative file path */
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description File ETag */
+          ETag?: string;
+          /** @description Owning resource aggregate ETag */
+          'X-Resource-ETag'?: string;
+          /** @description Stored file MIME type */
+          'Content-Type'?: string;
+          /** @description File size */
+          'Content-Length'?: number;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': string;
+        };
+      };
+      /** @description Not Modified */
+      304: {
+        headers: {
+          /** @description File ETag */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  uploadProjectFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition, not the resource ETag */
+        'If-Match'?: string;
+        /** @description Use * to create only an absent file */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        /** @description Existing owning resource path */
+        path: string;
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Written file ETag */
+          ETag?: string;
+          /** @description Committed owning resource ETag */
+          'X-Resource-ETag'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FileMetadata'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Create the owning resource with its whole-resource v2 PUT API first */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Payload Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  deleteProjectFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition */
+        'If-Match'?: string;
+        /** @description File ETag precondition */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        path: string;
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Empty success response */
+      200: {
+        headers: {
+          /** @description Owning resource aggregate ETag after deletion */
+          'X-Resource-ETag'?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
   getPrompt: {
     parameters: {
       query?: never;
@@ -23235,6 +23873,260 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ErrorData'];
         };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  downloadSkillFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition */
+        'If-Match'?: string;
+        /** @description File ETag cache condition */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        /** @description Owning resource path before the first files segment */
+        path: string;
+        /** @description Relative file path */
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description File ETag */
+          ETag?: string;
+          /** @description Owning resource aggregate ETag */
+          'X-Resource-ETag'?: string;
+          /** @description Stored file MIME type */
+          'Content-Type'?: string;
+          /** @description File size */
+          'Content-Length'?: number;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': string;
+        };
+      };
+      /** @description Not Modified */
+      304: {
+        headers: {
+          /** @description File ETag */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  uploadSkillFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition, not the resource ETag */
+        'If-Match'?: string;
+        /** @description Use * to create only an absent file */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        /** @description Existing owning resource path */
+        path: string;
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Written file ETag */
+          ETag?: string;
+          /** @description Committed owning resource ETag */
+          'X-Resource-ETag'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FileMetadata'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Create the owning resource with its whole-resource v2 PUT API first */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Payload Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  deleteSkillFileV1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description File ETag precondition */
+        'If-Match'?: string;
+        /** @description File ETag precondition */
+        'If-None-Match'?: string;
+      };
+      path: {
+        bucket: string;
+        path: string;
+        filePath: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Empty success response; entrypoint deletion remains subject to resource validation */
+      200: {
+        headers: {
+          /** @description Owning resource aggregate ETag after deletion */
+          'X-Resource-ETag'?: string;
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Precondition Failed - ETag mismatch */
+      412: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description The server had an error while processing your request. */
       500: {
