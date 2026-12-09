@@ -5,7 +5,7 @@
   "sourceFile": "src/analytics/client.ts",
   "contractFile": "open_api_analytics.json",
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
   "methodCount": 61,
@@ -12821,6 +12821,7 @@
           "description": "What the calling caller may do to this dashboard"
         },
         "settings": {
+          "additionalProperties": true,
           "description": "The client's free-form dashboard settings, returned as sent",
           "type": "object"
         },
@@ -12938,6 +12939,7 @@
           "type": "string"
         },
         "settings": {
+          "additionalProperties": true,
           "description": "Any JSON object the client keeps with the dashboard; stored and returned as sent; null counts as absent",
           "type": [
             "object",
@@ -12945,8 +12947,15 @@
           ]
         },
         "time": {
-          "$ref": "#/components/schemas/SavedQueryTime",
-          "description": "The dashboard's time intent, in the saved-query time model"
+          "description": "The dashboard's time intent, in the saved-query time model; null counts as absent",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/SavedQueryTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "visibility": {
           "description": "private (owner only) or public; changing it requires SAVED_QUERY_PUBLISH",
@@ -12997,6 +13006,7 @@
           "type": "string"
         },
         "settings": {
+          "additionalProperties": true,
           "type": "object"
         },
         "title": {
@@ -14684,8 +14694,15 @@
           "type": "array"
         },
         "ttl": {
-          "$ref": "#/components/schemas/TtlRequest",
-          "description": "Row-expiry TTL merge-patch: absent/null leaves the TTL unchanged, a full object sets or replaces it (ALTER ... MODIFY TTL), an empty object {} removes it (ALTER ... REMOVE TTL); a partial object is rejected (422)"
+          "description": "Row-expiry TTL merge-patch: absent/null leaves the TTL unchanged, a full object sets or replaces it (ALTER ... MODIFY TTL), an empty object {} removes it (ALTER ... REMOVE TTL); a partial object is rejected (422)",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/TtlRequest"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "update": {
           "description": "Per-column metadata merge-patch; metadata only, no ALTER",
@@ -15332,8 +15349,15 @@
           ]
         },
         "rows": {
-          "$ref": "#/components/schemas/RowsDto",
-          "description": "The role's row policy as `filter` or `where`; absent or null for none"
+          "description": "The role's row policy as `filter` or `where`; absent or null for none",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/RowsDto"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -15923,8 +15947,15 @@
           "type": "string"
         },
         "time": {
-          "$ref": "#/components/schemas/SavedQueryTime",
-          "description": "Time intent: null, {mode:relative, period}, or {mode:absolute, from, to}. A relative period is never resolved to instants."
+          "description": "Time intent: null, {mode:relative, period}, or {mode:absolute, from, to}. A relative period is never resolved to instants.",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/SavedQueryTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "type": "object",
@@ -17060,7 +17091,11 @@
               "type": "string"
             },
             "value": {
-              "type": "string"
+              "description": "The literal as a JSON string, parsed as value_type says; null only with value_type null, which ignores it",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "value_type": {
               "enum": [
@@ -17158,6 +17193,7 @@
           "type": "string"
         },
         "settings": {
+          "additionalProperties": true,
           "description": "Any JSON object the client keeps with the widget; stored and returned as sent; null counts as absent",
           "type": [
             "object",
@@ -17408,5 +17444,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "6a46cdc7cfff15ece3c3e17251edf6f4ee3cb95e4658ad78bccd4862145f4b24"
+  "sourceHash": "d65bce29afb39d9cf6cf06da02c2fe922d7e6522aa7e91c2798c0600a2ecd3a7"
 }
