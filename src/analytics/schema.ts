@@ -1934,7 +1934,9 @@ export interface components {
       /** @description What the calling caller may do to this dashboard */
       permissions?: components['schemas']['DashboardPermissions'];
       /** @description The client's free-form dashboard settings, returned as sent */
-      settings?: Record<string, never>;
+      settings?: {
+        [key: string]: unknown;
+      };
       /** @description The dashboard's time intent, in the saved-query time model */
       time?: components['schemas']['SavedQueryTime'];
       /** Format: date-time */
@@ -1985,9 +1987,11 @@ export interface components {
        */
       name?: string;
       /** @description Any JSON object the client keeps with the dashboard; stored and returned as sent; null counts as absent */
-      settings?: Record<string, never> | null;
-      /** @description The dashboard's time intent, in the saved-query time model */
-      time?: components['schemas']['SavedQueryTime'];
+      settings?: {
+        [key: string]: unknown;
+      } | null;
+      /** @description The dashboard's time intent, in the saved-query time model; null counts as absent */
+      time?: components['schemas']['SavedQueryTime'] | null;
       /**
        * @description private (owner only) or public; changing it requires SAVED_QUERY_PUBLISH
        * @example private
@@ -2007,7 +2011,9 @@ export interface components {
       /** Format: int32 */
       row_limit?: number;
       saved_query_id?: string;
-      settings?: Record<string, never>;
+      settings?: {
+        [key: string]: unknown;
+      };
       title?: string;
       value_column?: string;
       /** @enum {string} */
@@ -2843,7 +2849,7 @@ export interface components {
       /** @description Not accepted here (422): tag ordering is table metadata — set it via PUT /v1/tables/{name} */
       tag_order?: string[];
       /** @description Row-expiry TTL merge-patch: absent/null leaves the TTL unchanged, a full object sets or replaces it (ALTER ... MODIFY TTL), an empty object {} removes it (ALTER ... REMOVE TTL); a partial object is rejected (422) */
-      ttl?: components['schemas']['TtlRequest'];
+      ttl?: components['schemas']['TtlRequest'] | null;
       /** @description Per-column metadata merge-patch; metadata only, no ALTER */
       update?: components['schemas']['ColumnMetadataUpdate'][];
       /**
@@ -3253,7 +3259,7 @@ export interface components {
       /** @description The privileges to hold: a subset of get, read, sensitive, write and modify. Absent or null means none. `*` takes only get, read and sensitive; a system table takes no write or modify; an enrichment takes only write and modify. */
       privileges?: string[] | null;
       /** @description The role's row policy as `filter` or `where`; absent or null for none */
-      rows?: components['schemas']['RowsDto'];
+      rows?: components['schemas']['RowsDto'] | null;
     };
     QueryEntityDto: {
       /**
@@ -3664,7 +3670,7 @@ export interface components {
        */
       tag?: string;
       /** @description Time intent: null, {mode:relative, period}, or {mode:absolute, from, to}. A relative period is never resolved to instants. */
-      time?: components['schemas']['SavedQueryTime'];
+      time?: components['schemas']['SavedQueryTime'] | null;
     };
     SavedQueryTime: {
       /** Format: date-time */
@@ -4297,7 +4303,8 @@ export interface components {
     ValueExpr: Omit<components['schemas']['Expr'], 'type'> & {
       /** @enum {string} */
       type: 'value';
-      value?: string;
+      /** @description The literal as a JSON string, parsed as value_type says; null only with value_type null, which ignores it */
+      value?: string | null;
       /** @enum {string} */
       value_type?:
         | 'string'
@@ -4366,7 +4373,9 @@ export interface components {
       /** @description A saved query this widget runs; exactly one of saved_query_id and inline_query */
       saved_query_id?: string;
       /** @description Any JSON object the client keeps with the widget; stored and returned as sent; null counts as absent */
-      settings?: Record<string, never> | null;
+      settings?: {
+        [key: string]: unknown;
+      } | null;
       /** @description Author-written title, shown to every viewer */
       title?: string;
       /** @description The aggregate a single-value widget shows */
@@ -6179,7 +6188,9 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': Record<string, never>;
+        'application/json': {
+          [key: string]: unknown;
+        };
       };
     };
     responses: {
@@ -6290,7 +6301,9 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': Record<string, never>;
+        'application/json': {
+          [key: string]: unknown;
+        };
       };
     };
     responses: {
@@ -6401,7 +6414,9 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': Record<string, never>;
+        'application/json': {
+          [key: string]: unknown;
+        };
       };
     };
     responses: {
