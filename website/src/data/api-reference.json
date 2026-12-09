@@ -5,10 +5,10 @@
   "sourceFile": "src/client.ts",
   "contractFile": "open_api_core.yaml",
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
-  "methodCount": 281,
+  "methodCount": 282,
   "categories": [
     "Admin",
     "Admin Consent",
@@ -20,6 +20,7 @@
     "Code interpreter",
     "Config",
     "Conversations",
+    "Dependencies",
     "Deployment Feature",
     "Deployment listing",
     "Deployments",
@@ -25841,6 +25842,100 @@
       ]
     },
     {
+      "name": "listDependencies",
+      "arguments": [
+        {
+          "name": "init",
+          "required": true,
+          "type": "SDKOperationInit<operations['listDependencies']>"
+        }
+      ],
+      "signature": "sdk.listDependencies(init: SDKOperationInit<operations['listDependencies']>)",
+      "returnType": "Promise<SDKOperationResponse<operations['listDependencies']>>",
+      "sourceLine": 830,
+      "title": "List Dependencies",
+      "summary": "List Dependencies.",
+      "description": "",
+      "category": "Dependencies",
+      "tags": [
+        "Dependencies"
+      ],
+      "endpoint": "/v1/ops/resource/list-dependencies",
+      "httpMethod": "POST",
+      "deprecated": false,
+      "preview": true,
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "description": "",
+        "content": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "$ref": "#/components/schemas/DependencyRequestBody"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "For each selected Application, the flat list of the resources it reaches",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/DependencyListResponse"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "400",
+          "description": "The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default)",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "403",
+          "description": "The caller authenticates with a per-request key, or is not an administrator and may not use a selected root",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "404",
+          "description": "A selected Application does not exist",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "413",
+          "description": "The body is larger than 409600 bytes",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "500",
+          "description": "The server had an error while processing your request.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        }
+      ],
+      "security": [
+        {
+          "ApiKeyAuth": []
+        }
+      ]
+    },
+    {
       "name": "listDeploymentNames",
       "arguments": [
         {
@@ -25851,7 +25946,7 @@
       ],
       "signature": "sdk.listDeploymentNames(init?: SDKOperationInit<operations['listDeploymentNames']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listDeploymentNames']>>",
-      "sourceLine": 830,
+      "sourceLine": 833,
       "title": "List Deployment Names",
       "summary": "List Deployment Names.",
       "description": "",
@@ -25942,7 +26037,7 @@
       ],
       "signature": "sdk.listDeployments(init?: SDKOperationInit<operations['listDeployments']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listDeployments']>>",
-      "sourceLine": 833,
+      "sourceLine": 836,
       "title": "List Deployments",
       "summary": "List Deployments.",
       "description": "",
@@ -26075,7 +26170,7 @@
       ],
       "signature": "sdk.listExternalServices(appid: string, init?: SDKOperationInit<operations['listExternalServices']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listExternalServices']>>",
-      "sourceLine": 836,
+      "sourceLine": 839,
       "title": "List External Services",
       "summary": "List External Services.",
       "description": "",
@@ -26196,7 +26291,7 @@
       ],
       "signature": "sdk.listFileConfigAliases(init?: SDKOperationInit<operations['listFileConfigAliases']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigAliases']>>",
-      "sourceLine": 840,
+      "sourceLine": 843,
       "title": "List File Config Aliases",
       "summary": "List File Config Aliases.",
       "description": "",
@@ -26287,7 +26382,7 @@
       ],
       "signature": "sdk.listFileConfigApplications(init?: SDKOperationInit<operations['listFileConfigApplications']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigApplications']>>",
-      "sourceLine": 843,
+      "sourceLine": 846,
       "title": "List File Config Applications",
       "summary": "List File Config Applications.",
       "description": "",
@@ -26378,7 +26473,7 @@
       ],
       "signature": "sdk.listFileConfigCatalogSchemas(init?: SDKOperationInit<operations['listFileConfigCatalogSchemas']>)",
       "returnType": "Promise< SDKOperationResponse<operations['listFileConfigCatalogSchemas']> >",
-      "sourceLine": 846,
+      "sourceLine": 849,
       "title": "List File Config Catalog Schemas",
       "summary": "List File Config Catalog Schemas.",
       "description": "",
@@ -26469,7 +26564,7 @@
       ],
       "signature": "sdk.listFileConfigInterceptors(init?: SDKOperationInit<operations['listFileConfigInterceptors']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigInterceptors']>>",
-      "sourceLine": 851,
+      "sourceLine": 854,
       "title": "List File Config Interceptors",
       "summary": "List File Config Interceptors.",
       "description": "",
@@ -26560,7 +26655,7 @@
       ],
       "signature": "sdk.listFileConfigKeys(init?: SDKOperationInit<operations['listFileConfigKeys']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigKeys']>>",
-      "sourceLine": 854,
+      "sourceLine": 857,
       "title": "List File Config Keys",
       "summary": "List File Config Keys.",
       "description": "",
@@ -26651,7 +26746,7 @@
       ],
       "signature": "sdk.listFileConfigModels(init?: SDKOperationInit<operations['listFileConfigModels']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigModels']>>",
-      "sourceLine": 857,
+      "sourceLine": 860,
       "title": "List File Config Models",
       "summary": "List File Config Models.",
       "description": "",
@@ -26742,7 +26837,7 @@
       ],
       "signature": "sdk.listFileConfigPlugins(init?: SDKOperationInit<operations['listFileConfigPlugins']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigPlugins']>>",
-      "sourceLine": 860,
+      "sourceLine": 863,
       "title": "List File Config Plugins",
       "summary": "List File Config Plugins.",
       "description": "",
@@ -26833,7 +26928,7 @@
       ],
       "signature": "sdk.listFileConfigRoles(init?: SDKOperationInit<operations['listFileConfigRoles']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigRoles']>>",
-      "sourceLine": 863,
+      "sourceLine": 866,
       "title": "List File Config Roles",
       "summary": "List File Config Roles.",
       "description": "",
@@ -26924,7 +27019,7 @@
       ],
       "signature": "sdk.listFileConfigRouters(init?: SDKOperationInit<operations['listFileConfigRouters']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigRouters']>>",
-      "sourceLine": 866,
+      "sourceLine": 869,
       "title": "List File Config Routers",
       "summary": "List File Config Routers.",
       "description": "",
@@ -27015,7 +27110,7 @@
       ],
       "signature": "sdk.listFileConfigRoutes(init?: SDKOperationInit<operations['listFileConfigRoutes']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigRoutes']>>",
-      "sourceLine": 869,
+      "sourceLine": 872,
       "title": "List File Config Routes",
       "summary": "List File Config Routes.",
       "description": "",
@@ -27106,7 +27201,7 @@
       ],
       "signature": "sdk.listFileConfigSchemas(init?: SDKOperationInit<operations['listFileConfigSchemas']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigSchemas']>>",
-      "sourceLine": 872,
+      "sourceLine": 875,
       "title": "List File Config Schemas",
       "summary": "List File Config Schemas.",
       "description": "",
@@ -27197,7 +27292,7 @@
       ],
       "signature": "sdk.listFileConfigSettings(init?: SDKOperationInit<operations['listFileConfigSettings']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigSettings']>>",
-      "sourceLine": 875,
+      "sourceLine": 878,
       "title": "List File Config Settings",
       "summary": "List File Config Settings.",
       "description": "",
@@ -27288,7 +27383,7 @@
       ],
       "signature": "sdk.listFileConfigToolsets(init?: SDKOperationInit<operations['listFileConfigToolsets']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigToolsets']>>",
-      "sourceLine": 878,
+      "sourceLine": 881,
       "title": "List File Config Toolsets",
       "summary": "List File Config Toolsets.",
       "description": "",
@@ -27379,7 +27474,7 @@
       ],
       "signature": "sdk.listFileConfigTranslators(init?: SDKOperationInit<operations['listFileConfigTranslators']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listFileConfigTranslators']>>",
-      "sourceLine": 881,
+      "sourceLine": 884,
       "title": "List File Config Translators",
       "summary": "List File Config Translators.",
       "description": "",
@@ -27470,7 +27565,7 @@
       ],
       "signature": "sdk.listFilesFromCodeInterpreter(init: SDKOperationInit<operations['listFilesFromCodeInterpreter']>)",
       "returnType": "Promise< SDKOperationResponse<operations['listFilesFromCodeInterpreter']> >",
-      "sourceLine": 884,
+      "sourceLine": 887,
       "title": "List Files From Code Interpreter",
       "summary": "List Files From Code Interpreter.",
       "description": "Call this endpoint to list files from code interpreter container",
@@ -27597,7 +27692,7 @@
       ],
       "signature": "sdk.listOrgUnitRoleAssignments(path: string, init?: SDKOperationInit<operations['listOrgUnitRoleAssignments']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listOrgUnitRoleAssignments']>>",
-      "sourceLine": 889,
+      "sourceLine": 892,
       "title": "List Org Unit Role Assignments",
       "summary": "List Org Unit Role Assignments.",
       "description": "",
@@ -27710,7 +27805,7 @@
       ],
       "signature": "sdk.listOrgUnitRoles(path: string, init?: SDKOperationInit<operations['listOrgUnitRoles']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listOrgUnitRoles']>>",
-      "sourceLine": 893,
+      "sourceLine": 896,
       "title": "List Org Unit Roles",
       "summary": "List Org Unit Roles.",
       "description": "",
@@ -27818,7 +27913,7 @@
       ],
       "signature": "sdk.listPluginProviders(init?: SDKOperationInit<operations['listPluginProviders']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listPluginProviders']>>",
-      "sourceLine": 897,
+      "sourceLine": 900,
       "title": "List Plugin Providers",
       "summary": "List Plugin Providers.",
       "description": "",
@@ -27892,7 +27987,7 @@
       ],
       "signature": "sdk.listProjectFileMetadata(bucket: string, path: string, filepath: string, init?: SDKOperationInit<operations['listProjectFileMetadata']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listProjectFileMetadata']>>",
-      "sourceLine": 900,
+      "sourceLine": 903,
       "title": "List Project File Metadata",
       "summary": "List Project File Metadata.",
       "description": "",
@@ -28041,7 +28136,7 @@
       ],
       "signature": "sdk.listProjectMetadata(bucket: string, path: string, init?: SDKOperationInit<operations['listProjectMetadata']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listProjectMetadata']>>",
-      "sourceLine": 906,
+      "sourceLine": 909,
       "title": "List Project Metadata",
       "summary": "List Project Metadata.",
       "description": "",
@@ -28178,7 +28273,7 @@
       ],
       "signature": "sdk.listPublishedResources(init: SDKOperationInit<operations['listPublishedResources']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listPublishedResources']>>",
-      "sourceLine": 911,
+      "sourceLine": 914,
       "title": "List Published Resources",
       "summary": "List Published Resources.",
       "description": "",
@@ -28325,7 +28420,7 @@
       ],
       "signature": "sdk.listSkillFileMetadata(bucket: string, path: string, filepath: string, init?: SDKOperationInit<operations['listSkillFileMetadata']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listSkillFileMetadata']>>",
-      "sourceLine": 914,
+      "sourceLine": 917,
       "title": "List Skill File Metadata",
       "summary": "List Skill File Metadata.",
       "description": "",
@@ -28474,7 +28569,7 @@
       ],
       "signature": "sdk.listSkillMetadata(bucket: string, path: string, init?: SDKOperationInit<operations['listSkillMetadata']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listSkillMetadata']>>",
-      "sourceLine": 920,
+      "sourceLine": 923,
       "title": "List Skill Metadata",
       "summary": "List Skill Metadata.",
       "description": "",
@@ -28611,7 +28706,7 @@
       ],
       "signature": "sdk.listUserResourceConsents(init?: SDKOperationInit<operations['listUserResourceConsents']>)",
       "returnType": "Promise<SDKOperationResponse<operations['listUserResourceConsents']>>",
-      "sourceLine": 925,
+      "sourceLine": 928,
       "title": "List User Resource Consents",
       "summary": "List User Resource Consents.",
       "description": "Lists the caller's consents to applications' resource entries. Only a user's own token is served; a project API key and a per-request key get 403.",
@@ -28683,7 +28778,7 @@
       ],
       "signature": "sdk.migrateFileConfig(init: SDKOperationInit<operations['migrateFileConfig']>)",
       "returnType": "Promise<SDKOperationResponse<operations['migrateFileConfig']>>",
-      "sourceLine": 928,
+      "sourceLine": 931,
       "title": "Migrate File Config",
       "summary": "Migrate File Config.",
       "description": "",
@@ -28779,7 +28874,7 @@
       ],
       "signature": "sdk.moveResource(init: SDKOperationInit<operations['moveResource']>)",
       "returnType": "Promise<SDKOperationResponse<operations['moveResource']>>",
-      "sourceLine": 931,
+      "sourceLine": 934,
       "title": "Move Resource",
       "summary": "Move Resource.",
       "description": "",
@@ -28912,7 +29007,7 @@
       ],
       "signature": "sdk.offlineCredentialsSignIn(init: SDKOperationInit<operations['offlineCredentialsSignIn']>)",
       "returnType": "Promise<SDKOperationResponse<operations['offlineCredentialsSignIn']>>",
-      "sourceLine": 934,
+      "sourceLine": 937,
       "title": "Offline Credentials Sign In",
       "summary": "Offline Credentials Sign In.",
       "description": "",
@@ -29008,7 +29103,7 @@
       ],
       "signature": "sdk.offlineCredentialsSignOut(init?: SDKOperationInit<operations['offlineCredentialsSignOut']>)",
       "returnType": "Promise<SDKOperationResponse<operations['offlineCredentialsSignOut']>>",
-      "sourceLine": 937,
+      "sourceLine": 940,
       "title": "Offline Credentials Sign Out",
       "summary": "Offline Credentials Sign Out.",
       "description": "",
@@ -29093,7 +29188,7 @@
       ],
       "signature": "sdk.openSession(init: SDKOperationInit<operations['openSession']>)",
       "returnType": "Promise<SDKOperationResponse<operations['openSession']>>",
-      "sourceLine": 940,
+      "sourceLine": 943,
       "title": "Open Session",
       "summary": "Open Session.",
       "description": "Call this endpoint to open session for code interpreter application",
@@ -29220,7 +29315,7 @@
       ],
       "signature": "sdk.postApplicationMcp(deployment_name: string, init: SDKOperationInit<operations['postApplicationMcp']>)",
       "returnType": "Promise<SDKOperationResponse<operations['postApplicationMcp']>>",
-      "sourceLine": 943,
+      "sourceLine": 946,
       "title": "Post Application Mcp",
       "summary": "Post Application Mcp.",
       "description": "This endpoint implements MCP-based communication with application deployment using [HTTP transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http).",
@@ -29397,7 +29492,7 @@
       ],
       "signature": "sdk.postToolSetMcp(toolset_name: string, init: SDKOperationInit<operations['postToolSetMcp']>)",
       "returnType": "Promise<SDKOperationResponse<operations['postToolSetMcp']>>",
-      "sourceLine": 947,
+      "sourceLine": 950,
       "title": "Post Tool Set Mcp",
       "summary": "Post Tool Set Mcp.",
       "description": "",
@@ -29579,7 +29674,7 @@
       ],
       "signature": "sdk.putExternalService(appid: string, id: string, init: SDKOperationInit<operations['putExternalService']>)",
       "returnType": "Promise<SDKOperationResponse<operations['putExternalService']>>",
-      "sourceLine": 951,
+      "sourceLine": 954,
       "title": "Put External Service",
       "summary": "Put External Service.",
       "description": "Creates or replaces an external service. An OAUTH service created (or switched to OAUTH) with auth_settings.discovery_url and without client_id and client_secret gets a client registered by DIAL Core (dynamic client registration) with redirect URIs from toolsets.security.allowedRedirectUris only; otherwise it needs client_id, client_secret, authorization_endpoint and token_endpoint. An update that stays OAUTH keeps the stored OAuth fields it omits. Reads never return client_secret or code_verifier.",
@@ -29720,7 +29815,7 @@
       ],
       "signature": "sdk.putUserDefaultBudget(init: SDKOperationInit<operations['putUserDefaultBudget']>)",
       "returnType": "Promise<SDKOperationResponse<operations['putUserDefaultBudget']>>",
-      "sourceLine": 956,
+      "sourceLine": 959,
       "title": "Put User Default Budget",
       "summary": "Put User Default Budget.",
       "description": "",
@@ -29834,7 +29929,7 @@
       ],
       "signature": "sdk.rateDeployment(deployment_name: string, init: SDKOperationInit<operations['rateDeployment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['rateDeployment']>>",
-      "sourceLine": 959,
+      "sourceLine": 962,
       "title": "Rate Deployment",
       "summary": "Rate Deployment.",
       "description": "Call this endpoint to rate the response received from the chat completions endpoint.",
@@ -29983,7 +30078,7 @@
       ],
       "signature": "sdk.redeployApplication(init: SDKOperationInit<operations['redeployApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['redeployApplication']>>",
-      "sourceLine": 963,
+      "sourceLine": 966,
       "title": "Redeploy Application",
       "summary": "Redeploy Application.",
       "description": "",
@@ -30105,7 +30200,7 @@
       ],
       "signature": "sdk.rejectPublication(init: SDKOperationInit<operations['rejectPublication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['rejectPublication']>>",
-      "sourceLine": 966,
+      "sourceLine": 969,
       "title": "Reject Publication",
       "summary": "Reject Publication.",
       "description": "Admins only, or with org units on, a holder of read and write publications/** in every unit the request touches (see docs/org-units.md). <br> Call this endpoint to reject the publication request.",
@@ -30227,7 +30322,7 @@
       ],
       "signature": "sdk.reloadConfig(init?: SDKOperationInit<operations['reloadConfig']>)",
       "returnType": "Promise<SDKOperationResponse<operations['reloadConfig']>>",
-      "sourceLine": 969,
+      "sourceLine": 972,
       "title": "Reload Config",
       "summary": "Reload Config.",
       "description": "Call this endpoint to reload [DIAL Core configuration](https://github.com/epam/ai-dial-core).\n\n<b>Allowed for admin users only</b>!",
@@ -30348,7 +30443,7 @@
       ],
       "signature": "sdk.removeOrgUnitRoleAssignment(path: string, id: string, init?: SDKOperationInit<operations['removeOrgUnitRoleAssignment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['removeOrgUnitRoleAssignment']>>",
-      "sourceLine": 972,
+      "sourceLine": 975,
       "title": "Remove Org Unit Role Assignment",
       "summary": "Remove Org Unit Role Assignment.",
       "description": "",
@@ -30475,7 +30570,7 @@
       ],
       "signature": "sdk.repairToolSet(bucket: string, path: string, init?: SDKOperationInit<operations['repairToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['repairToolSet']>>",
-      "sourceLine": 977,
+      "sourceLine": 980,
       "title": "Repair Tool Set",
       "summary": "Repair Tool Set.",
       "description": "",
@@ -30605,7 +30700,7 @@
       ],
       "signature": "sdk.reportClientChannel(init: SDKOperationInit<operations['reportClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['reportClientChannel']>>",
-      "sourceLine": 982,
+      "sourceLine": 985,
       "title": "Report Client Channel",
       "summary": "Report Client Channel.",
       "description": "**Note**: This endpoint is in PREVIEW - it can be removed or modified in nearest future. Call this endpoint to report RPC response to client channel.",
@@ -30774,7 +30869,7 @@
       ],
       "signature": "sdk.requestUserConsent(deployment_id: string, init?: SDKOperationInit<operations['requestUserConsent']>)",
       "returnType": "Promise<SDKOperationResponse<operations['requestUserConsent']>>",
-      "sourceLine": 985,
+      "sourceLine": 988,
       "title": "Request User Consent",
       "summary": "Request User Consent.",
       "description": "Call this endpoint to get a user's consent for the deployment id. Refer to [DIAL documentation](https://docs.dialx.ai/tutorials/developers/apps-development/auth-matrix#dial-api) to learn more about consent forms and Auth Matrix.",
@@ -30895,7 +30990,7 @@
       ],
       "signature": "sdk.revokePerRequestPermissions(init: SDKOperationInit<operations['revokePerRequestPermissions']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokePerRequestPermissions']>>",
-      "sourceLine": 989,
+      "sourceLine": 992,
       "title": "Revoke Per Request Permissions",
       "summary": "Revoke Per Request Permissions.",
       "description": "Call this endpoint to revoke access to a shared resources between deployments (toolsets and applications). \n\n**Important**: This request can be authorized only with a [per-request API](https://docs.dialx.ai/platform/core/per-request-keys) key issued by DIAL Core for the deployment sending the request.\n\nRefer to [Documentation](https://docs.dialx.ai/tutorials/developers/work-with-resources/sharing) for more details on how to share resources between deployments.",
@@ -31010,7 +31105,7 @@
       ],
       "signature": "sdk.revokeSharedResources(init: SDKOperationInit<operations['revokeSharedResources']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokeSharedResources']>>",
-      "sourceLine": 992,
+      "sourceLine": 995,
       "title": "Revoke Shared Resources",
       "summary": "Revoke Shared Resources.",
       "description": "Call this endpoint to revoke shared access from all users.",
@@ -31130,7 +31225,7 @@
       ],
       "signature": "sdk.revokeUserResourceConsent(deployment_id: string, init?: SDKOperationInit<operations['revokeUserResourceConsent']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokeUserResourceConsent']>>",
-      "sourceLine": 995,
+      "sourceLine": 998,
       "title": "Revoke User Resource Consent",
       "summary": "Revoke User Resource Consent.",
       "description": "Revokes the caller's consent to an application's resource entries, or only the entry named by `url`. `deployment_id` is the record name as `GET /v1/consent` lists it, URL-encoded as a path segment; it is not resolved as an alias. Answers 200 also when nothing was stored, so an id with no record removes nothing; the deployment consent is kept.",
@@ -31224,7 +31319,7 @@
       ],
       "signature": "sdk.saveCatalogSchemaResource(bucket: string, path: string, init: SDKOperationInit<operations['saveCatalogSchemaResource']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveCatalogSchemaResource']>>",
-      "sourceLine": 999,
+      "sourceLine": 1002,
       "title": "Save Catalog Schema Resource",
       "summary": "Save Catalog Schema Resource.",
       "description": "",
@@ -31413,7 +31508,7 @@
       ],
       "signature": "sdk.saveConversation(bucket: string, conversation_path: string, init: SDKRequestInit<Conversation> & { body: Conversation })",
       "returnType": "Promise<SDKResponse<ConversationResource>>",
-      "sourceLine": 1004,
+      "sourceLine": 1007,
       "title": "Save Conversation",
       "summary": "Save or update a conversation at the specified bucket and path.",
       "description": "Call this endpoint to add a conversation to the specified bucket and path.",
@@ -31596,7 +31691,7 @@
       ],
       "signature": "sdk.saveCustomApplication(bucket: string, application_path: string, init: SDKOperationInit<operations['saveCustomApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveCustomApplication']>>",
-      "sourceLine": 1009,
+      "sourceLine": 1012,
       "title": "Save Custom Application",
       "summary": "Save Custom Application.",
       "description": "",
@@ -31818,7 +31913,7 @@
       ],
       "signature": "sdk.saveGlobalSettings(bucket: string, path: string, init: SDKOperationInit<operations['saveGlobalSettings']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveGlobalSettings']>>",
-      "sourceLine": 1014,
+      "sourceLine": 1017,
       "title": "Save Global Settings",
       "summary": "Save Global Settings.",
       "description": "",
@@ -32026,7 +32121,7 @@
       ],
       "signature": "sdk.saveInterceptor(bucket: string, path: string, init: SDKOperationInit<operations['saveInterceptor']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveInterceptor']>>",
-      "sourceLine": 1019,
+      "sourceLine": 1022,
       "title": "Save Interceptor",
       "summary": "Save Interceptor.",
       "description": "",
@@ -32234,7 +32329,7 @@
       ],
       "signature": "sdk.saveKey(bucket: string, path: string, init: SDKOperationInit<operations['saveKey']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveKey']>>",
-      "sourceLine": 1024,
+      "sourceLine": 1027,
       "title": "Save Key",
       "summary": "Save Key.",
       "description": "",
@@ -32442,7 +32537,7 @@
       ],
       "signature": "sdk.saveModel(bucket: string, path: string, init: SDKOperationInit<operations['saveModel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveModel']>>",
-      "sourceLine": 1029,
+      "sourceLine": 1032,
       "title": "Save Model",
       "summary": "Save Model.",
       "description": "",
@@ -32650,7 +32745,7 @@
       ],
       "signature": "sdk.savePackage(bucket: string, path: string, init: SDKOperationInit<operations['savePackage']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePackage']>>",
-      "sourceLine": 1034,
+      "sourceLine": 1037,
       "title": "Save Package",
       "summary": "Save Package.",
       "description": "",
@@ -32821,7 +32916,7 @@
       ],
       "signature": "sdk.savePlatformApplication(path: string, init: SDKOperationInit<operations['savePlatformApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformApplication']>>",
-      "sourceLine": 1039,
+      "sourceLine": 1042,
       "title": "Save Platform Application",
       "summary": "Save Platform Application.",
       "description": "",
@@ -33001,7 +33096,7 @@
       ],
       "signature": "sdk.savePlatformRouter(bucket: string, path: string, init: SDKOperationInit<operations['savePlatformRouter']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformRouter']>>",
-      "sourceLine": 1043,
+      "sourceLine": 1046,
       "title": "Save Platform Router",
       "summary": "Save Platform Router.",
       "description": "",
@@ -33185,7 +33280,7 @@
       ],
       "signature": "sdk.savePlatformToolSet(path: string, init: SDKOperationInit<operations['savePlatformToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformToolSet']>>",
-      "sourceLine": 1048,
+      "sourceLine": 1051,
       "title": "Save Platform Tool Set",
       "summary": "Save Platform Tool Set.",
       "description": "",
@@ -33365,7 +33460,7 @@
       ],
       "signature": "sdk.savePlugin(bucket: string, path: string, init: SDKOperationInit<operations['savePlugin']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlugin']>>",
-      "sourceLine": 1052,
+      "sourceLine": 1055,
       "title": "Save Plugin",
       "summary": "Save Plugin.",
       "description": "",
@@ -33554,7 +33649,7 @@
       ],
       "signature": "sdk.savePolicy(bucket: string, path: string, init: SDKOperationInit<operations['savePolicy']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePolicy']>>",
-      "sourceLine": 1057,
+      "sourceLine": 1060,
       "title": "Save Policy",
       "summary": "Save Policy.",
       "description": "",
@@ -33723,7 +33818,7 @@
       ],
       "signature": "sdk.savePolicyAssignment(bucket: string, path: string, init: SDKOperationInit<operations['savePolicyAssignment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePolicyAssignment']>>",
-      "sourceLine": 1062,
+      "sourceLine": 1065,
       "title": "Save Policy Assignment",
       "summary": "Save Policy Assignment.",
       "description": "",
@@ -33892,7 +33987,7 @@
       ],
       "signature": "sdk.savePrompt(bucket: string, prompt_path: string, init: SDKOperationInit<operations['savePrompt']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePrompt']>>",
-      "sourceLine": 1067,
+      "sourceLine": 1070,
       "title": "Save Prompt",
       "summary": "Save a reusable prompt at the specified bucket and path.",
       "description": "Call this endpoint to add a prompt to the specified bucket and path.",
@@ -34075,7 +34170,7 @@
       ],
       "signature": "sdk.savePublicAlias(bucket: string, path: string, init: SDKOperationInit<operations['savePublicAlias']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePublicAlias']>>",
-      "sourceLine": 1072,
+      "sourceLine": 1075,
       "title": "Save Public Alias",
       "summary": "Save Public Alias.",
       "description": "",
@@ -34238,7 +34333,7 @@
       ],
       "signature": "sdk.saveRole(bucket: string, path: string, init: SDKOperationInit<operations['saveRole']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveRole']>>",
-      "sourceLine": 1077,
+      "sourceLine": 1080,
       "title": "Save Role",
       "summary": "Save Role.",
       "description": "",
@@ -34446,7 +34541,7 @@
       ],
       "signature": "sdk.saveRoute(bucket: string, path: string, init: SDKOperationInit<operations['saveRoute']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveRoute']>>",
-      "sourceLine": 1082,
+      "sourceLine": 1085,
       "title": "Save Route",
       "summary": "Save Route.",
       "description": "",
@@ -34654,7 +34749,7 @@
       ],
       "signature": "sdk.saveSchema(bucket: string, path: string, init: SDKOperationInit<operations['saveSchema']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveSchema']>>",
-      "sourceLine": 1087,
+      "sourceLine": 1090,
       "title": "Save Schema",
       "summary": "Save Schema.",
       "description": "",
@@ -34862,7 +34957,7 @@
       ],
       "signature": "sdk.saveToolSet(bucket: string, toolset_path: string, init: SDKOperationInit<operations['saveToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveToolSet']>>",
-      "sourceLine": 1092,
+      "sourceLine": 1095,
       "title": "Save Tool Set",
       "summary": "Save Tool Set.",
       "description": "Call this endpoint to add a toolset to the specified bucket and path or update the existing toolset.",
@@ -35045,7 +35140,7 @@
       ],
       "signature": "sdk.saveTranslator(bucket: string, path: string, init: SDKOperationInit<operations['saveTranslator']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveTranslator']>>",
-      "sourceLine": 1097,
+      "sourceLine": 1100,
       "title": "Save Translator",
       "summary": "Save Translator.",
       "description": "",
@@ -35229,7 +35324,7 @@
       ],
       "signature": "sdk.sendChatCompletionRequest(deployment_name: string, init: SDKOperationInit<operations['sendChatCompletionRequest']>)",
       "returnType": "Promise<SDKOperationResponse<operations['sendChatCompletionRequest']>>",
-      "sourceLine": 1102,
+      "sourceLine": 1105,
       "title": "Send Chat Completion Request",
       "summary": "Generate a chat completion with a configured DIAL deployment.",
       "description": "",
@@ -35464,7 +35559,7 @@
       ],
       "signature": "sdk.shareResource(init: SDKOperationInit<operations['shareResource']>)",
       "returnType": "Promise<SDKOperationResponse<operations['shareResource']>>",
-      "sourceLine": 1106,
+      "sourceLine": 1109,
       "title": "Share Resource",
       "summary": "Share Resource.",
       "description": "",
@@ -35586,7 +35681,7 @@
       ],
       "signature": "sdk.subscribeClientChannel(init?: SDKOperationInit<operations['subscribeClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['subscribeClientChannel']>>",
-      "sourceLine": 1109,
+      "sourceLine": 1112,
       "title": "Subscribe Client Channel",
       "summary": "Subscribe Client Channel.",
       "description": "",
@@ -35755,7 +35850,7 @@
       ],
       "signature": "sdk.subscribeToResources(init: SDKOperationInit<operations['subscribeToResources']>)",
       "returnType": "Promise<SDKOperationResponse<operations['subscribeToResources']>>",
-      "sourceLine": 1112,
+      "sourceLine": 1115,
       "title": "Subscribe To Resources",
       "summary": "Subscribe To Resources.",
       "description": "Use this endpoint to subscribe to resource updates. Refer to [Documentation](https://docs.dialx.ai/tutorials/developers/work-with-resources/notifications#subscribe-api) for more details on how to work with subscriptions.     \n\n Files, conversations, prompts, applications, toolsets, skills and projects can be subscribed to. For a skill or project the stream also carries the events of the files inside it (`{resource url}/files/{path}`).",
@@ -35833,7 +35928,7 @@
       ],
       "signature": "sdk.systemExport(init?: SDKOperationInit<operations['systemExport']>)",
       "returnType": "Promise<SDKOperationResponse<operations['systemExport']>>",
-      "sourceLine": 1115,
+      "sourceLine": 1118,
       "title": "System Export",
       "summary": "System Export.",
       "description": "",
@@ -35928,7 +36023,7 @@
       ],
       "signature": "sdk.systemImport(init: SDKOperationInit<operations['systemImport']>)",
       "returnType": "Promise<SDKOperationResponse<operations['systemImport']>>",
-      "sourceLine": 1118,
+      "sourceLine": 1121,
       "title": "System Import",
       "summary": "System Import.",
       "description": "",
@@ -36046,7 +36141,7 @@
       ],
       "signature": "sdk.tokenize(deployment_name: string, init: SDKOperationInit<operations['tokenize']>)",
       "returnType": "Promise<SDKOperationResponse<operations['tokenize']>>",
-      "sourceLine": 1121,
+      "sourceLine": 1124,
       "title": "Tokenize",
       "summary": "Tokenize.",
       "description": "",
@@ -36204,7 +36299,7 @@
       ],
       "signature": "sdk.toolsetSignin(init: SDKOperationInit<operations['toolsetSignin']>)",
       "returnType": "Promise<SDKOperationResponse<operations['toolsetSignin']>>",
-      "sourceLine": 1128,
+      "sourceLine": 1131,
       "title": "Toolset Signin",
       "summary": "Toolset Signin.",
       "description": "",
@@ -36326,7 +36421,7 @@
       ],
       "signature": "sdk.toolSetSignout(init: SDKOperationInit<operations['toolSetSignout']>)",
       "returnType": "Promise<SDKOperationResponse<operations['toolSetSignout']>>",
-      "sourceLine": 1125,
+      "sourceLine": 1128,
       "title": "Tool Set Signout",
       "summary": "Tool Set Signout.",
       "description": "",
@@ -36448,7 +36543,7 @@
       ],
       "signature": "sdk.transferInputFile(init: SDKOperationInit<operations['transferInputFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['transferInputFile']>>",
-      "sourceLine": 1131,
+      "sourceLine": 1134,
       "title": "Transfer Input File",
       "summary": "Transfer Input File.",
       "description": "Call this endpoint to transfer file from Core storage to code interpreter container",
@@ -36570,7 +36665,7 @@
       ],
       "signature": "sdk.transferOutputFile(init: SDKOperationInit<operations['transferOutputFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['transferOutputFile']>>",
-      "sourceLine": 1134,
+      "sourceLine": 1137,
       "title": "Transfer Output File",
       "summary": "Transfer Output File.",
       "description": "Call this endpoint to transfer file from code interpreter container to Core storage",
@@ -36697,7 +36792,7 @@
       ],
       "signature": "sdk.truncatePrompt(deployment_name: string, init: SDKOperationInit<operations['truncatePrompt']>)",
       "returnType": "Promise<SDKOperationResponse<operations['truncatePrompt']>>",
-      "sourceLine": 1137,
+      "sourceLine": 1140,
       "title": "Truncate Prompt",
       "summary": "Truncate Prompt.",
       "description": "",
@@ -36855,7 +36950,7 @@
       ],
       "signature": "sdk.undeployApplication(init: SDKOperationInit<operations['undeployApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['undeployApplication']>>",
-      "sourceLine": 1141,
+      "sourceLine": 1144,
       "title": "Undeploy Application",
       "summary": "Undeploy Application.",
       "description": "Call this endpoint to undeploy an application. After undeploying, the application will no longer be accessible until it is [deployed](#tag/Applications/operation/deployApplication) again. Use [redeploy](#tag/Applications/operation/redeployApplication) to apply changes without downtime.",
@@ -36977,7 +37072,7 @@
       ],
       "signature": "sdk.unsubscribeClientChannel(init: SDKOperationInit<operations['unsubscribeClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['unsubscribeClientChannel']>>",
-      "sourceLine": 1144,
+      "sourceLine": 1147,
       "title": "Unsubscribe Client Channel",
       "summary": "Unsubscribe Client Channel.",
       "description": "**Note**: This endpoint is in PREVIEW - it can be removed or modified in nearest future. Call this endpoint to remove subscription on events from client channel.",
@@ -37096,7 +37191,7 @@
       ],
       "signature": "sdk.updateOrgUnit(path: string, init: SDKOperationInit<operations['updateOrgUnit']>)",
       "returnType": "Promise<SDKOperationResponse<operations['updateOrgUnit']>>",
-      "sourceLine": 1147,
+      "sourceLine": 1150,
       "title": "Update Org Unit",
       "summary": "Update Org Unit.",
       "description": "",
@@ -37215,7 +37310,7 @@
       ],
       "signature": "sdk.updatePublication(init: SDKOperationInit<operations['updatePublication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['updatePublication']>>",
-      "sourceLine": 1151,
+      "sourceLine": 1154,
       "title": "Update Publication",
       "summary": "Update Publication.",
       "description": "Call this endpoint to update a publish request. Available for admins.",
@@ -37347,7 +37442,7 @@
       ],
       "signature": "sdk.uploadFile(bucket: string, file_path: string, init: SDKOperationInit<operations['uploadFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadFile']>>",
-      "sourceLine": 1154,
+      "sourceLine": 1157,
       "title": "Upload File",
       "summary": "Upload a file to a bucket using a multipart request body.",
       "description": "",
@@ -37535,7 +37630,7 @@
       ],
       "signature": "sdk.uploadFileToCodeInterpreter(init: SDKOperationInit<operations['uploadFileToCodeInterpreter']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadFileToCodeInterpreter']>>",
-      "sourceLine": 1159,
+      "sourceLine": 1162,
       "title": "Upload File To Code Interpreter",
       "summary": "Upload File To Code Interpreter.",
       "description": "Call this endpoint to upload file to code interpreter container",
@@ -37691,7 +37786,7 @@
       ],
       "signature": "sdk.uploadProjectFile(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadProjectFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFile']>>",
-      "sourceLine": 1162,
+      "sourceLine": 1165,
       "title": "Upload Project File",
       "summary": "Upload Project File.",
       "description": "",
@@ -37861,7 +37956,7 @@
       ],
       "signature": "sdk.uploadProjectFileV1(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadProjectFileV1']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFileV1']>>",
-      "sourceLine": 1168,
+      "sourceLine": 1171,
       "title": "Upload Project File V1",
       "summary": "Upload Project File V1.",
       "description": "",
@@ -38063,7 +38158,7 @@
       ],
       "signature": "sdk.uploadProjectFolder(bucket: string, path: string, init: SDKOperationInit<operations['uploadProjectFolder']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFolder']>>",
-      "sourceLine": 1174,
+      "sourceLine": 1177,
       "title": "Upload Project Folder",
       "summary": "Upload Project Folder.",
       "description": "",
@@ -38230,7 +38325,7 @@
       ],
       "signature": "sdk.uploadSkillFile(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadSkillFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFile']>>",
-      "sourceLine": 1179,
+      "sourceLine": 1182,
       "title": "Upload Skill File",
       "summary": "Upload Skill File.",
       "description": "",
@@ -38413,7 +38508,7 @@
       ],
       "signature": "sdk.uploadSkillFileV1(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadSkillFileV1']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFileV1']>>",
-      "sourceLine": 1185,
+      "sourceLine": 1188,
       "title": "Upload Skill File V1",
       "summary": "Upload Skill File V1.",
       "description": "",
@@ -38615,7 +38710,7 @@
       ],
       "signature": "sdk.uploadSkillFolder(bucket: string, path: string, init: SDKOperationInit<operations['uploadSkillFolder']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFolder']>>",
-      "sourceLine": 1191,
+      "sourceLine": 1194,
       "title": "Upload Skill Folder",
       "summary": "Upload Skill Folder.",
       "description": "",
@@ -38805,7 +38900,7 @@
       ],
       "signature": "sdk.validateConfigManifests(init: SDKOperationInit<operations['validateConfigManifests']>)",
       "returnType": "Promise<SDKOperationResponse<operations['validateConfigManifests']>>",
-      "sourceLine": 1196,
+      "sourceLine": 1199,
       "title": "Validate Config Manifests",
       "summary": "Validate Config Manifests.",
       "description": "",
@@ -38932,7 +39027,7 @@
       ],
       "signature": "sdk.withdrawApplicationAdminConsent(deployment_id: string, init?: SDKOperationInit<operations['withdrawApplicationAdminConsent']>)",
       "returnType": "Promise< SDKOperationResponse<operations['withdrawApplicationAdminConsent']> >",
-      "sourceLine": 1199,
+      "sourceLine": 1202,
       "title": "Withdraw Application Admin Consent",
       "summary": "Withdraw Application Admin Consent.",
       "description": "Withdraws the admin consent. Calls started after the withdrawal no longer receive the dependencies; a per-request key already issued keeps its grants until it expires. Explicit administrators only.",
@@ -39030,7 +39125,7 @@
       ],
       "signature": "sdk.withdrawExternalServiceConsent(appid: string, id: string, init?: SDKOperationInit<operations['withdrawExternalServiceConsent']>)",
       "returnType": "Promise< SDKOperationResponse<operations['withdrawExternalServiceConsent']> >",
-      "sourceLine": 1205,
+      "sourceLine": 1208,
       "title": "Withdraw External Service Consent",
       "summary": "Withdraw External Service Consent.",
       "description": "",
@@ -42461,6 +42556,64 @@
       },
       "x-typescript-required": []
     },
+    "DependencyListResponse": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependencyRootEntry"
+          }
+        }
+      },
+      "x-typescript-required": []
+    },
+    "DependencyRequestBody": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ResourceLink"
+          }
+        }
+      },
+      "x-typescript-required": []
+    },
+    "DependencyResource": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "x-typescript-required": []
+    },
+    "DependencyRootEntry": {
+      "type": "object",
+      "properties": {
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependencyResource"
+          }
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "x-typescript-required": []
+    },
     "DeploymentData": {
       "required": [
         "object"
@@ -43856,6 +44009,14 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/Plugin"
+      },
+      "x-typescript-required": []
+    },
+    "MapStringResourceConsentStatus": {
+      "type": "object",
+      "description": "What covers the resource entries of each application of the declared chain other than this one and its alias target, that the caller may call with their own rights. Keyed by the id the chain declares the application under, an alias's included: the id to post the consent to. Absent when there is none.",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/ResourceConsentStatus"
       },
       "x-typescript-required": []
     },
@@ -45323,6 +45484,10 @@
           "items": {
             "$ref": "#/components/schemas/ResourceConsentStatusEntry"
           }
+        },
+        "application": {
+          "description": "The application's name, in a status of `dependencyResourceConsentStatus`; absent in `resourceConsentStatus`.",
+          "type": "string"
         }
       },
       "x-typescript-required": []
@@ -45354,6 +45519,10 @@
         "url": {
           "description": "As declared, or `*`.",
           "type": "string"
+        },
+        "required": {
+          "description": "True for an entry the application declares `required`; absent otherwise.",
+          "type": "boolean"
         }
       },
       "x-typescript-required": []
@@ -45801,6 +45970,7 @@
       "type": "object",
       "properties": {
         "accepted": {
+          "description": "Whether the stored deployment consent covers the document, or nothing in the chain requires one. It says nothing about resources: an uncovered entry, `required` ones included, shows in `resourceConsentStatus` and `dependencyResourceConsentStatus`.",
           "type": "boolean"
         },
         "consent": {
@@ -45808,6 +45978,9 @@
         },
         "resourceConsentStatus": {
           "$ref": "#/components/schemas/ResourceConsentStatus"
+        },
+        "dependencyResourceConsentStatus": {
+          "$ref": "#/components/schemas/MapStringResourceConsentStatus"
         }
       },
       "x-typescript-required": []
@@ -47522,5 +47695,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "1e9d55ae350c415b39ed2214823ae430ac042bbcbc03a047f2d78630345fc4f6"
+  "sourceHash": "c45547b85d76bfcdd2af21cc830da94fb1b7a92cc68ef5ac2a2648480f7d94c0"
 }

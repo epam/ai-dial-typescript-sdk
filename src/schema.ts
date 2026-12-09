@@ -2771,6 +2771,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/ops/resource/list-dependencies': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** /v1/ops/resource/list-dependencies */
+    post: operations['listDependencies'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/ops/resource/move': {
     parameters: {
       query?: never;
@@ -5230,6 +5247,22 @@ export interface components {
     DeleteRoleAssignmentResult: {
       removed?: string;
     };
+    DependencyListResponse: {
+      resources?: components['schemas']['DependencyRootEntry'][];
+    };
+    DependencyRequestBody: {
+      resources?: components['schemas']['ResourceLink'][];
+    };
+    DependencyResource: {
+      name?: string;
+      origin?: string;
+      type?: string;
+      url?: string | null;
+    };
+    DependencyRootEntry: {
+      dependencies?: components['schemas']['DependencyResource'][];
+      url?: string;
+    };
     DeploymentData:
       | components['schemas']['ModelData']
       | components['schemas']['ApplicationData']
@@ -5686,6 +5719,10 @@ export interface components {
     MapStringPlugin: {
       [key: string]: components['schemas']['Plugin'];
     };
+    /** @description What covers the resource entries of each application of the declared chain other than this one and its alias target, that the caller may call with their own rights. Keyed by the id the chain declares the application under, an alias's included: the id to post the consent to. Absent when there is none. */
+    MapStringResourceConsentStatus: {
+      [key: string]: components['schemas']['ResourceConsentStatus'];
+    };
     MapStringRole: {
       [key: string]: components['schemas']['Role'];
     };
@@ -6141,6 +6178,8 @@ export interface components {
       adminConsented?: boolean;
       /** @description One per declared request entry, and one for a consented star the list does not declare. */
       entries?: components['schemas']['ResourceConsentStatusEntry'][];
+      /** @description The application's name, in a status of `dependencyResourceConsentStatus`; absent in `resourceConsentStatus`. */
+      application?: string;
     };
     ResourceConsentStatusEntry: {
       /** @description The rights declared; for a star the list does not declare, the rights consented. */
@@ -6151,6 +6190,8 @@ export interface components {
       covered?: components['schemas']['ResourceAccessType'][];
       /** @description As declared, or `*`. */
       url?: string;
+      /** @description True for an entry the application declares `required`; absent otherwise. */
+      required?: boolean;
     };
     /** @description A declared resource dependency — a request, not a grant. The record carries no access of its own; at request start Core verifies the initiator's reach and the required admin consent, and only then bakes the grant into the per-request key the app holds. */
     ResourceDependency: {
@@ -6347,9 +6388,11 @@ export interface components {
     };
     ResponsesApiRequest: Record<string, never>;
     ReviewConsentResponse: {
+      /** @description Whether the stored deployment consent covers the document, or nothing in the chain requires one. It says nothing about resources: an uncovered entry, `required` ones included, shows in `resourceConsentStatus` and `dependencyResourceConsentStatus`. */
       accepted?: boolean;
       consent?: components['schemas']['Consent'];
       resourceConsentStatus?: components['schemas']['ResourceConsentStatus'];
+      dependencyResourceConsentStatus?: components['schemas']['MapStringResourceConsentStatus'];
     };
     RevokeResourcesRequest: {
       resources?: components['schemas']['SharedResource'][];
@@ -19404,6 +19447,67 @@ export interface operations {
         content?: never;
       };
       /** @description A complex file operation exceeds a configured file or total byte limit */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  listDependencies: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DependencyRequestBody'];
+      };
+    };
+    responses: {
+      /** @description For each selected Application, the flat list of the resources it reaches */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DependencyListResponse'];
+        };
+      };
+      /** @description The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The caller authenticates with a per-request key, or is not an administrator and may not use a selected root */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description A selected Application does not exist */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The body is larger than 409600 bytes */
       413: {
         headers: {
           [name: string]: unknown;
