@@ -827,6 +827,9 @@ export interface DIAL_SDK {
   ) => Promise<
     SDKOperationResponse<operations['listCustomApplicationSchemas']>
   >;
+  listDependencies: (
+    init: SDKOperationInit<operations['listDependencies']>,
+  ) => Promise<SDKOperationResponse<operations['listDependencies']>>;
   listDeploymentNames: (
     init?: SDKOperationInit<operations['listDeploymentNames']>,
   ) => Promise<SDKOperationResponse<operations['listDeploymentNames']>>;
@@ -2192,6 +2195,10 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
     listCustomApplicationSchemas: (init?: any) =>
       client.GET(apiPaths.listCustomApplicationSchemasUrl, init) as Promise<
         SDKOperationResponse<operations['listCustomApplicationSchemas']>
+      >,
+    listDependencies: (init?: any) =>
+      client.POST(apiPaths.listDependenciesUrl, init) as Promise<
+        SDKOperationResponse<operations['listDependencies']>
       >,
     listDeploymentNames: (init?: any) =>
       client.GET(apiPaths.listDeploymentNamesUrl, init) as Promise<
