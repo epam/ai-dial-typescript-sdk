@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
-  "methodCount": 281,
+  "methodCount": 282,
   "categories": [
     "Admin",
     "Admin Consent",
@@ -15,6 +15,7 @@
     "Code interpreter",
     "Config",
     "Conversations",
+    "Dependencies",
     "Deployment Feature",
     "Deployment listing",
     "Deployments",

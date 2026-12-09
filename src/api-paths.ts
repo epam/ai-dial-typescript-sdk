@@ -668,6 +668,7 @@ export const interactClientChannelUrl = '/v1/ops/client-channel/interact';
 export const listCatalogSchemasUrl = '/v1/catalog_schemas/schemas';
 export const listCustomApplicationSchemasUrl =
   '/v1/application_type_schemas/schemas';
+export const listDependenciesUrl = '/v1/ops/resource/list-dependencies';
 export const listDeploymentNamesUrl = '/v1/deployment-names';
 export const listDeploymentsUrl = '/v1/deployments';
 export const listExternalServicesUrl = (appid: string) => {
