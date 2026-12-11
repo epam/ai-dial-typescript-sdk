@@ -5,7 +5,7 @@
   "sourceFile": "src/client.ts",
   "contractFile": "open_api_core.yaml",
   "packageName": "@epam/ai-dial-typescript-sdk",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
   "methodCount": 282,
@@ -1242,7 +1242,7 @@
       "responses": [
         {
           "status": "200",
-          "description": "Success",
+          "description": "Success. With an interceptor in front of the model, global interceptors included, the client gets what the interceptor answers, any status",
           "content": [
             {
               "mediaType": "application/json",
@@ -47695,5 +47695,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "c45547b85d76bfcdd2af21cc830da94fb1b7a92cc68ef5ac2a2648480f7d94c0"
+  "sourceHash": "6edf71c4a85b90fab72dfca54d0173d30e7c23ff5a4daf04f1697876860c103c"
 }
