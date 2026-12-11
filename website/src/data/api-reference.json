@@ -1242,7 +1242,7 @@
       "responses": [
         {
           "status": "200",
-          "description": "Success",
+          "description": "Success. With an interceptor in front of the model, global interceptors included, the client gets what the interceptor answers, any status",
           "content": [
             {
               "mediaType": "application/json",
@@ -47695,5 +47695,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "7d774e191cb4dc1c59b7c77812be10e509af1020d5983fbccb4a17da7cbdaddf"
+  "sourceHash": "835293e3cb0841c68c8086f3e83a249bddcb6f56ba5be5a00f32970392e039a7"
 }

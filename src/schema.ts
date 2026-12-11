@@ -7111,7 +7111,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Success */
+      /** @description Success. With an interceptor in front of the model, global interceptors included, the client gets what the interceptor answers, any status */
       200: {
         headers: {
           /** @description Number of upstream attempts performed before returning the response */
