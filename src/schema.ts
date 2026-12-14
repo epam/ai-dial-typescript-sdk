@@ -11952,7 +11952,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -12976,7 +12976,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -13082,7 +13082,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -13160,7 +13160,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -13934,6 +13934,13 @@ export interface operations {
         };
         content?: never;
       };
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
     };
   };
   uploadFile: {
@@ -13992,7 +13999,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -14070,7 +14077,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -15123,7 +15130,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -15274,7 +15281,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -15353,7 +15360,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -15926,7 +15933,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -16005,7 +16012,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -16451,7 +16458,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -16596,7 +16603,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -21944,7 +21951,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -22028,7 +22035,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -22107,7 +22114,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -22186,7 +22193,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -22285,7 +22292,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -22363,7 +22370,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -24044,7 +24051,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -24128,7 +24135,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -24207,7 +24214,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -24854,7 +24861,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -25904,7 +25911,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -25970,7 +25977,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26036,7 +26043,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26102,7 +26109,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26165,7 +26172,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26232,7 +26239,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26308,7 +26315,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26363,7 +26370,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26413,7 +26420,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26475,7 +26482,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26547,7 +26554,7 @@ export interface operations {
           'application/json': string;
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26616,7 +26623,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26689,7 +26696,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26775,7 +26782,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26881,7 +26888,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -26982,7 +26989,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27037,7 +27044,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27087,7 +27094,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27149,7 +27156,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27230,7 +27237,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27308,7 +27315,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
@@ -27390,7 +27397,7 @@ export interface operations {
           'application/json': components['schemas']['ErrorData'];
         };
       };
-      /** @description Forbidden */
+      /** @description Forbidden. A read, write or listing with the per-request key of an application, in a user's call, that a consent of the user to the application would allow gives an error with `error.code` `resource_consent_required` and `error.applications`, the id to send to `POST /v1/consent/{id}` */
       403: {
         headers: {
           [name: string]: unknown;
