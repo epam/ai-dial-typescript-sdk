@@ -5247,21 +5247,25 @@ export interface components {
     DeleteRoleAssignmentResult: {
       removed?: string;
     };
-    DependencyListResponse: {
-      resources?: components['schemas']['DependencyRootEntry'][];
+    DependencyEdge: {
+      from?: number;
+      pointers?: string[];
+      to?: number;
     };
-    DependencyRequestBody: {
-      resources?: components['schemas']['ResourceLink'][];
+    DependencyGraphResponse: {
+      edges?: components['schemas']['DependencyEdge'][];
+      nodes?: components['schemas']['DependencyNode'][];
+      roots?: number[];
     };
-    DependencyResource: {
+    DependencyNode: {
+      id?: number;
       name?: string;
       origin?: string;
       type?: string;
       url?: string | null;
     };
-    DependencyRootEntry: {
-      dependencies?: components['schemas']['DependencyResource'][];
-      url?: string;
+    DependencyRequestBody: {
+      resources?: components['schemas']['ResourceLink'][];
     };
     DeploymentData:
       | components['schemas']['ModelData']
@@ -19484,16 +19488,16 @@ export interface operations {
       };
     };
     responses: {
-      /** @description For each selected Application, the flat list of the resources it reaches */
+      /** @description The graph of the resources that the selected Applications reach: roots, nodes and edges with the JSON Pointers of the references */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['DependencyListResponse'];
+          'application/json': components['schemas']['DependencyGraphResponse'];
         };
       };
-      /** @description The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default) */
+      /** @description The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default) or holds more references than dependencyList.maxReferences allows (50000 by default) */
       400: {
         headers: {
           [name: string]: unknown;
