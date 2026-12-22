@@ -8,7 +8,7 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
-  "methodCount": 282,
+  "methodCount": 285,
   "categories": [
     "Admin",
     "Admin Consent",
@@ -25886,7 +25886,7 @@
       "responses": [
         {
           "status": "200",
-          "description": "The graph of the resources that the selected Applications reach: roots, nodes and edges with the JSON Pointers of the references",
+          "description": "The graph of the resources that the selected resources reach: roots, nodes and edges with the JSON Pointers of the references",
           "content": [
             {
               "mediaType": "application/json",
@@ -25899,7 +25899,7 @@
         },
         {
           "status": "400",
-          "description": "The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default) or holds more references than dependencyList.maxReferences allows (50000 by default)",
+          "description": "The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications, Models, Interceptors or ToolSets; for an administrator, also a selected resource outside public/, platform/ and the buckets the administrator may read, or in a location that does not hold its type; the request reaches more resources than dependencyList.maxResources allows (1000 by default) or holds more references than dependencyList.maxReferences allows (50000 by default)",
           "content": [],
           "headers": []
         },
@@ -25911,7 +25911,7 @@
         },
         {
           "status": "404",
-          "description": "A selected Application does not exist",
+          "description": "A selected resource does not exist",
           "content": [],
           "headers": []
         },
@@ -29483,6 +29483,394 @@
       ]
     },
     {
+      "name": "postGeminiDecisions",
+      "arguments": [
+        {
+          "name": "init",
+          "required": true,
+          "type": "SDKOperationInit<operations['postGeminiDecisions']>"
+        }
+      ],
+      "signature": "sdk.postGeminiDecisions(init: SDKOperationInit<operations['postGeminiDecisions']>)",
+      "returnType": "Promise<SDKOperationResponse<operations['postGeminiDecisions']>>",
+      "sourceLine": 950,
+      "title": "Post Gemini Decisions",
+      "summary": "Post Gemini Decisions.",
+      "description": "",
+      "category": "LLM",
+      "tags": [
+        "LLM"
+      ],
+      "endpoint": "/gemini/v1beta/decisions",
+      "httpMethod": "POST",
+      "deprecated": false,
+      "preview": false,
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "location": "header",
+          "required": true,
+          "description": "Must be application/json",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "X-DIAL-CACHE-POLICY",
+          "location": "header",
+          "required": false,
+          "description": "Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority).",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "availability-priority",
+              "cache-priority"
+            ]
+          }
+        },
+        {
+          "name": "X-UPSTREAM-ID",
+          "location": "header",
+          "required": false,
+          "description": "Pin the request to one configured upstream, matched by upstream id",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "",
+        "content": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "$ref": "#/components/schemas/ProxyRequest"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Success",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ProxyResponse"
+              }
+            }
+          ],
+          "headers": [
+            {
+              "name": "X-UPSTREAM-ATTEMPTS",
+              "description": "Number of upstream attempts performed before returning the response",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad request",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "403",
+          "description": "Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}`",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "404",
+          "description": "Not found",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "415",
+          "description": "Unsupported Media Type",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Rate limit exceeded",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "500",
+          "description": "The server had an error while processing your request.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "502",
+          "description": "Bad Gateway - failed to connect to upstream server",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "503",
+          "description": "The engine is currently overloaded, please try again later.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        }
+      ],
+      "security": [
+        {
+          "ApiKeyAuth": []
+        }
+      ]
+    },
+    {
+      "name": "postOpenaiDecisions",
+      "arguments": [
+        {
+          "name": "init",
+          "required": true,
+          "type": "SDKOperationInit<operations['postOpenaiDecisions']>"
+        }
+      ],
+      "signature": "sdk.postOpenaiDecisions(init: SDKOperationInit<operations['postOpenaiDecisions']>)",
+      "returnType": "Promise<SDKOperationResponse<operations['postOpenaiDecisions']>>",
+      "sourceLine": 953,
+      "title": "Post Openai Decisions",
+      "summary": "Post Openai Decisions.",
+      "description": "",
+      "category": "LLM",
+      "tags": [
+        "LLM"
+      ],
+      "endpoint": "/openai/v1/decisions",
+      "httpMethod": "POST",
+      "deprecated": false,
+      "preview": false,
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "location": "header",
+          "required": true,
+          "description": "Must be application/json",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "X-DIAL-CACHE-POLICY",
+          "location": "header",
+          "required": false,
+          "description": "Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority).",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "availability-priority",
+              "cache-priority"
+            ]
+          }
+        },
+        {
+          "name": "X-UPSTREAM-ID",
+          "location": "header",
+          "required": false,
+          "description": "Pin the request to one configured upstream, matched by upstream id",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "",
+        "content": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "$ref": "#/components/schemas/ProxyRequest"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Success",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ProxyResponse"
+              }
+            }
+          ],
+          "headers": [
+            {
+              "name": "X-UPSTREAM-ATTEMPTS",
+              "description": "Number of upstream attempts performed before returning the response",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad request",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "403",
+          "description": "Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}`",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "404",
+          "description": "Not found",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "415",
+          "description": "Unsupported Media Type",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Rate limit exceeded",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "500",
+          "description": "The server had an error while processing your request.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "502",
+          "description": "Bad Gateway - failed to connect to upstream server",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "503",
+          "description": "The engine is currently overloaded, please try again later.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        }
+      ],
+      "security": [
+        {
+          "ApiKeyAuth": []
+        }
+      ]
+    },
+    {
       "name": "postToolSetMcp",
       "arguments": [
         {
@@ -29498,7 +29886,7 @@
       ],
       "signature": "sdk.postToolSetMcp(toolset_name: string, init: SDKOperationInit<operations['postToolSetMcp']>)",
       "returnType": "Promise<SDKOperationResponse<operations['postToolSetMcp']>>",
-      "sourceLine": 950,
+      "sourceLine": 956,
       "title": "Post Tool Set Mcp",
       "summary": "Post Tool Set Mcp.",
       "description": "",
@@ -29660,6 +30048,200 @@
       ]
     },
     {
+      "name": "postTypesafeSystemOne",
+      "arguments": [
+        {
+          "name": "init",
+          "required": true,
+          "type": "SDKOperationInit<operations['postTypesafeSystemOne']>"
+        }
+      ],
+      "signature": "sdk.postTypesafeSystemOne(init: SDKOperationInit<operations['postTypesafeSystemOne']>)",
+      "returnType": "Promise<SDKOperationResponse<operations['postTypesafeSystemOne']>>",
+      "sourceLine": 960,
+      "title": "Post Typesafe System One",
+      "summary": "Post Typesafe System One.",
+      "description": "",
+      "category": "LLM",
+      "tags": [
+        "LLM"
+      ],
+      "endpoint": "/typesafe/v1/systemone",
+      "httpMethod": "POST",
+      "deprecated": false,
+      "preview": false,
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "location": "header",
+          "required": true,
+          "description": "Must be application/json",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "X-DIAL-CACHE-POLICY",
+          "location": "header",
+          "required": false,
+          "description": "Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority).",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "availability-priority",
+              "cache-priority"
+            ]
+          }
+        },
+        {
+          "name": "X-UPSTREAM-ID",
+          "location": "header",
+          "required": false,
+          "description": "Pin the request to one configured upstream, matched by upstream id",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "",
+        "content": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "$ref": "#/components/schemas/ProxyRequest"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Success",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ProxyResponse"
+              }
+            }
+          ],
+          "headers": [
+            {
+              "name": "X-UPSTREAM-ATTEMPTS",
+              "description": "Number of upstream attempts performed before returning the response",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad request",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "403",
+          "description": "Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}`",
+          "content": [],
+          "headers": []
+        },
+        {
+          "status": "404",
+          "description": "Not found",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "415",
+          "description": "Unsupported Media Type",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Rate limit exceeded",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "500",
+          "description": "The server had an error while processing your request.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "502",
+          "description": "Bad Gateway - failed to connect to upstream server",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "503",
+          "description": "The engine is currently overloaded, please try again later.",
+          "content": [
+            {
+              "mediaType": "application/json",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorData"
+              }
+            }
+          ],
+          "headers": []
+        }
+      ],
+      "security": [
+        {
+          "ApiKeyAuth": []
+        }
+      ]
+    },
+    {
       "name": "putExternalService",
       "arguments": [
         {
@@ -29680,7 +30262,7 @@
       ],
       "signature": "sdk.putExternalService(appid: string, id: string, init: SDKOperationInit<operations['putExternalService']>)",
       "returnType": "Promise<SDKOperationResponse<operations['putExternalService']>>",
-      "sourceLine": 954,
+      "sourceLine": 963,
       "title": "Put External Service",
       "summary": "Put External Service.",
       "description": "Creates or replaces an external service. An OAUTH service created (or switched to OAUTH) with auth_settings.discovery_url and without client_id and client_secret gets a client registered by DIAL Core (dynamic client registration) with redirect URIs from toolsets.security.allowedRedirectUris only; otherwise it needs client_id, client_secret, authorization_endpoint and token_endpoint. An update that stays OAUTH keeps the stored OAuth fields it omits. Reads never return client_secret or code_verifier.",
@@ -29821,7 +30403,7 @@
       ],
       "signature": "sdk.putUserDefaultBudget(init: SDKOperationInit<operations['putUserDefaultBudget']>)",
       "returnType": "Promise<SDKOperationResponse<operations['putUserDefaultBudget']>>",
-      "sourceLine": 959,
+      "sourceLine": 968,
       "title": "Put User Default Budget",
       "summary": "Put User Default Budget.",
       "description": "",
@@ -29935,7 +30517,7 @@
       ],
       "signature": "sdk.rateDeployment(deployment_name: string, init: SDKOperationInit<operations['rateDeployment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['rateDeployment']>>",
-      "sourceLine": 962,
+      "sourceLine": 971,
       "title": "Rate Deployment",
       "summary": "Rate Deployment.",
       "description": "Call this endpoint to rate the response received from the chat completions endpoint.",
@@ -30084,7 +30666,7 @@
       ],
       "signature": "sdk.redeployApplication(init: SDKOperationInit<operations['redeployApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['redeployApplication']>>",
-      "sourceLine": 966,
+      "sourceLine": 975,
       "title": "Redeploy Application",
       "summary": "Redeploy Application.",
       "description": "",
@@ -30206,7 +30788,7 @@
       ],
       "signature": "sdk.rejectPublication(init: SDKOperationInit<operations['rejectPublication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['rejectPublication']>>",
-      "sourceLine": 969,
+      "sourceLine": 978,
       "title": "Reject Publication",
       "summary": "Reject Publication.",
       "description": "Admins only, or with org units on, a holder of read and write publications/** in every unit the request touches (see docs/org-units.md). <br> Call this endpoint to reject the publication request.",
@@ -30328,7 +30910,7 @@
       ],
       "signature": "sdk.reloadConfig(init?: SDKOperationInit<operations['reloadConfig']>)",
       "returnType": "Promise<SDKOperationResponse<operations['reloadConfig']>>",
-      "sourceLine": 972,
+      "sourceLine": 981,
       "title": "Reload Config",
       "summary": "Reload Config.",
       "description": "Call this endpoint to reload [DIAL Core configuration](https://github.com/epam/ai-dial-core).\n\n<b>Allowed for admin users only</b>!",
@@ -30449,7 +31031,7 @@
       ],
       "signature": "sdk.removeOrgUnitRoleAssignment(path: string, id: string, init?: SDKOperationInit<operations['removeOrgUnitRoleAssignment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['removeOrgUnitRoleAssignment']>>",
-      "sourceLine": 975,
+      "sourceLine": 984,
       "title": "Remove Org Unit Role Assignment",
       "summary": "Remove Org Unit Role Assignment.",
       "description": "",
@@ -30576,7 +31158,7 @@
       ],
       "signature": "sdk.repairToolSet(bucket: string, path: string, init?: SDKOperationInit<operations['repairToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['repairToolSet']>>",
-      "sourceLine": 980,
+      "sourceLine": 989,
       "title": "Repair Tool Set",
       "summary": "Repair Tool Set.",
       "description": "",
@@ -30706,7 +31288,7 @@
       ],
       "signature": "sdk.reportClientChannel(init: SDKOperationInit<operations['reportClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['reportClientChannel']>>",
-      "sourceLine": 985,
+      "sourceLine": 994,
       "title": "Report Client Channel",
       "summary": "Report Client Channel.",
       "description": "**Note**: This endpoint is in PREVIEW - it can be removed or modified in nearest future. Call this endpoint to report RPC response to client channel.",
@@ -30875,7 +31457,7 @@
       ],
       "signature": "sdk.requestUserConsent(deployment_id: string, init?: SDKOperationInit<operations['requestUserConsent']>)",
       "returnType": "Promise<SDKOperationResponse<operations['requestUserConsent']>>",
-      "sourceLine": 988,
+      "sourceLine": 997,
       "title": "Request User Consent",
       "summary": "Request User Consent.",
       "description": "Call this endpoint to get a user's consent for the deployment id. Refer to [DIAL documentation](https://docs.dialx.ai/tutorials/developers/apps-development/auth-matrix#dial-api) to learn more about consent forms and Auth Matrix.",
@@ -30996,7 +31578,7 @@
       ],
       "signature": "sdk.revokePerRequestPermissions(init: SDKOperationInit<operations['revokePerRequestPermissions']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokePerRequestPermissions']>>",
-      "sourceLine": 992,
+      "sourceLine": 1001,
       "title": "Revoke Per Request Permissions",
       "summary": "Revoke Per Request Permissions.",
       "description": "Call this endpoint to revoke access to a shared resources between deployments (toolsets and applications). \n\n**Important**: This request can be authorized only with a [per-request API](https://docs.dialx.ai/platform/core/per-request-keys) key issued by DIAL Core for the deployment sending the request.\n\nRefer to [Documentation](https://docs.dialx.ai/tutorials/developers/work-with-resources/sharing) for more details on how to share resources between deployments.",
@@ -31111,7 +31693,7 @@
       ],
       "signature": "sdk.revokeSharedResources(init: SDKOperationInit<operations['revokeSharedResources']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokeSharedResources']>>",
-      "sourceLine": 995,
+      "sourceLine": 1004,
       "title": "Revoke Shared Resources",
       "summary": "Revoke Shared Resources.",
       "description": "Call this endpoint to revoke shared access from all users.",
@@ -31231,7 +31813,7 @@
       ],
       "signature": "sdk.revokeUserResourceConsent(deployment_id: string, init?: SDKOperationInit<operations['revokeUserResourceConsent']>)",
       "returnType": "Promise<SDKOperationResponse<operations['revokeUserResourceConsent']>>",
-      "sourceLine": 998,
+      "sourceLine": 1007,
       "title": "Revoke User Resource Consent",
       "summary": "Revoke User Resource Consent.",
       "description": "Revokes the caller's consent to an application's resource entries, or only the entry named by `url`. `deployment_id` is the record name as `GET /v1/consent` lists it, URL-encoded as a path segment; it is not resolved as an alias. Answers 200 also when nothing was stored, so an id with no record removes nothing; the deployment consent is kept.",
@@ -31325,7 +31907,7 @@
       ],
       "signature": "sdk.saveCatalogSchemaResource(bucket: string, path: string, init: SDKOperationInit<operations['saveCatalogSchemaResource']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveCatalogSchemaResource']>>",
-      "sourceLine": 1002,
+      "sourceLine": 1011,
       "title": "Save Catalog Schema Resource",
       "summary": "Save Catalog Schema Resource.",
       "description": "",
@@ -31514,7 +32096,7 @@
       ],
       "signature": "sdk.saveConversation(bucket: string, conversation_path: string, init: SDKRequestInit<Conversation> & { body: Conversation })",
       "returnType": "Promise<SDKResponse<ConversationResource>>",
-      "sourceLine": 1007,
+      "sourceLine": 1016,
       "title": "Save Conversation",
       "summary": "Save or update a conversation at the specified bucket and path.",
       "description": "Call this endpoint to add a conversation to the specified bucket and path.",
@@ -31697,7 +32279,7 @@
       ],
       "signature": "sdk.saveCustomApplication(bucket: string, application_path: string, init: SDKOperationInit<operations['saveCustomApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveCustomApplication']>>",
-      "sourceLine": 1012,
+      "sourceLine": 1021,
       "title": "Save Custom Application",
       "summary": "Save Custom Application.",
       "description": "",
@@ -31919,7 +32501,7 @@
       ],
       "signature": "sdk.saveGlobalSettings(bucket: string, path: string, init: SDKOperationInit<operations['saveGlobalSettings']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveGlobalSettings']>>",
-      "sourceLine": 1017,
+      "sourceLine": 1026,
       "title": "Save Global Settings",
       "summary": "Save Global Settings.",
       "description": "",
@@ -32127,7 +32709,7 @@
       ],
       "signature": "sdk.saveInterceptor(bucket: string, path: string, init: SDKOperationInit<operations['saveInterceptor']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveInterceptor']>>",
-      "sourceLine": 1022,
+      "sourceLine": 1031,
       "title": "Save Interceptor",
       "summary": "Save Interceptor.",
       "description": "",
@@ -32335,7 +32917,7 @@
       ],
       "signature": "sdk.saveKey(bucket: string, path: string, init: SDKOperationInit<operations['saveKey']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveKey']>>",
-      "sourceLine": 1027,
+      "sourceLine": 1036,
       "title": "Save Key",
       "summary": "Save Key.",
       "description": "",
@@ -32543,7 +33125,7 @@
       ],
       "signature": "sdk.saveModel(bucket: string, path: string, init: SDKOperationInit<operations['saveModel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveModel']>>",
-      "sourceLine": 1032,
+      "sourceLine": 1041,
       "title": "Save Model",
       "summary": "Save Model.",
       "description": "",
@@ -32751,7 +33333,7 @@
       ],
       "signature": "sdk.savePackage(bucket: string, path: string, init: SDKOperationInit<operations['savePackage']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePackage']>>",
-      "sourceLine": 1037,
+      "sourceLine": 1046,
       "title": "Save Package",
       "summary": "Save Package.",
       "description": "",
@@ -32922,7 +33504,7 @@
       ],
       "signature": "sdk.savePlatformApplication(path: string, init: SDKOperationInit<operations['savePlatformApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformApplication']>>",
-      "sourceLine": 1042,
+      "sourceLine": 1051,
       "title": "Save Platform Application",
       "summary": "Save Platform Application.",
       "description": "",
@@ -33102,7 +33684,7 @@
       ],
       "signature": "sdk.savePlatformRouter(bucket: string, path: string, init: SDKOperationInit<operations['savePlatformRouter']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformRouter']>>",
-      "sourceLine": 1046,
+      "sourceLine": 1055,
       "title": "Save Platform Router",
       "summary": "Save Platform Router.",
       "description": "",
@@ -33286,7 +33868,7 @@
       ],
       "signature": "sdk.savePlatformToolSet(path: string, init: SDKOperationInit<operations['savePlatformToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlatformToolSet']>>",
-      "sourceLine": 1051,
+      "sourceLine": 1060,
       "title": "Save Platform Tool Set",
       "summary": "Save Platform Tool Set.",
       "description": "",
@@ -33466,7 +34048,7 @@
       ],
       "signature": "sdk.savePlugin(bucket: string, path: string, init: SDKOperationInit<operations['savePlugin']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePlugin']>>",
-      "sourceLine": 1055,
+      "sourceLine": 1064,
       "title": "Save Plugin",
       "summary": "Save Plugin.",
       "description": "",
@@ -33655,7 +34237,7 @@
       ],
       "signature": "sdk.savePolicy(bucket: string, path: string, init: SDKOperationInit<operations['savePolicy']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePolicy']>>",
-      "sourceLine": 1060,
+      "sourceLine": 1069,
       "title": "Save Policy",
       "summary": "Save Policy.",
       "description": "",
@@ -33824,7 +34406,7 @@
       ],
       "signature": "sdk.savePolicyAssignment(bucket: string, path: string, init: SDKOperationInit<operations['savePolicyAssignment']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePolicyAssignment']>>",
-      "sourceLine": 1065,
+      "sourceLine": 1074,
       "title": "Save Policy Assignment",
       "summary": "Save Policy Assignment.",
       "description": "",
@@ -33993,7 +34575,7 @@
       ],
       "signature": "sdk.savePrompt(bucket: string, prompt_path: string, init: SDKOperationInit<operations['savePrompt']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePrompt']>>",
-      "sourceLine": 1070,
+      "sourceLine": 1079,
       "title": "Save Prompt",
       "summary": "Save a reusable prompt at the specified bucket and path.",
       "description": "Call this endpoint to add a prompt to the specified bucket and path.",
@@ -34176,7 +34758,7 @@
       ],
       "signature": "sdk.savePublicAlias(bucket: string, path: string, init: SDKOperationInit<operations['savePublicAlias']>)",
       "returnType": "Promise<SDKOperationResponse<operations['savePublicAlias']>>",
-      "sourceLine": 1075,
+      "sourceLine": 1084,
       "title": "Save Public Alias",
       "summary": "Save Public Alias.",
       "description": "",
@@ -34339,7 +34921,7 @@
       ],
       "signature": "sdk.saveRole(bucket: string, path: string, init: SDKOperationInit<operations['saveRole']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveRole']>>",
-      "sourceLine": 1080,
+      "sourceLine": 1089,
       "title": "Save Role",
       "summary": "Save Role.",
       "description": "",
@@ -34547,7 +35129,7 @@
       ],
       "signature": "sdk.saveRoute(bucket: string, path: string, init: SDKOperationInit<operations['saveRoute']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveRoute']>>",
-      "sourceLine": 1085,
+      "sourceLine": 1094,
       "title": "Save Route",
       "summary": "Save Route.",
       "description": "",
@@ -34755,7 +35337,7 @@
       ],
       "signature": "sdk.saveSchema(bucket: string, path: string, init: SDKOperationInit<operations['saveSchema']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveSchema']>>",
-      "sourceLine": 1090,
+      "sourceLine": 1099,
       "title": "Save Schema",
       "summary": "Save Schema.",
       "description": "",
@@ -34963,7 +35545,7 @@
       ],
       "signature": "sdk.saveToolSet(bucket: string, toolset_path: string, init: SDKOperationInit<operations['saveToolSet']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveToolSet']>>",
-      "sourceLine": 1095,
+      "sourceLine": 1104,
       "title": "Save Tool Set",
       "summary": "Save Tool Set.",
       "description": "Call this endpoint to add a toolset to the specified bucket and path or update the existing toolset.",
@@ -35146,7 +35728,7 @@
       ],
       "signature": "sdk.saveTranslator(bucket: string, path: string, init: SDKOperationInit<operations['saveTranslator']>)",
       "returnType": "Promise<SDKOperationResponse<operations['saveTranslator']>>",
-      "sourceLine": 1100,
+      "sourceLine": 1109,
       "title": "Save Translator",
       "summary": "Save Translator.",
       "description": "",
@@ -35330,7 +35912,7 @@
       ],
       "signature": "sdk.sendChatCompletionRequest(deployment_name: string, init: SDKOperationInit<operations['sendChatCompletionRequest']>)",
       "returnType": "Promise<SDKOperationResponse<operations['sendChatCompletionRequest']>>",
-      "sourceLine": 1105,
+      "sourceLine": 1114,
       "title": "Send Chat Completion Request",
       "summary": "Generate a chat completion with a configured DIAL deployment.",
       "description": "",
@@ -35565,7 +36147,7 @@
       ],
       "signature": "sdk.shareResource(init: SDKOperationInit<operations['shareResource']>)",
       "returnType": "Promise<SDKOperationResponse<operations['shareResource']>>",
-      "sourceLine": 1109,
+      "sourceLine": 1118,
       "title": "Share Resource",
       "summary": "Share Resource.",
       "description": "",
@@ -35687,7 +36269,7 @@
       ],
       "signature": "sdk.subscribeClientChannel(init?: SDKOperationInit<operations['subscribeClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['subscribeClientChannel']>>",
-      "sourceLine": 1112,
+      "sourceLine": 1121,
       "title": "Subscribe Client Channel",
       "summary": "Subscribe Client Channel.",
       "description": "",
@@ -35856,7 +36438,7 @@
       ],
       "signature": "sdk.subscribeToResources(init: SDKOperationInit<operations['subscribeToResources']>)",
       "returnType": "Promise<SDKOperationResponse<operations['subscribeToResources']>>",
-      "sourceLine": 1115,
+      "sourceLine": 1124,
       "title": "Subscribe To Resources",
       "summary": "Subscribe To Resources.",
       "description": "Use this endpoint to subscribe to resource updates. Refer to [Documentation](https://docs.dialx.ai/tutorials/developers/work-with-resources/notifications#subscribe-api) for more details on how to work with subscriptions.     \n\n Files, conversations, prompts, applications, toolsets, skills and projects can be subscribed to. For a skill or project the stream also carries the events of the files inside it (`{resource url}/files/{path}`).",
@@ -35934,7 +36516,7 @@
       ],
       "signature": "sdk.systemExport(init?: SDKOperationInit<operations['systemExport']>)",
       "returnType": "Promise<SDKOperationResponse<operations['systemExport']>>",
-      "sourceLine": 1118,
+      "sourceLine": 1127,
       "title": "System Export",
       "summary": "System Export.",
       "description": "",
@@ -36029,7 +36611,7 @@
       ],
       "signature": "sdk.systemImport(init: SDKOperationInit<operations['systemImport']>)",
       "returnType": "Promise<SDKOperationResponse<operations['systemImport']>>",
-      "sourceLine": 1121,
+      "sourceLine": 1130,
       "title": "System Import",
       "summary": "System Import.",
       "description": "",
@@ -36147,7 +36729,7 @@
       ],
       "signature": "sdk.tokenize(deployment_name: string, init: SDKOperationInit<operations['tokenize']>)",
       "returnType": "Promise<SDKOperationResponse<operations['tokenize']>>",
-      "sourceLine": 1124,
+      "sourceLine": 1133,
       "title": "Tokenize",
       "summary": "Tokenize.",
       "description": "",
@@ -36305,7 +36887,7 @@
       ],
       "signature": "sdk.toolsetSignin(init: SDKOperationInit<operations['toolsetSignin']>)",
       "returnType": "Promise<SDKOperationResponse<operations['toolsetSignin']>>",
-      "sourceLine": 1131,
+      "sourceLine": 1140,
       "title": "Toolset Signin",
       "summary": "Toolset Signin.",
       "description": "",
@@ -36427,7 +37009,7 @@
       ],
       "signature": "sdk.toolSetSignout(init: SDKOperationInit<operations['toolSetSignout']>)",
       "returnType": "Promise<SDKOperationResponse<operations['toolSetSignout']>>",
-      "sourceLine": 1128,
+      "sourceLine": 1137,
       "title": "Tool Set Signout",
       "summary": "Tool Set Signout.",
       "description": "",
@@ -36549,7 +37131,7 @@
       ],
       "signature": "sdk.transferInputFile(init: SDKOperationInit<operations['transferInputFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['transferInputFile']>>",
-      "sourceLine": 1134,
+      "sourceLine": 1143,
       "title": "Transfer Input File",
       "summary": "Transfer Input File.",
       "description": "Call this endpoint to transfer file from Core storage to code interpreter container",
@@ -36671,7 +37253,7 @@
       ],
       "signature": "sdk.transferOutputFile(init: SDKOperationInit<operations['transferOutputFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['transferOutputFile']>>",
-      "sourceLine": 1137,
+      "sourceLine": 1146,
       "title": "Transfer Output File",
       "summary": "Transfer Output File.",
       "description": "Call this endpoint to transfer file from code interpreter container to Core storage",
@@ -36798,7 +37380,7 @@
       ],
       "signature": "sdk.truncatePrompt(deployment_name: string, init: SDKOperationInit<operations['truncatePrompt']>)",
       "returnType": "Promise<SDKOperationResponse<operations['truncatePrompt']>>",
-      "sourceLine": 1140,
+      "sourceLine": 1149,
       "title": "Truncate Prompt",
       "summary": "Truncate Prompt.",
       "description": "",
@@ -36956,7 +37538,7 @@
       ],
       "signature": "sdk.undeployApplication(init: SDKOperationInit<operations['undeployApplication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['undeployApplication']>>",
-      "sourceLine": 1144,
+      "sourceLine": 1153,
       "title": "Undeploy Application",
       "summary": "Undeploy Application.",
       "description": "Call this endpoint to undeploy an application. After undeploying, the application will no longer be accessible until it is [deployed](#tag/Applications/operation/deployApplication) again. Use [redeploy](#tag/Applications/operation/redeployApplication) to apply changes without downtime.",
@@ -37078,7 +37660,7 @@
       ],
       "signature": "sdk.unsubscribeClientChannel(init: SDKOperationInit<operations['unsubscribeClientChannel']>)",
       "returnType": "Promise<SDKOperationResponse<operations['unsubscribeClientChannel']>>",
-      "sourceLine": 1147,
+      "sourceLine": 1156,
       "title": "Unsubscribe Client Channel",
       "summary": "Unsubscribe Client Channel.",
       "description": "**Note**: This endpoint is in PREVIEW - it can be removed or modified in nearest future. Call this endpoint to remove subscription on events from client channel.",
@@ -37197,7 +37779,7 @@
       ],
       "signature": "sdk.updateOrgUnit(path: string, init: SDKOperationInit<operations['updateOrgUnit']>)",
       "returnType": "Promise<SDKOperationResponse<operations['updateOrgUnit']>>",
-      "sourceLine": 1150,
+      "sourceLine": 1159,
       "title": "Update Org Unit",
       "summary": "Update Org Unit.",
       "description": "",
@@ -37316,7 +37898,7 @@
       ],
       "signature": "sdk.updatePublication(init: SDKOperationInit<operations['updatePublication']>)",
       "returnType": "Promise<SDKOperationResponse<operations['updatePublication']>>",
-      "sourceLine": 1154,
+      "sourceLine": 1163,
       "title": "Update Publication",
       "summary": "Update Publication.",
       "description": "Call this endpoint to update a publish request. Available for admins.",
@@ -37448,7 +38030,7 @@
       ],
       "signature": "sdk.uploadFile(bucket: string, file_path: string, init: SDKOperationInit<operations['uploadFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadFile']>>",
-      "sourceLine": 1157,
+      "sourceLine": 1166,
       "title": "Upload File",
       "summary": "Upload a file to a bucket using a multipart request body.",
       "description": "",
@@ -37636,7 +38218,7 @@
       ],
       "signature": "sdk.uploadFileToCodeInterpreter(init: SDKOperationInit<operations['uploadFileToCodeInterpreter']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadFileToCodeInterpreter']>>",
-      "sourceLine": 1162,
+      "sourceLine": 1171,
       "title": "Upload File To Code Interpreter",
       "summary": "Upload File To Code Interpreter.",
       "description": "Call this endpoint to upload file to code interpreter container",
@@ -37792,7 +38374,7 @@
       ],
       "signature": "sdk.uploadProjectFile(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadProjectFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFile']>>",
-      "sourceLine": 1165,
+      "sourceLine": 1174,
       "title": "Upload Project File",
       "summary": "Upload Project File.",
       "description": "",
@@ -37962,7 +38544,7 @@
       ],
       "signature": "sdk.uploadProjectFileV1(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadProjectFileV1']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFileV1']>>",
-      "sourceLine": 1171,
+      "sourceLine": 1180,
       "title": "Upload Project File V1",
       "summary": "Upload Project File V1.",
       "description": "",
@@ -38164,7 +38746,7 @@
       ],
       "signature": "sdk.uploadProjectFolder(bucket: string, path: string, init: SDKOperationInit<operations['uploadProjectFolder']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadProjectFolder']>>",
-      "sourceLine": 1177,
+      "sourceLine": 1186,
       "title": "Upload Project Folder",
       "summary": "Upload Project Folder.",
       "description": "",
@@ -38331,7 +38913,7 @@
       ],
       "signature": "sdk.uploadSkillFile(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadSkillFile']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFile']>>",
-      "sourceLine": 1182,
+      "sourceLine": 1191,
       "title": "Upload Skill File",
       "summary": "Upload Skill File.",
       "description": "",
@@ -38514,7 +39096,7 @@
       ],
       "signature": "sdk.uploadSkillFileV1(bucket: string, path: string, filepath: string, init: SDKOperationInit<operations['uploadSkillFileV1']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFileV1']>>",
-      "sourceLine": 1188,
+      "sourceLine": 1197,
       "title": "Upload Skill File V1",
       "summary": "Upload Skill File V1.",
       "description": "",
@@ -38716,7 +39298,7 @@
       ],
       "signature": "sdk.uploadSkillFolder(bucket: string, path: string, init: SDKOperationInit<operations['uploadSkillFolder']>)",
       "returnType": "Promise<SDKOperationResponse<operations['uploadSkillFolder']>>",
-      "sourceLine": 1194,
+      "sourceLine": 1203,
       "title": "Upload Skill Folder",
       "summary": "Upload Skill Folder.",
       "description": "",
@@ -38906,7 +39488,7 @@
       ],
       "signature": "sdk.validateConfigManifests(init: SDKOperationInit<operations['validateConfigManifests']>)",
       "returnType": "Promise<SDKOperationResponse<operations['validateConfigManifests']>>",
-      "sourceLine": 1199,
+      "sourceLine": 1208,
       "title": "Validate Config Manifests",
       "summary": "Validate Config Manifests.",
       "description": "",
@@ -39033,7 +39615,7 @@
       ],
       "signature": "sdk.withdrawApplicationAdminConsent(deployment_id: string, init?: SDKOperationInit<operations['withdrawApplicationAdminConsent']>)",
       "returnType": "Promise< SDKOperationResponse<operations['withdrawApplicationAdminConsent']> >",
-      "sourceLine": 1202,
+      "sourceLine": 1211,
       "title": "Withdraw Application Admin Consent",
       "summary": "Withdraw Application Admin Consent.",
       "description": "Withdraws the admin consent. Calls started after the withdrawal no longer receive the dependencies; a per-request key already issued keeps its grants until it expires. Explicit administrators only.",
@@ -39131,7 +39713,7 @@
       ],
       "signature": "sdk.withdrawExternalServiceConsent(appid: string, id: string, init?: SDKOperationInit<operations['withdrawExternalServiceConsent']>)",
       "returnType": "Promise< SDKOperationResponse<operations['withdrawExternalServiceConsent']> >",
-      "sourceLine": 1208,
+      "sourceLine": 1217,
       "title": "Withdraw External Service Consent",
       "summary": "Withdraw External Service Consent.",
       "description": "",
@@ -43683,6 +44265,9 @@
         "id": {
           "type": "string",
           "writeOnly": true
+        },
+        "owner": {
+          "type": "string"
         }
       },
       "x-typescript-required": []
@@ -47423,6 +48008,10 @@
         },
         "defaultBudget": {
           "type": "string"
+        },
+        "costObject": {
+          "type": "string",
+          "description": "The cost object whose budgets the caller's model calls are charged to: only the `budgets` entries with this `costObject` can pay them. Absent when spending limits are off or the caller is an API key."
         }
       },
       "x-typescript-required": []
@@ -47468,6 +48057,14 @@
         },
         "windows": {
           "$ref": "#/components/schemas/UserBudgetsWindows"
+        },
+        "policy": {
+          "type": "string",
+          "description": "The path of the budget's policy. It changes when the assignment is pointed at another policy, `budget` does not."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "The priority of the budget's policy, lower first."
         }
       },
       "x-typescript-required": []
@@ -47597,7 +48194,9 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/BudgetStats"
-          }
+          },
+          "deprecated": true,
+          "description": "Deprecated: use `GET /v1/user/budgets`, which lists the same budgets with their instance ids, policies, priorities, default marks and caps. Still returned unchanged; it will be removed in a later release."
         },
         "costObject": {
           "type": "string",
@@ -47719,5 +48318,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "b53ad15749c84892733d3b0842eed5650909c3bd2b1acee819a588d41f545504"
+  "sourceHash": "bc7afddef199844ed567993b52390be4569fa4e9425187aa34e0d4c1812e5903"
 }
