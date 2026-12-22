@@ -740,10 +740,13 @@ export const postApplicationMcpUrl = (deployment_name: string) => {
   return `/v1/deployments/${deployment_name}/mcp`;
 };
 
+export const postGeminiDecisionsUrl = '/gemini/v1beta/decisions';
+export const postOpenaiDecisionsUrl = '/openai/v1/decisions';
 export const postToolSetMcpUrl = (toolset_name: string) => {
   return `/v1/toolset/${toolset_name}/mcp`;
 };
 
+export const postTypesafeSystemOneUrl = '/typesafe/v1/systemone';
 export const putExternalServiceUrl = (appid: string, id: string) => {
   return `/v1/applications/${appid}/external-services/${id}`;
 };
