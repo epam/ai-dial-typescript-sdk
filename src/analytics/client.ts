@@ -203,6 +203,10 @@ export interface DIAL_ANALYTICS_SDK {
     name: string,
     init: SDKOperationInit<operations['replaceTableAccess']>,
   ) => Promise<SDKOperationResponse<operations['replaceTableAccess']>>;
+  replaceTableSchemaDraft: (
+    name: string,
+    init: SDKOperationInit<operations['replaceTableSchemaDraft']>,
+  ) => Promise<SDKOperationResponse<operations['replaceTableSchemaDraft']>>;
   requeueDataSyncFailures: (
     init: SDKOperationInit<operations['requeueDataSyncFailures']>,
   ) => Promise<SDKOperationResponse<operations['requeueDataSyncFailures']>>;
@@ -462,6 +466,11 @@ export function createAnalyticsSDK(opts: SDKOptions): DIAL_ANALYTICS_SDK {
       client.PUT(apiPaths.replaceTableAccessUrl(name) as any, init) as Promise<
         SDKOperationResponse<operations['replaceTableAccess']>
       >,
+    replaceTableSchemaDraft: (name: string, init?: any) =>
+      client.PUT(
+        apiPaths.replaceTableSchemaDraftUrl(name) as any,
+        init,
+      ) as Promise<SDKOperationResponse<operations['replaceTableSchemaDraft']>>,
     requeueDataSyncFailures: (init?: any) =>
       client.POST(apiPaths.requeueDataSyncFailuresUrl, init) as Promise<
         SDKOperationResponse<operations['requeueDataSyncFailures']>
