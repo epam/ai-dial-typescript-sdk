@@ -947,10 +947,19 @@ export interface DIAL_SDK {
     deployment_name: string,
     init: SDKOperationInit<operations['postApplicationMcp']>,
   ) => Promise<SDKOperationResponse<operations['postApplicationMcp']>>;
+  postGeminiDecisions: (
+    init: SDKOperationInit<operations['postGeminiDecisions']>,
+  ) => Promise<SDKOperationResponse<operations['postGeminiDecisions']>>;
+  postOpenaiDecisions: (
+    init: SDKOperationInit<operations['postOpenaiDecisions']>,
+  ) => Promise<SDKOperationResponse<operations['postOpenaiDecisions']>>;
   postToolSetMcp: (
     toolset_name: string,
     init: SDKOperationInit<operations['postToolSetMcp']>,
   ) => Promise<SDKOperationResponse<operations['postToolSetMcp']>>;
+  postTypesafeSystemOne: (
+    init: SDKOperationInit<operations['postTypesafeSystemOne']>,
+  ) => Promise<SDKOperationResponse<operations['postTypesafeSystemOne']>>;
   putExternalService: (
     appid: string,
     id: string,
@@ -2351,11 +2360,23 @@ export function createSDK(opts: SDKOptions): DIAL_SDK {
         apiPaths.postApplicationMcpUrl(deployment_name) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['postApplicationMcp']>>,
+    postGeminiDecisions: (init?: any) =>
+      client.POST(apiPaths.postGeminiDecisionsUrl, init) as Promise<
+        SDKOperationResponse<operations['postGeminiDecisions']>
+      >,
+    postOpenaiDecisions: (init?: any) =>
+      client.POST(apiPaths.postOpenaiDecisionsUrl, init) as Promise<
+        SDKOperationResponse<operations['postOpenaiDecisions']>
+      >,
     postToolSetMcp: (toolset_name: string, init?: any) =>
       client.POST(
         apiPaths.postToolSetMcpUrl(toolset_name) as any,
         init,
       ) as Promise<SDKOperationResponse<operations['postToolSetMcp']>>,
+    postTypesafeSystemOne: (init?: any) =>
+      client.POST(apiPaths.postTypesafeSystemOneUrl, init) as Promise<
+        SDKOperationResponse<operations['postTypesafeSystemOne']>
+      >,
     putExternalService: (appid: string, id: string, init?: any) =>
       client.PUT(
         apiPaths.putExternalServiceUrl(appid, id) as any,

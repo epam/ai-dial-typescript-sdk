@@ -89,6 +89,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/gemini/v1beta/decisions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** /gemini/v1beta/decisions */
+    post: operations['postGeminiDecisions'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/openai/applications': {
     parameters: {
       query?: never;
@@ -335,6 +352,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/openai/v1/decisions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** /openai/v1/decisions */
+    post: operations['postOpenaiDecisions'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/openai/v1/responses': {
     parameters: {
       query?: never;
@@ -381,6 +415,23 @@ export interface paths {
     put?: never;
     /** /openai/v1/responses/{response_id}/cancel */
     post: operations['cancelResponseItem'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/typesafe/v1/systemone': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** /typesafe/v1/systemone */
+    post: operations['postTypesafeSystemOne'];
     delete?: never;
     options?: never;
     head?: never;
@@ -5610,6 +5661,7 @@ export interface components {
       secured?: boolean;
       budget?: components['schemas']['KeyBudget'];
       id?: string;
+      owner?: string;
     };
     KeyBudget: {
       costObject?: string;
@@ -6832,6 +6884,8 @@ export interface components {
       budgetMandatory?: boolean;
       budgets?: components['schemas']['UserBudgetsBudget'][];
       defaultBudget?: string;
+      /** @description The cost object whose budgets the caller's model calls are charged to: only the `budgets` entries with this `costObject` can pay them. Absent when spending limits are off or the caller is an API key. */
+      costObject?: string;
     };
     UserBudgetsBudget: {
       budget?: string;
@@ -6843,6 +6897,10 @@ export interface components {
       per?: string[];
       slices?: components['schemas']['UserBudgetsSlice'][];
       windows?: components['schemas']['UserBudgetsWindows'];
+      /** @description The path of the budget's policy. It changes when the assignment is pointed at another policy, `budget` does not. */
+      policy?: string;
+      /** @description The priority of the budget's policy, lower first. */
+      priority?: number;
     };
     UserBudgetsCap: {
       attached?: boolean;
@@ -6888,6 +6946,10 @@ export interface components {
       minuteCostStats?: components['schemas']['CostItemLimitStats'];
       monthCostStats?: components['schemas']['CostItemLimitStats'];
       weekCostStats?: components['schemas']['CostItemLimitStats'];
+      /**
+       * @deprecated
+       * @description Deprecated: use `GET /v1/user/budgets`, which lists the same budgets with their instance ids, policies, priorities, default marks and caps. Still returned unchanged; it will be removed in a later release.
+       */
       budgets?: components['schemas']['BudgetStats'][];
       /** @description The cost object whose budgets the caller's model calls are charged to: only the `budgets` entries with this `costObject` can be charged. Absent when spending limits are off or the caller is an API key. */
       costObject?: string;
@@ -7274,6 +7336,109 @@ export interface operations {
       };
       /** @description Not found */
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  postGeminiDecisions: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Must be application/json */
+        'Content-Type': string;
+        /** @description Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority). */
+        'X-DIAL-CACHE-POLICY'?: 'availability-priority' | 'cache-priority';
+        /** @description Pin the request to one configured upstream, matched by upstream id */
+        'X-UPSTREAM-ID'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProxyRequest'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Number of upstream attempts performed before returning the response */
+          'X-UPSTREAM-ATTEMPTS'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProxyResponse'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}` */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Unsupported Media Type */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Rate limit exceeded */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Bad Gateway - failed to connect to upstream server */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The engine is currently overloaded, please try again later. */
+      503: {
         headers: {
           [name: string]: unknown;
         };
@@ -8390,6 +8555,109 @@ export interface operations {
       };
     };
   };
+  postOpenaiDecisions: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Must be application/json */
+        'Content-Type': string;
+        /** @description Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority). */
+        'X-DIAL-CACHE-POLICY'?: 'availability-priority' | 'cache-priority';
+        /** @description Pin the request to one configured upstream, matched by upstream id */
+        'X-UPSTREAM-ID'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProxyRequest'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Number of upstream attempts performed before returning the response */
+          'X-UPSTREAM-ATTEMPTS'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProxyResponse'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}` */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Unsupported Media Type */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Rate limit exceeded */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Bad Gateway - failed to connect to upstream server */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The engine is currently overloaded, please try again later. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
   createResponse: {
     parameters: {
       query?: never;
@@ -8682,6 +8950,109 @@ export interface operations {
       };
       /** @description The server had an error while processing your request. */
       500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The engine is currently overloaded, please try again later. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+    };
+  };
+  postTypesafeSystemOne: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Must be application/json */
+        'Content-Type': string;
+        /** @description Upstream selection policy for prompt-caching deployments (availability-priority or cache-priority). */
+        'X-DIAL-CACHE-POLICY'?: 'availability-priority' | 'cache-priority';
+        /** @description Pin the request to one configured upstream, matched by upstream id */
+        'X-UPSTREAM-ID'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProxyRequest'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          /** @description Number of upstream attempts performed before returning the response */
+          'X-UPSTREAM-ATTEMPTS'?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProxyResponse'];
+        };
+      };
+      /** @description Bad request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Forbidden. A user's own call that needs the user's consent to the star of the application, or of an application it declares in `dependencies`, before anything starts gives an error with `error.code` `resource_consent_required` and `error.applications`, the ids to send to `POST /v1/consent/{id}` */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Unsupported Media Type */
+      415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Rate limit exceeded */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description The server had an error while processing your request. */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorData'];
+        };
+      };
+      /** @description Bad Gateway - failed to connect to upstream server */
+      502: {
         headers: {
           [name: string]: unknown;
         };
@@ -19488,7 +19859,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description The graph of the resources that the selected Applications reach: roots, nodes and edges with the JSON Pointers of the references */
+      /** @description The graph of the resources that the selected resources reach: roots, nodes and edges with the JSON Pointers of the references */
       200: {
         headers: {
           [name: string]: unknown;
@@ -19497,7 +19868,7 @@ export interface operations {
           'application/json': components['schemas']['DependencyGraphResponse'];
         };
       };
-      /** @description The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications; for an administrator, also a selected Application outside public/ and platform/; the request reaches more resources than dependencyList.maxResources allows (1000 by default) or holds more references than dependencyList.maxReferences allows (50000 by default) */
+      /** @description The body is missing, holds a field other than resources, holds more than 100 items, or is not a valid selection of Applications, Models, Interceptors or ToolSets; for an administrator, also a selected resource outside public/, platform/ and the buckets the administrator may read, or in a location that does not hold its type; the request reaches more resources than dependencyList.maxResources allows (1000 by default) or holds more references than dependencyList.maxReferences allows (50000 by default) */
       400: {
         headers: {
           [name: string]: unknown;
@@ -19511,7 +19882,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description A selected Application does not exist */
+      /** @description A selected resource does not exist */
       404: {
         headers: {
           [name: string]: unknown;
