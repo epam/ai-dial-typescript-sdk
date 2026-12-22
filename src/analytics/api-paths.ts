@@ -138,6 +138,10 @@ export const replaceTableAccessUrl = (name: string) => {
   return `/v1/tables/${name}/access`;
 };
 
+export const replaceTableSchemaDraftUrl = (name: string) => {
+  return `/v1/tables/${name}/schema`;
+};
+
 export const requeueDataSyncFailuresUrl = '/v1/data-sync/failures/retry';
 export const translateQueryUrl = '/v1/queries/translate';
 export const translateSqlUrl = '/v1/queries/translate-sql';

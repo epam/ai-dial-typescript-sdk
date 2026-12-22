@@ -8,7 +8,7 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "runtimeDependencyCount": 1,
-  "methodCount": 61,
+  "methodCount": 62,
   "categories": [
     "Audit trail",
     "Catalog transfer",
@@ -928,7 +928,7 @@
       "sourceLine": 30,
       "title": "Define Table Schema",
       "summary": "Define and materialize a table's schema",
-      "description": "Sets the complete physical schema (columns plus physical keys — ordering_key/partition_by for a source, grain_key/cardinality for an enrichment — and an optional row-expiry ttl) of a not-yet-materialized table and issues CREATE TABLE in ClickHouse, flipping it to ACTIVE. Rejected if already materialized (409) or the schema is incomplete/inconsistent (422); on a ClickHouse failure the table is marked FAILED and may be retried. For an **enrichment**, the five provenance columns are **injected** if you do not declare them — `pipeline_generation` (long), `model` (string), `enriched_at` (timestamp), `group_version` (long), `truncated` (boolean) — appended in that order with the `system` tag. A provenance column you declare yourself is left exactly as you declared it: injection only ever adds, never duplicates, overwrites or reorders. `model`, `group_version` and `truncated` stay empty on an enrichment computed by a `sql` transform, which makes no model call and has no group. The retired `evaluator_version` is not injected: nothing has written it since the evaluator was folded into its pipeline. Re-defining a PENDING or FAILED table without a column a column policy lists prunes it from that list; one that would empty a list is refused 409 `column_in_column_policy` before any CREATE. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).",
+      "description": "Sets the complete physical schema (columns plus physical keys — ordering_key/partition_by for a source, grain_key/cardinality for an enrichment — and an optional row-expiry ttl) of a not-yet-materialized table and issues CREATE TABLE in ClickHouse, flipping it to ACTIVE. Rejected if already materialized (409) or the schema is incomplete/inconsistent (422); on a ClickHouse failure the table is marked FAILED and may be retried. The body replaces a draft saved via PUT and is not merged with it. An enrichment whose source_table is not ACTIVE is rejected (409). For an **enrichment**, the five provenance columns are **injected** if you do not declare them — `pipeline_generation` (long), `model` (string), `enriched_at` (timestamp), `group_version` (long), `truncated` (boolean) — appended in that order with the `system` tag. A provenance column you declare yourself is left exactly as you declared it: injection only ever adds, never duplicates, overwrites or reorders. `model`, `group_version` and `truncated` stay empty on an enrichment computed by a `sql` transform, which makes no model call and has no group. The retired `evaluator_version` is not injected: nothing has written it since the evaluator was folded into its pipeline. Re-defining a PENDING or FAILED table without a column a column policy lists prunes it from that list; one that would empty a list is refused 409 `column_in_column_policy` before any CREATE. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).",
       "category": "Tables",
       "tags": [
         "Tables"
@@ -9942,6 +9942,198 @@
       ]
     },
     {
+      "name": "replaceTableSchemaDraft",
+      "arguments": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "init",
+          "required": true,
+          "type": "SDKOperationInit<operations['replaceTableSchemaDraft']>"
+        }
+      ],
+      "signature": "analytics.replaceTableSchemaDraft(name: string, init: SDKOperationInit<operations['replaceTableSchemaDraft']>)",
+      "returnType": "Promise<SDKOperationResponse<operations['replaceTableSchemaDraft']>>",
+      "sourceLine": 206,
+      "title": "Replace Table Schema Draft",
+      "summary": "Save the draft schema of a table that is not materialized yet",
+      "description": "Replaces the stored schema of a PENDING or FAILED table as a whole — a member you omit is cleared — without issuing any ClickHouse DDL or changing the status. A draft may be incomplete (no columns, no ordering_key, no grain_key), but what it declares must be valid (422 otherwise, the stored draft unchanged). `GET /{name}` returns it as saved. Publish it by sending the complete schema to POST on this path. 409 on an ACTIVE table, which evolves via PATCH. A column you omit is dropped from the draft even when you cannot see it; one a row policy filters on is refused 409 `column_in_row_policy`, and one whose removal would empty a column policy 409 `column_in_column_policy`. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).",
+      "category": "Tables",
+      "tags": [
+        "Tables"
+      ],
+      "endpoint": "/v1/tables/{name}/schema",
+      "httpMethod": "PUT",
+      "deprecated": false,
+      "preview": false,
+      "parameters": [
+        {
+          "name": "name",
+          "location": "path",
+          "required": true,
+          "description": "Table name",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "description": "",
+        "content": [
+          {
+            "mediaType": "application/json",
+            "schema": {
+              "$ref": "#/components/schemas/DefineSchemaRequest"
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/TableDto"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "400",
+          "description": "Bad Request",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "403",
+          "description": "Forbidden",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "404",
+          "description": "Not Found",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "409",
+          "description": "Conflict",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "413",
+          "description": "Content Too Large",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "422",
+          "description": "Unprocessable Content",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "429",
+          "description": "Too Many Requests",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        },
+        {
+          "status": "503",
+          "description": "Service Unavailable",
+          "content": [
+            {
+              "mediaType": "*/*",
+              "schema": {
+                "$ref": "#/components/schemas/ErrorView"
+              }
+            }
+          ],
+          "headers": []
+        }
+      ],
+      "security": [
+        {
+          "ApiKeyAuth": []
+        },
+        {
+          "BearerAuth": []
+        }
+      ]
+    },
+    {
       "name": "requeueDataSyncFailures",
       "arguments": [
         {
@@ -9952,7 +10144,7 @@
       ],
       "signature": "analytics.requeueDataSyncFailures(init: SDKOperationInit<operations['requeueDataSyncFailures']>)",
       "returnType": "Promise<SDKOperationResponse<operations['requeueDataSyncFailures']>>",
-      "sourceLine": 206,
+      "sourceLine": 210,
       "title": "Requeue Data Sync Failures",
       "summary": "Requeue failures",
       "description": "Requeues every outstanding failure the body selects, resetting its attempts, so the next retry sweep attempts it, and reports whether that sweep runs. Members are ANDed; at least one is required.",
@@ -10129,7 +10321,7 @@
       ],
       "signature": "analytics.translateQuery(init: SDKOperationInit<operations['translateQuery']>)",
       "returnType": "Promise<SDKOperationResponse<operations['translateQuery']>>",
-      "sourceLine": 209,
+      "sourceLine": 213,
       "title": "Translate Query",
       "summary": "Translate a structured query to SQL",
       "description": "Validates the structured query with the same rules as `/v1/queries/execute` (entity and field validation, closed function catalog, offset paging with maximum limit 1000) and, without executing it, renders it as a single SELECT statement in the SQL subset accepted by `/v1/queries/execute-sql`. Contains operators render exactly: `co`/`nc` → `LIKE`/`NOT LIKE` (case-sensitive), `ico`/`inc` → `ILIKE`/`NOT ILIKE` (case-insensitive). DSL constructs the SQL subset cannot express — a contains value containing `%` or `_`, a null literal outside `eq`/`ne`, `include_total`, `having` on a row-mode query, `distinct` on an aggregate-mode query, or an empty `select` on an entity whose source columns include an object/array-typed field — are rejected with HTTP 400. ClickHouse is never contacted.",
@@ -10306,7 +10498,7 @@
       ],
       "signature": "analytics.translateSql(init: SDKOperationInit<operations['translateSql']>)",
       "returnType": "Promise<SDKOperationResponse<operations['translateSql']>>",
-      "sourceLine": 212,
+      "sourceLine": 216,
       "title": "Translate Sql",
       "summary": "Translate an ad-hoc SQL SELECT to the structured query DSL",
       "description": "Translates a single read-only SQL SELECT statement to the structured query DSL without executing it — the exact translation `/v1/queries/execute-sql` would run, with the same governance: entity and field validation, the closed function catalog, and maximum limit 1000. Contains matching maps 1:1: `LIKE '%text%'` → `co`/`nc` (case-sensitive) and `ILIKE '%text%'` → `ico`/`inc` (case-insensitive). `CASE` and window functions translate to the DSL's `case` and `window` expressions. A statement that joins, reads a derived table or CTE, or carries a subquery executes over `/v1/queries/execute-sql` but has no structured-query document and is answered with 400 here. The returned `query` document is accepted verbatim by `/v1/queries/execute`. ClickHouse is never contacted.",
@@ -10483,7 +10675,7 @@
       ],
       "signature": "analytics.triggerBackfill(init: SDKOperationInit<operations['triggerBackfill']>)",
       "returnType": "Promise<SDKOperationResponse<operations['triggerBackfill']>>",
-      "sourceLine": 215,
+      "sourceLine": 219,
       "title": "Trigger Backfill",
       "summary": "Trigger a backfill",
       "description": "Starts an asynchronous backfill for an inclusive UTC date range. Blobs already ingested are skipped unless `includeIngested` is `true`.",
@@ -10665,7 +10857,7 @@
       ],
       "signature": "analytics.updateTable(name: string, init: SDKOperationInit<operations['updateTable']>)",
       "returnType": "Promise<SDKOperationResponse<operations['updateTable']>>",
-      "sourceLine": 218,
+      "sourceLine": 222,
       "title": "Update Table",
       "summary": "Update a table definition",
       "description": "Updates catalog metadata only: the description and the per-table tag ordering. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).",
@@ -10852,7 +11044,7 @@
       ],
       "signature": "analytics.validateSql(init: SDKOperationInit<operations['validateSql']>)",
       "returnType": "Promise<SDKOperationResponse<operations['validateSql']>>",
-      "sourceLine": 222,
+      "sourceLine": 226,
       "title": "Validate Sql",
       "summary": "Check whether an ad-hoc SQL SELECT would be accepted, without executing it",
       "description": "Runs every check `/v1/queries/execute-sql` runs except the ClickHouse round trip: the statement screen, parse, star expansion, entity and field validation, the closed function catalog, DSL or composite translation, and the row governance (default limit 100, maximum 1000). ClickHouse is never contacted, so this is safe to call repeatedly while composing a statement.\n\nThe response is always `200` for a well-formed request; `valid` reports the statement. `valid: true` does not promise execution succeeds, for two reasons. The query budget (`query.budget.*`) is enforced by ClickHouse as the statement runs, so a breach is only observable then. And this endpoint resolves the catalog at `TABLE_GET` while execute-sql resolves it at `TABLE_READ`, so a caller entitled to a table's schema but not its rows is answered `valid: true` here and `400 entity not queryable` there — deliberately, since composing a statement discloses schema rather than data, but it means `valid` answers whether the shape would be accepted, not whether this caller may run it. `warnings` carries advisory notes for the shapes that pass every check and still tend to breach it, and for the default limit being applied; warnings never affect `valid`, and they are heuristics — a composite statement receives only the limit note, because its blocks reference relation columns rather than one entity's fields.\n\n`issues[0]` is the rejection execute-sql itself would return, classified with a stable `code` and, where one applies, a `remedy`. Further entries are additional unresolvable identifiers, so a statement misspelling several names need not be fixed one round trip at a time; an unrecognised diagnosis is reported as `invalid_sql` with its message intact rather than guessed at.\n\nColumn visibility is the caller's own: a `sensitive` column is absent from a non-entitled caller's catalog model, so naming one is reported as an unresolvable column — the same answer execution gives, and deliberately so.",
@@ -11034,7 +11226,7 @@
       ],
       "signature": "analytics.writeTableRows(name: string, init: SDKOperationInit<operations['writeTableRows']>)",
       "returnType": "Promise<SDKOperationResponse<operations['writeTableRows']>>",
-      "sourceLine": 225,
+      "sourceLine": 229,
       "title": "Write Table Rows",
       "summary": "Write rows into a table",
       "description": "Inserts rows (each keyed by physical column name) into the table's ClickHouse table using the writer credential. The minimal data-write surface for populating sources and enrichments; the table must be ACTIVE. A row of an enrichment aligned with its source (`partition_by` set) must carry the source row's value of that column, which the table is partitioned and joined by.",
@@ -17444,5 +17636,5 @@
     "ModelListData": "export interface ModelListData {\n  /** An array of models. */\n  data?: ModelData[];\n  [key: string]: unknown;\n}"
   },
   "sdkOptions": "export interface SDKOptions {\n  baseUrl: string;\n  apiKey?: string;\n  token?: string;\n  headers?: Record<string, string>;\n  fetch?: typeof fetch;\n}",
-  "sourceHash": "5d97c90a476dd42bdc0f6f588d29d0efdb077b1fac640f1c94aca1fe69de70f0"
+  "sourceHash": "d2bbdd82f6deff1756063d09e0f8d7025c64bb2af2b5fbe50a5071b28a003402"
 }

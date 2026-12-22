@@ -1054,10 +1054,14 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    put?: never;
+    /**
+     * Save the draft schema of a table that is not materialized yet
+     * @description Replaces the stored schema of a PENDING or FAILED table as a whole — a member you omit is cleared — without issuing any ClickHouse DDL or changing the status. A draft may be incomplete (no columns, no ordering_key, no grain_key), but what it declares must be valid (422 otherwise, the stored draft unchanged). `GET /{name}` returns it as saved. Publish it by sending the complete schema to POST on this path. 409 on an ACTIVE table, which evolves via PATCH. A column you omit is dropped from the draft even when you cannot see it; one a row policy filters on is refused 409 `column_in_row_policy`, and one whose removal would empty a column policy 409 `column_in_column_policy`. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).
+     */
+    put: operations['replaceTableSchemaDraft'];
     /**
      * Define and materialize a table's schema
-     * @description Sets the complete physical schema (columns plus physical keys — ordering_key/partition_by for a source, grain_key/cardinality for an enrichment — and an optional row-expiry ttl) of a not-yet-materialized table and issues CREATE TABLE in ClickHouse, flipping it to ACTIVE. Rejected if already materialized (409) or the schema is incomplete/inconsistent (422); on a ClickHouse failure the table is marked FAILED and may be retried. For an **enrichment**, the five provenance columns are **injected** if you do not declare them — `pipeline_generation` (long), `model` (string), `enriched_at` (timestamp), `group_version` (long), `truncated` (boolean) — appended in that order with the `system` tag. A provenance column you declare yourself is left exactly as you declared it: injection only ever adds, never duplicates, overwrites or reorders. `model`, `group_version` and `truncated` stay empty on an enrichment computed by a `sql` transform, which makes no model call and has no group. The retired `evaluator_version` is not injected: nothing has written it since the evaluator was folded into its pipeline. Re-defining a PENDING or FAILED table without a column a column policy lists prunes it from that list; one that would empty a list is refused 409 `column_in_column_policy` before any CREATE. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).
+     * @description Sets the complete physical schema (columns plus physical keys — ordering_key/partition_by for a source, grain_key/cardinality for an enrichment — and an optional row-expiry ttl) of a not-yet-materialized table and issues CREATE TABLE in ClickHouse, flipping it to ACTIVE. Rejected if already materialized (409) or the schema is incomplete/inconsistent (422); on a ClickHouse failure the table is marked FAILED and may be retried. The body replaces a draft saved via PUT and is not merged with it. An enrichment whose source_table is not ACTIVE is rejected (409). For an **enrichment**, the five provenance columns are **injected** if you do not declare them — `pipeline_generation` (long), `model` (string), `enriched_at` (timestamp), `group_version` (long), `truncated` (boolean) — appended in that order with the `system` tag. A provenance column you declare yourself is left exactly as you declared it: injection only ever adds, never duplicates, overwrites or reorders. `model`, `group_version` and `truncated` stay empty on an enrichment computed by a `sql` transform, which makes no model call and has no group. The retired `evaluator_version` is not injected: nothing has written it since the evaluator was folded into its pipeline. Re-defining a PENDING or FAILED table without a column a column policy lists prunes it from that list; one that would empty a list is refused 409 `column_in_column_policy` before any CREATE. 409 `table_busy` when another change to the table holds it past the lock timeout (retry).
      */
     post: operations['defineTableSchema'];
     delete?: never;
@@ -11608,6 +11612,114 @@ export interface operations {
         };
       };
       /** @description `table_relayout_in_progress`: the table is being relaid out by ADAS and holds its writers for a minute or two; retry the same request shortly */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+    };
+  };
+  replaceTableSchemaDraft: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description Table name */
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DefineSchemaRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['TableDto'];
+        };
+      };
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Content Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ErrorView'];
+        };
+      };
+      /** @description Service Unavailable */
       503: {
         headers: {
           [name: string]: unknown;
